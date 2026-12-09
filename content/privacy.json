@@ -1,0 +1,142 @@
+{
+  "title": "Privacy Policy | Decorate a Cake Online",
+  "description": "What Decorate a Cake Online stores when you make and send a cake, how long it is kept, how to delete it, and that payment is handled by Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "This page says plainly what Decorate a Cake Online stores when you make a cake, who can see it, how long it stays and how to delete it. Payment is handled by Stripe, and card details never reach this site.",
+  "ctas": [
+    {
+      "label": "Decorate a free cake",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "Only what a gift needs in order to open is stored, on this site's own servers.",
+      "table": {
+        "caption": "Data stored by this site",
+        "columns": [
+          "Data",
+          "When",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cake design, name and message",
+              "Every cake",
+              "To show the cake when the link is opened"
+            ],
+            "status": "working",
+            "recordKey": "data-cake",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Photo",
+              "Paid gifts",
+              "To place on the cake"
+            ],
+            "status": "working",
+            "recordKey": "data-photo",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Music choice",
+              "Paid gifts",
+              "To play when the gift is opened"
+            ],
+            "status": "working",
+            "recordKey": "data-music",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Email address and order number",
+              "Paid gifts",
+              "Received from Stripe to link the purchase to your gifts"
+            ],
+            "status": "working",
+            "recordKey": "data-order",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Card details",
+              "Never",
+              "Payment happens on Stripe's checkout page"
+            ],
+            "status": "working",
+            "recordKey": "data-card",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "who-can-see",
+      "title": "Who can see a gift",
+      "body": "A gift is protected by its link, not by encryption: there is no list of gifts anywhere, but anyone who has the link can open it. Send the link only to the person it is for. Gift links are not indexed by search engines."
+    },
+    {
+      "id": "cookies-and-payment",
+      "title": "Cookies and payment",
+      "body": "This site sets no advertising or analytics cookies. When you pay, Stripe's checkout page loads on Stripe's own domain under Stripe's privacy policy; this site only receives confirmation of the payment, your email address and the order number. The order record is kept for 7 years for accounting and then deleted; server access logs are kept for at most 30 days by the hosting provider. A gift's access and delete tokens stay in your own browser, and the server holds only a coded copy of them."
+    },
+    {
+      "id": "how-long",
+      "title": "How long it is kept",
+      "body": "A gift is kept while its link is live and deleted after it ends.",
+      "items": [
+        {
+          "title": "Photos, messages and AI",
+          "body": "They are never used to train AI models, and only anonymous totals, such as gifts opened per week, are counted."
+        },
+        {
+          "title": "Free cakes",
+          "body": "The link ends after 90 days."
+        },
+        {
+          "title": "Paid gifts",
+          "body": "The link ends after one year."
+        },
+        {
+          "title": "Delete sooner",
+          "body": "Every gift page has a delete button. Deletion is completed within 48 hours."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "California residents may ask to know, delete or correct personal information, and this site does not sell or share it. Use the [contact page](/contact/) with the gift link and the request."
+    },
+    {
+      "id": "children",
+      "title": "Children",
+      "body": "This site does not collect information from children under 13. A photo of a child may be put on a cake only with the consent of a parent or guardian."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Decorate a Cake Online"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/privacy/#page",
+        "name": "Privacy Policy",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      }
+    ]
+  }
+}

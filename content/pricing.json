@@ -1,0 +1,230 @@
+{
+  "title": "Pricing | Decorate a Cake Online",
+  "description": "Decorating and sending a cake is free. Upgrade one gift with their photo, music and a card for $2.99, paid once. See what each option includes.",
+  "h1": "Decorate a Cake Online pricing",
+  "heroText": "These plans are for anyone sending a birthday cake by link: keep it free, or turn one cake into a fuller gift with a photo, music and a card. Every paid option is a one-time purchase, never a subscription.",
+  "ctas": [
+    {
+      "label": "Decorate a free cake",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your gift",
+      "body": "",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Decorate a cake, write their name and a short message, and send it as a link that blows out the candles. No sign-up, no ads, up to 10 cakes a month, each link live for 90 days."
+        },
+        {
+          "title": "Photo Gift · $2.99, paid once",
+          "body": "Their face on the cake and a song that plays when they open it. One gift with one photo, a 500-character message, up to 60 seconds of music and a choice of 8 gift card designs, live for one year."
+        },
+        {
+          "title": "Three Gifts · $6.99, paid once",
+          "body": "Three people each get their own cake, at $2.33 a gift. Each gift includes everything in Photo Gift: one photo, a 500-character message, 60 seconds of music and a gift card, live for one year."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What differs between the options",
+      "body": "The rows below show where the three options part ways.",
+      "table": {
+        "caption": "Free cake compared with the paid gifts",
+        "columns": [
+          "Free",
+          "Photo Gift",
+          "Three Gifts"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Gifts included",
+              "10 a month",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "pricing-gifts",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Message length",
+              "120 characters",
+              "500 characters"
+            ],
+            "status": "working",
+            "recordKey": "pricing-message",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Photo",
+              "None",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "pricing-photo",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Music",
+              "None",
+              "Up to 60 seconds"
+            ],
+            "status": "working",
+            "recordKey": "pricing-music",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Gift card",
+              "Not included",
+              "Choice of 8 designs"
+            ],
+            "status": "working",
+            "recordKey": "pricing-card",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Link stays live",
+              "90 days",
+              "One year"
+            ],
+            "status": "working",
+            "recordKey": "pricing-days",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Pay once, securely",
+      "body": "Checkout is handled by Stripe and card details go to Stripe, never to this site. Prices are in US dollars and any tax is shown by Stripe before you pay; refunds follow the [refund policy](/refund-policy/). Questions about a payment go through the [contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many times am I charged?",
+      "answer": "Once, at checkout. No plan here renews, so nothing is billed again later and there is nothing to cancel."
+    },
+    {
+      "question": "What payment methods are accepted?",
+      "answer": "Cards, Apple Pay and Google Pay, all processed by Stripe on its own checkout page."
+    },
+    {
+      "question": "When does my paid gift unlock?",
+      "answer": "As soon as Stripe confirms the payment. You return to your cake with the photo, music and card ready to add."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes, within 14 days if the recipient has not opened the gift yet. Ask through the [contact page](/contact/) with the order number from your Stripe receipt."
+    },
+    {
+      "question": "Do I need an account to buy?",
+      "answer": "No. You pay on Stripe's checkout page and come straight back to your cake."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Decorate a Cake Online"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/#page",
+        "name": "Decorate a Cake Online pricing",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/pricing/#photo-gift",
+        "name": "Photo Gift",
+        "description": "One cake gift with a photo, a 500-character message, 60 seconds of music and a gift card.",
+        "offers": {
+          "@type": "Offer",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        },
+        "brand": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/pricing/#three-gifts",
+        "name": "Three Gifts",
+        "description": "Three cake gifts, each with a photo, a 500-character message, 60 seconds of music and a gift card.",
+        "offers": {
+          "@type": "Offer",
+          "price": "6.99",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        },
+        "brand": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many times am I charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once, at checkout. No plan here renews, so nothing is billed again later and there is nothing to cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What payment methods are accepted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cards, Apple Pay and Google Pay, all processed by Stripe on its own checkout page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does my paid gift unlock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As soon as Stripe confirms the payment. You return to your cake with the photo, music and card ready to add."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, within 14 days if the recipient has not opened the gift yet. Ask through the contact page with the order number from your Stripe receipt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to buy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You pay on Stripe's checkout page and come straight back to your cake."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

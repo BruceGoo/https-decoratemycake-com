@@ -1,0 +1,31 @@
+{
+  "available": [
+    "/images/birthday-cake-candles.png",
+    "/images/birthday-cake-cutting.png",
+    "/images/cake-page-birthday-cake.png",
+    "/images/cake-sprinkles-toppings.png",
+    "/images/friends-birthday-party-phone.png",
+    "/images/keepsake-gift-ribbon.png",
+    "/images/vision-manifest.json",
+    "/images/writing-birthday-card.png",
+    "/images/entities/free-monthly-cakes.svg",
+    "/images/entities/message-length.svg",
+    "/images/entities/photo.svg",
+    "/images/entities/music.svg",
+    "/images/entities/card.svg",
+    "/images/entities/link-days.svg",
+    "/images/entities/price.svg",
+    "/images/entities/pricing-gifts.svg",
+    "/images/entities/pricing-message.svg",
+    "/images/entities/pricing-photo.svg",
+    "/images/entities/pricing-music.svg",
+    "/images/entities/pricing-card.svg",
+    "/images/entities/pricing-days.svg",
+    "/images/entities/data-cake.svg",
+    "/images/entities/data-photo.svg",
+    "/images/entities/data-music.svg",
+    "/images/entities/data-order.svg",
+    "/images/entities/data-card.svg"
+  ],
+  "missing": []
+}

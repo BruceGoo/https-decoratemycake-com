@@ -1,0 +1,63 @@
+{
+  "title": "Refund Policy | Decorate a Cake Online",
+  "description": "Refunds for paid cake gifts on Decorate a Cake Online: 14 days while the recipient has not opened the gift, and how to ask.",
+  "h1": "Refund Policy",
+  "heroText": "A paid gift can be refunded within 14 days of purchase as long as the recipient has not opened it yet. This page gives the rule and how to ask.",
+  "ctas": [
+    {
+      "label": "Ask for a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-rule",
+      "title": "The rule",
+      "body": "Paid gifts are digital and delivered as soon as they are paid for.",
+      "items": [
+        {
+          "title": "Eligible",
+          "body": "You bought a gift on the [pricing page](/pricing/) less than 14 days ago and its link has never been opened."
+        },
+        {
+          "title": "Not eligible",
+          "body": "The gift has been opened by the recipient, or the 14 days have passed. If something is wrong with an opened gift, ask for a free remake instead."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Write through the form on the [contact page](/contact/).",
+      "items": [
+        {
+          "title": "Include",
+          "body": "The order number from your Stripe receipt and the gift link."
+        },
+        {
+          "title": "What happens next",
+          "body": "You get a reply confirming the decision, and an approved refund is returned by Stripe to the card you paid with."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Decorate a Cake Online"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund-policy/#page",
+        "name": "Refund Policy",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      }
+    ]
+  }
+}
