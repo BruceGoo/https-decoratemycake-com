@@ -76,7 +76,7 @@ const en = {
   contactMessage: "Message",
   contactSend: "Send message",
   contactSending: "Sending…",
-  contactSent: "Your message is stored. We reply to the email you gave.",
+  contactSent: "Your message was sent. We reply to the email you gave within two working days.",
   contactInvalid: "Add a message and an email address we can reply to.",
   contactRate: "Too many messages in an hour. Try again later.",
   contactFailed: "That did not go through. Try once more.",
@@ -102,7 +102,9 @@ const en = {
   giftLinkLabel: "Your gift link",
   photoGiftTitle: "Make it a Photo Gift",
   photoGiftButton: "Add the photo, music and card for $2.99",
-  free: "Free", photoGift: "Photo Gift", unlimited: "No monthly limit",
+  linkHint: "After you send the cake, its gift link appears here for you to copy.",
+  upgradeTitle: "Add a photo, a song and a gift card: make it a Photo Gift.",
+  free: "Free", photoGift: "Photo Gift", paidNoCap: "Pay per gift",
   faqTitle: "Questions",
 };
 

@@ -238,7 +238,6 @@ table.data tr:last-child td, table.data tr:last-child th { border-bottom: 0; }
 .btn--send { min-height: 56px; font-size: 1.2rem; width: 100%; }
 .ctl-error { color: var(--accent-deep); font-weight: 700; }
 .gift-link { background: var(--surface-2); border-radius: var(--radius-control); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
-.gift-link[data-state="empty"] { display: none; }
 .gift-link-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
 .link-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .link-row input { flex: 1 1 200px; min-width: 0; }
@@ -345,3 +344,16 @@ table.data tr:last-child td, table.data tr:last-child th { border-bottom: 0; }
 }
 
 .cake-svg { display: contents; }
+
+/* Declared inputs as one real field: a fieldset of native radios. */
+fieldset.ctl-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.ctl-group > legend.ctl-label { padding: 0 0 var(--space-2); }
+label:has(> .ctl-radio) { position: relative; display: inline-flex; overflow: visible; }
+.ctl-radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+label:has(> .ctl-radio.is-on) { box-shadow: none; }
+label:has(> .ctl-radio:checked).swatch { background: var(--text); color: var(--surface); border-color: var(--text); }
+label:has(> .ctl-radio:checked).dot { border-color: var(--text); outline: 2px solid var(--text); outline-offset: 3px; }
+label:has(> .ctl-radio:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.gift-link-hint { color: var(--text-2, #6b5550); font-size: 0.95rem; }
+.ctl-group { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.ctl-select { width: 100%; min-height: 44px; }

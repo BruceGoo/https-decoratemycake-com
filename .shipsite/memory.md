@@ -22,4 +22,4 @@ _(none yet)_
 - 2026-12-07 · 首页首屏草稿已就绪（h1 为冻结标题「Decorate a cake online, free」，三个时刻 arrival/baked/wished 以 data-state 切换）但从未渲染成功；设计契约已通过检查。 — why: 本站 Cloudflare 浏览器池连续多轮繁忙（site_browser_busy），下轮设计或构建应先重新渲染该草稿核对，再照它构建；品牌口号「Every wish is a candle.」不是 h1，h1 必须带主关键词。 (from run_fd08ca5e-267-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-09 · While the site launches free first (no sign-in or payment connected), the paid tiers on the pricing page show a "Coming soon" label and carry no checkout control (data-shipsite-checkout). The TIERS cta field is kept so t — why: The build check's free_first_entry_points rule fails the site on any checkout control until the owner's payment platform is connected. (from run_21744ad1-2b0)

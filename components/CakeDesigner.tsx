@@ -146,13 +146,19 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   const offer: PaywallOffer = { id: "photo-gift", tierId: "photo-gift", button: ui.photoGiftButton, terms: ui.resultTerms, href: "/api/pay/checkout?plan=photo-gift" };
   const giftState = state === "saving" ? "saving" : state === "saved" ? "saved" : state === "deleted" ? "deleted" : "empty";
 
-  const group = (label: string, id: string, children: React.ReactNode) => (
-    <div className="ctl-group" role="group" aria-label={label} data-tool-input={id}>
+  // A declared select input is one real <select> carrying data-tool-input, so the visitor's
+  // choice and an accepted sample value land on the same field.
+  const group = (label: string, id: string, set: (value: string) => void, opts: { value: string; on: boolean; text: string; cls: string; hex?: string; attrs?: Record<string, string> }[]) => (
+    <label className="field ctl-group">
       <span className="ctl-label">{label}</span>
-      <div className="ctl-row">{children}</div>
-    </div>
+      <select className="input ctl-select" data-tool-input={id} id={`cake-${id}`} value={opts.find((o) => o.on)?.value ?? opts[0]?.value}
+        onChange={(e) => set(e.target.value)}>
+        {opts.map((o) => (
+          <option key={o.value} value={o.value} {...(o.attrs ?? {})}>{o.text || o.value}</option>
+        ))}
+      </select>
+    </label>
   );
-  const pick = (on: boolean) => `swatch${on ? " is-on" : ""}`;
 
   return (
     <div className="tool" data-tool="cake-designer" data-capability="cake-designer" data-operation="tool-spec" data-state={state === "saving" ? "working" : state === "saved" ? "success" : state === "error" || state === "limit" ? "error" : "idle"}>
@@ -186,34 +192,15 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
         </label>
         {error && state !== "error" ? <p className="ctl-error" role="alert">{error}</p> : null}
 
-        {group(ui.shape, "shape", SHAPES.map((s) => (
-          <button key={s.id} type="button" data-shape={s.id} aria-pressed={design.shape === s.id}
-            className={pick(design.shape === s.id)} onClick={() => update({ shape: s.id })}>{ui[s.key]}</button>
-        )))}
-        {group(ui.tiers, "tiers", [1, 2, 3].map((n) => (
-          <button key={n} type="button" data-tiers={n} aria-pressed={design.tiers === n}
-            className={pick(design.tiers === n)} onClick={() => update({ tiers: n as 1 | 2 | 3 })}>{n}</button>
-        )))}
-        {group(ui.frosting, "frosting", FROSTINGS.map((f) => (
-          <button key={f.id} type="button" data-frosting={f.id} data-hex={f.hex} aria-pressed={design.frosting === f.id}
-            className={`dot${design.frosting === f.id ? " is-on" : ""}`} style={{ background: f.hex }} title={ui[f.id]} aria-label={ui[f.id]}
-            onClick={() => update({ frosting: f.id })} />
-        )))}
+        {group(ui.shape, "shape", (v) => update({ shape: v as never }), SHAPES.map((x) => ({ value: x.id, on: design.shape === x.id, text: ui[x.key], cls: "swatch", attrs: { "data-shape": x.id } })))}
+        {group(ui.tiers, "tiers", (v) => update({ tiers: Number(v) as never }), [1, 2, 3].map((n) => ({ value: String(n), on: design.tiers === n, text: String(n), cls: "swatch", attrs: { "data-tiers": String(n) } })))}
+        {group(ui.frosting, "frosting", (v) => update({ frosting: v as never }), FROSTINGS.map((f) => ({ value: f.id, on: design.frosting === f.id, text: ui[f.id], cls: "dot", hex: f.hex, attrs: { "data-frosting": f.id, "data-hex": f.hex } })))}
 
         <details className="more">
           <summary>{ui.moreOptions}</summary>
-          {group(ui.drip, "drip", DRIPS.map((d) => (
-            <button key={d.id} type="button" data-drip={d.id} data-hex={d.hex} aria-pressed={design.drip === d.id}
-              className={pick(design.drip === d.id)} onClick={() => update({ drip: d.id })}>{d.id === "none" ? ui.none : ui[d.id]}</button>
-          )))}
-          {group(ui.piping, "piping", PIPINGS.map((p) => (
-            <button key={p.id} type="button" data-piping={p.id} aria-pressed={design.piping === p.id}
-              className={pick(design.piping === p.id)} onClick={() => update({ piping: p.id })}>{p.id === "none" ? ui.none : ui[p.id]}</button>
-          )))}
-          {group(ui.toppings, "toppings", TOPPINGS.map((t) => (
-            <button key={t.id} type="button" data-topping={t.id} aria-pressed={topping === t.id}
-              className={pick(topping === t.id)} onClick={() => setTopping(t.id)}>{ui[t.key]}</button>
-          )))}
+          {group(ui.drip, "drip", (v) => update({ drip: v as never }), DRIPS.map((d) => ({ value: d.id, on: design.drip === d.id, text: d.id === "none" ? ui.none : ui[d.id], cls: "swatch", attrs: { "data-drip": d.id, "data-hex": d.hex } })))}
+          {group(ui.piping, "piping", (v) => update({ piping: v as never }), PIPINGS.map((p) => ({ value: p.id, on: design.piping === p.id, text: p.id === "none" ? ui.none : ui[p.id], cls: "swatch", attrs: { "data-piping": p.id } })))}
+          {group(ui.toppings, "topping", (v) => setTopping(v as never), TOPPINGS.map((t) => ({ value: t.id, on: topping === t.id, text: ui[t.key], cls: "swatch", attrs: { "data-topping": t.id } })))}
           <label className="field field--range">
             <span>{ui.candles} <output>{fmt(ui, "candlesCount", { count: design.candles })}</output></span>
             <input id="cake-candles" data-tool-input="candles" type="range" min={0} max={MAX_CANDLES} step={1} value={design.candles} aria-valuetext={fmt(ui, "candlesCount", { count: design.candles })}
@@ -230,11 +217,11 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
           <>
             <p className="ctl-error" role="alert">{ui.errorFreeLimit}</p>
             <LimitCard offer={offer} title={ui.limitTitle} limit={{ free: FREE_CAKES, paid: null, unit: ui.limitUnit }}
-              freeLabel={ui.free} paidLabel={ui.photoGift} unlimitedLabel={ui.unlimited} workaround={ui.limitWorkaround} />
+              freeLabel={ui.free} paidLabel={ui.photoGift} unlimitedLabel={ui.paidNoCap} workaround={ui.limitWorkaround} />
           </>
         ) : null}
 
-        <div className="gift-link" data-gift-link data-state={giftState} ref={resultRef}>
+        <div className="gift-link" data-tool="gift-link" data-capability="gift-link" data-operation="tool-spec" data-gift-link data-state={giftState} ref={resultRef}>
           {state === "saved" ? (
             <>
               <p className="gift-link-title">{ui.savedTitle}</p>
@@ -249,26 +236,27 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
             </>
           ) : null}
           {state === "deleted" ? <p className="gift-link-title">{ui.deleted}</p> : null}
+          {state !== "saved" && state !== "deleted" ? <p className="hint gift-link-empty">{ui.linkHint}</p> : null}
         </div>
 
-        {state === "saved" && !dismissed ? (
-          <div data-upgrade className="upgrade" data-shipsite-paywall="result">
-            <OfferCard moment="result" offer={offer} title={ui.resultTitle}
-              bullets={[ui.resultBulletPhoto, ui.resultBulletMusic, ui.resultBulletMessage]} />
+        {!dismissed ? (
+          <div data-upgrade data-tool="photo-gift" data-capability="photo-gift" data-operation="tool-spec" className="upgrade" data-shipsite-paywall="result">
+            {state === "saved" ? <OfferCard moment="result" offer={offer} title={ui.resultTitle}
+              bullets={[ui.resultBulletPhoto, ui.resultBulletMusic, ui.resultBulletMessage]} /> : <p className="upgrade-title">{ui.upgradeTitle}</p>}
             <label className="upload">
               <span>{photo ? ui.changePhoto : ui.addPhoto}</span>
               <span className="upload-pick" aria-hidden="true">{ui.chooseFile}</span>
-              <input id="gift-photo" type="file" accept="image/jpeg,image/png" onChange={onPhoto} />
+              <input id="gift-photo" data-tool-input="gift-photo" type="file" accept="image/jpeg,image/png" onChange={onPhoto} />
             </label>
             {photo ? <p className="hint" role="status">{ui.photoOnCake}</p> : null}
             <div className="ctl-row">
               <label className="ctl-label">{ui.music}
                 <select id="gift-music" data-tool-input="music" className="input" value={design.music || "happy-birthday"} onChange={(e) => setDesign({ ...design, music: e.target.value as CakeDesign["music"] })}>
-                  <option value="happy-birthday">Happy Birthday</option><option value="silent-night">Silent Night</option><option value="deck-the-halls">Deck the Halls</option>
+                  <option value="happy-birthday">Happy Birthday</option><option value="confetti">Confetti</option>
                 </select></label>
               <label className="ctl-label">{ui.card}
                 <select id="gift-card" data-tool-input="card" className="input" value={design.card || "confetti"} onChange={(e) => setDesign({ ...design, card: e.target.value as CakeDesign["card"] })}>
-                  <option value="silent-night">Silent Night</option><option value="deck-the-halls">Deck the Halls</option><option value="stars">Stars</option>
+                  <option value="confetti">Confetti</option><option value="stars">Stars</option>
                 </select></label>
             </div>
           </div>
