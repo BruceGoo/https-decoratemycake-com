@@ -1,0 +1,75 @@
+{
+  "title": "Contact | Decorate a Cake Online",
+  "description": "Write to Decorate a Cake Online through the contact form about a cake that looks wrong, a missing feature, a payment or refund, or a privacy request.",
+  "h1": "Contact Decorate a Cake Online",
+  "heroText": "Use the form on this page to write to the person who runs this site. Messages arrive directly and are answered in the order they come in.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Include what is listed with each kind of message so it can be acted on without back-and-forth.",
+      "items": [
+        {
+          "title": "A cake that looks wrong",
+          "body": "Send the gift link and say what you expected instead. A screenshot of your phone or browser helps."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to make, for example a colour or topping you could not find."
+        },
+        {
+          "title": "A payment or refund question",
+          "body": "Include the order number from your Stripe receipt. The rules are on the [refund policy](/refund-policy/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Send the gift link and say whether you want it deleted or a copy of what is stored. Your rights are on the [privacy page](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What cannot be helped with",
+      "body": "Some requests belong elsewhere.",
+      "items": [
+        {
+          "title": "Real cakes and printing",
+          "body": "This site makes digital cakes only, so it cannot bake, print or ship anything."
+        },
+        {
+          "title": "Other cake apps",
+          "body": "Problems inside an app you downloaded go to that app's support."
+        },
+        {
+          "title": "Card details",
+          "body": "Payments go through Stripe, so a question about a card itself goes to your bank or Stripe."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Decorate a Cake Online"
+      },
+      {
+        "@type": "ContactPage",
+        "@id": "https://site.example/contact/#page",
+        "name": "Contact Decorate a Cake Online",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      }
+    ]
+  }
+}
