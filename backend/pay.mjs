@@ -1,0 +1,140 @@
+import { h, now } from "./util.mjs";
+import { ensureSession, readSession, withCookie, creditsOf, tiersOf } from "./auth.mjs";
+
+// Stripe payments for the site's one-off gift packs. The keys and price ids
+// are chosen by the environment the Worker runs in ([env.preview] uses the
+// test names, [env.production] the live ones), never by which keys exist.
+function stripeConfig(env) {
+  const live = env.SHIPSITE_ENVIRONMENT === "production";
+  const key = live ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
+  const mode = live ? "live" : "test";
+  const suffix = live ? "LIVE" : "TEST";
+  const prices = {};
+  for (const tier of tiersOf(env)) prices[tier.id] = env[`PRICE_${tier.id.toUpperCase().replace(/-/g, "_")}_${suffix}`] || env[`${tier.price}_${suffix}`] || "";
+  return { key, mode, prices, webhookSecret: live ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET };
+}
+
+async function stripe(key, path, form) {
+  const res = await fetch(`https://api.stripe.com/v1${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(form),
+  });
+  return { status: res.status, data: await res.json() };
+}
+
+export function createPay({ request, url, env, store }) {
+  const cfg = stripeConfig(env);
+  const connected = Boolean(cfg.key);
+
+  async function handle(method) {
+    const path = url.pathname;
+    if (path === "/api/pay/status") {
+      return h.json({ keysBound: connected, mode: cfg.mode, project: env.SHIPSITE_PROJECT_ID || null, products: tiersOf(env).map((t) => ({ id: t.id, price_id: cfg.prices[t.id] || null })) });
+    }
+    if (path === "/api/pay/plan" && method === "GET") {
+      const sid = readSession(request);
+      const credits = sid ? await creditsOf(store, sid) : 0;
+      return h.json({ tier: credits > 0 ? "paid" : "free", credits_remaining: credits, message_limit: credits > 0 ? 500 : 120 });
+    }
+    if (!connected && (path.startsWith("/api/pay/"))) {
+      if (path === "/api/pay/webhook") return h.json({ received: false }, 503);
+      return h.error(503, "payment_not_connected");
+    }
+    if (path === "/api/pay/checkout" && method === "GET") {
+      const product = url.searchParams.get("product");
+      const tier = tiersOf(env).find((t) => t.id === product);
+      if (!tier) return h.error(400, "unknown_product");
+      const sid = readSession(request);
+      const rec = sid ? await store.get(`sessions/${sid}`) : null;
+      if (!rec) return h.redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
+      if (!(await creditsOf(store, sid)) && !rec.google_sub) return h.redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
+      const gift = /^[a-z0-9_-]{2,40}$/i.test(url.searchParams.get("gift") || "") ? url.searchParams.get("gift") : "";
+      const back = gift ? `/?gift=${gift}&paid=1` : "/?paid=1";
+      const form = {
+        mode: "payment",
+        "line_items[0][price]": cfg.prices[tier.id],
+        "line_items[0][quantity]": "1",
+        success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${url.origin}/pricing/?checkout=cancelled`,
+        "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+        "metadata[shipsite_tier_id]": tier.id,
+        "metadata[shipsite_session_id]": sid,
+        client_reference_id: sid,
+      };
+      if (rec.email) form.customer_email = rec.email;
+      if (!form["line_items[0][price]"]) return h.error(503, "price_missing");
+      const out = await stripe(cfg.key, "/checkout/sessions", form);
+      if (!out.data.url) return h.error(502, "checkout_failed", { detail: out.data.error?.message });
+      await store.put(`orders/${out.data.id}`, { id: out.data.id, session_id: sid, email: rec.email || null, tier: tier.id, credits_total: tier.credits, credits_used: 0, amount_usd: tier.amount_usd, status: "open", created_at: now() });
+      return withCookie(h.redirect(out.data.url), setCookie);
+    }
+    if (path === "/api/pay/return" && method === "GET") {
+      const id = url.searchParams.get("session_id") || "";
+      if (/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) {
+        const out = await stripe(cfg.key, `/checkout/sessions/${id}`, {});
+        if (out.data.payment_status === "paid") await markPaid(store, out.data);
+      }
+      return h.redirect(giftBack(url));
+    }
+    if (path === "/api/pay/webhook" && method === "POST") {
+      const body = await request.text();
+      if (!cfg.webhookSecret) return h.error(503, "webhook_secret_missing");
+      const sig = request.headers.get("Stripe-Signature") || "";
+      let event;
+      try { event = await verifyStripeSignature(body, sig, cfg.webhookSecret); } catch { return h.error(400, "invalid_signature"); }
+      if (event.type === "checkout.session.completed") {
+        const session = event.data.object;
+        await markPaid(store, session);
+        console.log(`shipsite_purchase ${JSON.stringify({ tier: session.metadata?.shipsite_tier_id, amount_usd: session.amount_total / 100 })}`);
+      } else if (event.type === "charge.refunded") {
+        const charge = event.data.object;
+        console.log(`shipsite_refund ${JSON.stringify({ amount_usd: -(charge.amount_refunded / 100) })}`);
+      }
+      return h.json({ received: true });
+    }
+    if (path === "/api/pay/portal" && method === "GET") {
+      // The packs are one-off purchases: there is nothing to cancel or change,
+      // so a buyer asking about billing reaches the contact page.
+      return h.redirect("/contact/?topic=billing");
+    }
+    return null;
+  }
+  return { handle };
+}
+
+function giftBack(url) {
+  const gift = /^[a-z0-9_-]{2,40}$/i.test(url.searchParams.get("gift") || "") ? url.searchParams.get("gift") : "";
+  return gift ? `/?gift=${gift}&paid=1` : "/?paid=1";
+}
+
+async function markPaid(store, session) {
+  const id = session.id;
+  let order = await store.get(`orders/${id}`);
+  if (!order) {
+    order = { id, session_id: session.metadata?.shipsite_session_id || session.client_reference_id || null, email: session.customer_details?.email || session.customer_email || null, tier: session.metadata?.shipsite_tier_id || null, credits_total: 0, credits_used: 0, amount_usd: (session.amount_total || 0) / 100, status: "open", created_at: now() };
+  }
+  if (order.status === "paid") return order;
+  order.status = "paid";
+  order.paid_at = now();
+  if (!order.credits_total) order.credits_total = (Number(session.metadata?.shipsite_credits) || 0);
+  await store.put(`orders/${id}`, order);
+  if (order.session_id) await store.put(`orders/by-session/${order.session_id}/${id}`, { id });
+  return order;
+}
+
+// Stripe signature check: v1 is HMAC-SHA256 of "<t>.<payload>" with the endpoint secret.
+async function verifyStripeSignature(payload, header, secret) {
+  const parts = Object.fromEntries(header.split(",").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
+  const t = Number(parts.t);
+  if (!t || Math.abs(Date.now() / 1000 - t) > 300) throw new Error("stale");
+  const expected = `v1=${await hmac(secret, `${t}.${payload}`)}`;
+  if (expected !== parts.v1) throw new Error("mismatch");
+  return JSON.parse(payload);
+}
+
+async function hmac(secret, text) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const buf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}

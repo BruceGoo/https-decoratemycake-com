@@ -1516,7 +1516,7 @@
   }
 ],
   "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Draw a cake in the browser from the visitor's choices of shape, 1-3 tiers, frosting colour, drip, piping, toppings and candles, with a name and message written on it.","Save the finished cake as a private link that shows the cake, plays the message and lets the recipient blow out the candles.","Place the visitor's uploaded photo on the cake, add up to 60 seconds of chosen music and a 500-character message once the Stripe payment is confirmed."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "2e5cae0435ad2232b9407a344f6721baa6a99ab749dc617a41999dd746fb6db2",

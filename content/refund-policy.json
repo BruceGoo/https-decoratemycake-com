@@ -1,63 +1,40 @@
 {
-  "title": "Refund Policy | Decorate a Cake Online",
-  "description": "Refunds for paid cake gifts on Decorate a Cake Online: 14 days while the recipient has not opened the gift, and how to ask.",
+  "title": "Refund Policy — Decorate a Cake Online",
+  "description": "Refund Policy for Decorate a Cake Online: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "A paid gift can be refunded within 14 days of purchase as long as the recipient has not opened it yet. This page gives the rule and how to ask.",
-  "ctas": [
-    {
-      "label": "Ask for a refund",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the refund policy for Decorate a Cake Online. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "the-rule",
-      "title": "The rule",
-      "body": "Paid gifts are digital and delivered as soon as they are paid for.",
-      "items": [
-        {
-          "title": "Eligible",
-          "body": "You bought a gift on the [pricing page](/pricing/) less than 14 days ago and its link has never been opened."
-        },
-        {
-          "title": "Not eligible",
-          "body": "The gift has been opened by the recipient, or the 14 days have passed. If something is wrong with an opened gift, ask for a free remake instead."
-        }
-      ]
+      "id": "14-day-refund-for-an-unopened-paid-gift",
+      "title": "14-Day Refund For An Unopened Paid Gift",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Write through the form on the [contact page](/contact/).",
-      "items": [
-        {
-          "title": "Include",
-          "body": "The order number from your Stripe receipt and the gift link."
-        },
-        {
-          "title": "What happens next",
-          "body": "You get a reply confirming the decision, and an approved refund is returned by Stripe to the card you paid with."
-        }
-      ]
+      "id": "opened-gifts-non-refundable-one-free-remake",
+      "title": "Opened Gifts Non-Refundable; One Free Remake",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+    },
+    {
+      "id": "if-subscriptions-are-sold-renewal-period-and-one",
+      "title": "If Subscriptions Are Sold: Renewal Period And One-Click Cancellation Via The Stripe Customer Portal",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+    },
+    {
+      "id": "how-to-request-a-refund-contact-path",
+      "title": "How To Request A Refund (Contact Path)",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Decorate a Cake Online"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/refund-policy/#page",
-        "name": "Refund Policy",
-        "publisher": {
-          "@id": "https://site.example/#org"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-09"
   }
 }

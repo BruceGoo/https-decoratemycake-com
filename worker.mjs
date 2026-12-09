@@ -19,6 +19,8 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { routeApi } from "./backend/router.mjs";
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -111,10 +113,14 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+    let assetRequest = request;
+    if (/^\/g\/g_[a-z0-9]+\/?$/i.test(url.pathname)) assetRequest = new Request(new URL("/g/", url), request);
+    if (url.pathname === "/api/" || url.pathname.startsWith("/api/")) return routeApi(request, url, env, ctx);
+    const response = await env.ASSETS.fetch(assetRequest);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
