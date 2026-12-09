@@ -155,7 +155,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer-grid ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .footer-grid a { color: var(--surface); text-decoration: none; }
 .footer-grid a:hover { color: var(--accent-soft); text-decoration: underline; }
-.footer-small { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid rgba(255, 250, 243, 0.2); display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; font-size: 0.875rem; color: #f3dcdc; }
+.footer-small { justify-items: start; text-align: left; margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid rgba(255, 250, 243, 0.2); display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; font-size: 0.875rem; color: #f3dcdc; }
 
 /* ---- cards, points, tables, faq ---- */
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); list-style: none; padding: 0; }

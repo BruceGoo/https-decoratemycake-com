@@ -5,23 +5,24 @@
 // so no client file imports the config itself.
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { uiStringsFor } from "@/lib/ui-strings";
 
-type NavItem = { label: string; href: string };
-type FooterGroup = { title: string; links: { label: string; href: string }[] };
 export type SiteChromeConfig = {
   brandName: string;
   brandLogo?: string | null;
-  nav: NavItem[];
-  footerGroups: FooterGroup[];
+  nav: { label: string; href: string }[];
+  footerGroups: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string;
   homeCta?: { label: string; href: string };
 };
 type Props = { config: SiteChromeConfig; ui: ReturnType<typeof uiStringsFor>; activePath?: string };
-type HeaderProps = Props & { accountArea?: React.ReactNode };
+type HeaderProps = Props & { currentPath?: string; accountArea?: React.ReactNode };
 
-export function SiteHeader({ config, ui, activePath = "", accountArea }: HeaderProps) {
+export function SiteHeader({ config, ui, currentPath, accountArea }: HeaderProps) {
+  const pathname = usePathname() || "/";
+  const activePath = currentPath || pathname;
   const [open, setOpen] = useState(false);
   const isCurrent = (href: string) => (href === "/" ? activePath === "/" : activePath === href || activePath.startsWith(href)) || undefined;
   return (
@@ -35,7 +36,7 @@ export function SiteHeader({ config, ui, activePath = "", accountArea }: HeaderP
           {config.nav.map((item) => (
             <Link key={item.href} href={item.href} aria-current={isCurrent(item.href)}>{item.label}</Link>
           ))}
-          {config.homeCta ? <Link href={config.homeCta.href} className="btn btn--primary" data-shipsite-checkout={undefined}>{config.homeCta.label}</Link> : null}
+          {config.homeCta ? <Link href={config.homeCta.href} className="btn btn--primary" >{config.homeCta.label}</Link> : null}
           {accountArea}
         </nav>
         <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="phone-nav" onClick={() => setOpen((v) => !v)}>

@@ -58,7 +58,8 @@ export function PageFrame({ config, path, children }: { config: SiteChromeConfig
   return (
     <>
       <SiteHeader config={config} ui={ui} activePath={path} />
-      <main id="main">{children}</main>
+      <a className="skip-link" href="#main">{ui.skipToContent}</a>
+      <main id="main" tabIndex={-1}>{children}</main>
       <SiteFooter config={config} ui={ui} />
     </>
   );

@@ -20,6 +20,9 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-bd5a1e93-aa5-https-decoratem.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_bd5a1e93-aa5"
+SHIPSITE_TIERS = '[{"id":"photo-gift","credits":1},{"id":"three-gifts","credits":3}]'
+PRICE_PHOTO_GIFT_LIVE = "price_1UkaoDRve481GNjjPTZwB25g"
+PRICE_THREE_GIFTS_LIVE = "price_1UkaoERve481GNjjw6eEjmbq"
 
 [env.preview]
 name = "shipsite-site-prj-bd5a1e93-aa5-https-decoratem-preview"
@@ -38,9 +41,12 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+PRICE_PHOTO_GIFT_LIVE = "price_1UkaoDRve481GNjjPTZwB25g"
+PRICE_THREE_GIFTS_LIVE = "price_1UkaoERve481GNjjw6eEjmbq"
 NEXT_PUBLIC_SITE_URL = "https://prj-bd5a1e93-aa5-https-decoratem.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_bd5a1e93-aa5"
+SHIPSITE_TIERS = '[{"id":"photo-gift","credits":1},{"id":"three-gifts","credits":3}]'
 
 [[env.preview.r2_buckets]]
 binding = "BUCKET"
@@ -63,8 +69,11 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+PRICE_PHOTO_GIFT_LIVE = "price_1UkaoDRve481GNjjPTZwB25g"
+PRICE_THREE_GIFTS_LIVE = "price_1UkaoERve481GNjjw6eEjmbq"
 NEXT_PUBLIC_SITE_URL = "https://prj-bd5a1e93-aa5-https-decoratem.shipsite-workers.workers.dev"
 SHIPSITE_PROJECT_ID = "prj_bd5a1e93-aa5"
+SHIPSITE_TIERS = '[{"id":"photo-gift","credits":1},{"id":"three-gifts","credits":3}]'
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.production.r2_buckets]]

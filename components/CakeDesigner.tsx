@@ -216,7 +216,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
           )))}
           <label className="field field--range">
             <span>{ui.candles} <output>{fmt(ui, "candlesCount", { count: design.candles })}</output></span>
-            <input type="range" min={0} max={MAX_CANDLES} step={1} value={design.candles} aria-valuetext={fmt(ui, "candlesCount", { count: design.candles })}
+            <input id="cake-candles" data-tool-input="candles" type="range" min={0} max={MAX_CANDLES} step={1} value={design.candles} aria-valuetext={fmt(ui, "candlesCount", { count: design.candles })}
               onChange={(e) => update({ candles: Number(e.target.value) })} />
           </label>
         </details>
@@ -264,11 +264,11 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
             <div className="ctl-row">
               <label className="ctl-label">{ui.music}
                 <select id="gift-music" data-tool-input="music" className="input" value={design.music || "happy-birthday"} onChange={(e) => setDesign({ ...design, music: e.target.value as CakeDesign["music"] })}>
-                  <option value="happy-birthday">Happy Birthday</option><option value="confetti">Confetti</option>
+                  <option value="happy-birthday">Happy Birthday</option><option value="silent-night">Silent Night</option><option value="deck-the-halls">Deck the Halls</option>
                 </select></label>
               <label className="ctl-label">{ui.card}
                 <select id="gift-card" data-tool-input="card" className="input" value={design.card || "confetti"} onChange={(e) => setDesign({ ...design, card: e.target.value as CakeDesign["card"] })}>
-                  <option value="confetti">Confetti</option><option value="stars">Stars</option>
+                  <option value="silent-night">Silent Night</option><option value="deck-the-halls">Deck the Halls</option><option value="stars">Stars</option>
                 </select></label>
             </div>
           </div>

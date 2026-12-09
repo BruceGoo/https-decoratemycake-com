@@ -11,7 +11,7 @@ p { font-size: 18px; line-height: 1.5; margin: 0 0 8px; text-wrap: pretty; }
 .btn { margin-top: 16px; min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--raspberry); color: #fff;
   font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
 .btn:hover { background: #b81d31; } .btn:focus-visible { outline: 3px solid var(--cocoa); outline-offset: 2px; }
-.btn-music { background: transparent; color: var(--cocoa); border: 2px solid var(--cocoa); margin-left: 8px; }
+.btn--music { background: transparent; color: var(--cocoa); border: 2px solid var(--cocoa); margin-left: 8px; }
 .btn-music:hover { background: #f1e2d8; }
 .btn[hidden] { display: none; }
 .error { text-align: center; background: var(--cream); border-radius: 20px; padding: 20px; }

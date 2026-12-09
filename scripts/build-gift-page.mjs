@@ -36,6 +36,7 @@ const html = `<!doctype html>
     <div class="words" data-moment="opened" hidden>
       <h1 id="gift-title-open"></h1>
       <p id="gift-message"></p>
+      <button class="btn" id="play-music" type="button" aria-pressed="false" hidden>Play music</button>
       <button class="btn" id="blow-out" type="button" aria-pressed="false">Blow out the candles</button>
     </div>
   </div>

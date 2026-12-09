@@ -5,20 +5,21 @@ import { ensureSession, readSession, withCookie, creditsOf, tiersOf } from "./au
 // are chosen by the environment the Worker runs in ([env.preview] uses the
 // test names, [env.production] the live ones), never by which keys exist.
 function stripeConfig(env) {
-  const live = env.SHIPSITE_ENVIRONMENT === "production";
-  const key = live ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
-  const mode = live ? "live" : "test";
+  // The key is chosen by the environment the Worker runs in (never by which keys exist);
+  // the mode and price ids follow the key, as the owner gave only the live pair.
+  const key = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY;
+  const live = /^(sk|rk)_live_/.test(key || "");
   const suffix = live ? "LIVE" : "TEST";
   const prices = {};
-  for (const tier of tiersOf(env)) prices[tier.id] = env[`PRICE_${tier.id.toUpperCase().replace(/-/g, "_")}_${suffix}`] || env[`${tier.price}_${suffix}`] || "";
-  return { key, mode, prices, webhookSecret: live ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET };
+  for (const tier of tiersOf(env)) prices[tier.id] = env[`PRICE_${tier.id.toUpperCase().replace(/-/g, "_")}_${suffix}`] || "";
+  return { key, mode: live ? "live" : "test", prices, webhookSecret: live ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET };
 }
 
-async function stripe(key, path, form) {
+async function stripe(key, path, form, method = "POST") {
   const res = await fetch(`https://api.stripe.com/v1${path}`, {
-    method: "POST",
+    method,
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(form),
+    body: method === "GET" ? undefined : new URLSearchParams(form),
   });
   return { status: res.status, data: await res.json() };
 }
@@ -42,24 +43,24 @@ export function createPay({ request, url, env, store }) {
       return h.error(503, "payment_not_connected");
     }
     if (path === "/api/pay/checkout" && method === "GET") {
-      const product = url.searchParams.get("product");
+      const product = url.searchParams.get("plan") || url.searchParams.get("product");
       const tier = tiersOf(env).find((t) => t.id === product);
       if (!tier) return h.error(400, "unknown_product");
-      const sid = readSession(request);
-      const rec = sid ? await store.get(`sessions/${sid}`) : null;
-      if (!rec) return h.redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
-      if (!(await creditsOf(store, sid)) && !rec.google_sub) return h.redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
+      // A gift is bought without an account: the credit belongs to the browser's
+      // session cookie (set on this redirect when the visitor has none yet).
+      const { sid, rec, setCookie } = await ensureSession(request, env, store);
       const gift = /^[a-z0-9_-]{2,40}$/i.test(url.searchParams.get("gift") || "") ? url.searchParams.get("gift") : "";
       const back = gift ? `/?gift=${gift}&paid=1` : "/?paid=1";
       const form = {
         mode: "payment",
         "line_items[0][price]": cfg.prices[tier.id],
         "line_items[0][quantity]": "1",
-        success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+        success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}${gift ? "&gift=" + gift : ""}`,
         cancel_url: `${url.origin}/pricing/?checkout=cancelled`,
         "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
         "metadata[shipsite_tier_id]": tier.id,
         "metadata[shipsite_session_id]": sid,
+        "metadata[shipsite_credits]": String(tier.credits),
         client_reference_id: sid,
       };
       if (rec.email) form.customer_email = rec.email;
@@ -72,7 +73,7 @@ export function createPay({ request, url, env, store }) {
     if (path === "/api/pay/return" && method === "GET") {
       const id = url.searchParams.get("session_id") || "";
       if (/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) {
-        const out = await stripe(cfg.key, `/checkout/sessions/${id}`, {});
+        const out = await stripe(cfg.key, `/checkout/sessions/${id}`, {}, "GET");
         if (out.data.payment_status === "paid") await markPaid(store, out.data);
       }
       return h.redirect(giftBack(url));
