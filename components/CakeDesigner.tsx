@@ -169,6 +169,9 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
           <div className="cake-svg" ref={svgHost} />
         </div>
         <p className="hint">{fmt(ui, "tapCake", { topping: ui[topping] })}</p>
+        <p className="sr-only" data-tool-output aria-live="polite">
+          {state === "error" && error ? error : fmt(ui, "cakeDrawingNamed", { shape: ui[design.shape] || design.shape, tiers: design.tiers, name: name || "…" })}
+        </p>
         <div className="stage-actions">
           <button type="button" id="blow-out" className="btn btn--soft" aria-pressed={!lit} onClick={() => setLit((v) => !v)}>
             {lit ? ui.blowOut : ui.relight}
@@ -209,7 +212,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
         </details>
 
         <button type="button" id="send-cake" className="btn btn--primary primary btn--send" onClick={send}
-          aria-disabled={!ready || undefined} aria-busy={state === "saving" || undefined}>
+          aria-busy={state === "saving" || undefined}>
           {state === "saving" ? ui.sending : ready ? ui.send : ui.sendNotReady}
         </button>
         {state === "error" ? <p className="ctl-error" role="alert">{error}</p> : null}
