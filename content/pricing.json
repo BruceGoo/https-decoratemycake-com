@@ -1,229 +1,193 @@
 {
-  "title": "Pricing | Decorate a Cake Online",
-  "description": "Decorating and sending a cake is free. Upgrade one gift with their photo, music and a card for $2.99, paid once. See what each option includes.",
-  "h1": "Decorate a Cake Online pricing",
-  "heroText": "These plans are for anyone sending a birthday cake by link: keep it free, or turn one cake into a fuller gift with a photo, music and a card. Every paid option is a one-time purchase, never a subscription.",
+  "title": "Decorate a Cake Online: Pricing for Photo Cake Gifts",
+  "description": "Send a virtual birthday cake with a photo, music and message. Prices for one gift, a 3 gift pack, and a monthly or yearly Birthday Pass. Cancel anytime.",
+  "h1": "Pricing for photo cake gifts",
+  "heroText": "These plans are for people who want to send a virtual birthday cake with their own photo, music and written message. Decorating and sending a cake with a name is free; a plan adds the personal touches.",
   "ctas": [
     {
-      "label": "Decorate a free cake",
-      "href": "/",
-      "primary": true
+      "label": "Buy Photo Gift",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "photo-gift",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 3 Gift Pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "gift-pack-3",
+      "provider": "stripe"
+    },
+    {
+      "label": "Subscribe to Birthday Pass",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "birthday-pass",
+      "provider": "stripe"
+    },
+    {
+      "label": "Subscribe to Birthday Pass (yearly)",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "birthday-pass-yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your gift",
-      "body": "",
+      "title": "Choose a plan",
+      "body": "Every cake carries 1 photo, 1 music track of up to 60 seconds and a 500-character message. Pay once for one cake or a few, or subscribe if you send them every month.",
       "items": [
         {
-          "title": "Free",
-          "body": "Decorate a cake, write their name and a short message, and send it as a link that blows out the candles. No sign-up, no ads, up to 10 cakes a month, each link live for 90 days."
+          "title": "Photo Gift",
+          "body": "For one special cake. $2.99 once · 1 gift credit."
         },
         {
-          "title": "Photo Gift · $2.99, paid once",
-          "body": "Their face on the cake and a song that plays when they open it. One gift with one photo, a 500-character message, up to 60 seconds of music and a choice of 8 gift card designs, live for one year."
+          "title": "3 Gift Pack",
+          "body": "For several birthdays in a row. $6.99 once · 3 gift credits."
         },
         {
-          "title": "Three Gifts · $6.99, paid once",
-          "body": "Three people each get their own cake, at $2.33 a gift. Each gift includes everything in Photo Gift: one photo, a 500-character message, 60 seconds of music and a gift card, live for one year."
+          "title": "Birthday Pass",
+          "body": "For regular senders. $4.99 a month · 10 photo cakes a month."
+        },
+        {
+          "title": "Birthday Pass (yearly): Best value",
+          "body": "$3.33 a month, save 33%, billed $39.99 yearly · 10 photo cakes a month · the same monthly cakes, paid once a year."
         }
       ]
     },
     {
-      "id": "compare",
-      "title": "What differs between the options",
-      "body": "The rows below show where the three options part ways.",
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "Only the number of cakes, how long a plan lasts and whether it renews change from one plan to the next.",
       "table": {
-        "caption": "Free cake compared with the paid gifts",
+        "caption": "Plan differences",
         "columns": [
-          "Free",
           "Photo Gift",
-          "Three Gifts"
+          "3 Gift Pack",
+          "Birthday Pass",
+          "Birthday Pass (yearly)"
         ],
         "rows": [
           {
             "cells": [
-              "Gifts included",
-              "10 a month",
-              "1"
-            ],
-            "status": "working",
-            "recordKey": "pricing-gifts",
-            "observedAt": "2026-12-09"
+              "Gift credits",
+              "1",
+              "3",
+              "10 photo cakes a month"
+            ]
           },
           {
             "cells": [
-              "Message length",
-              "120 characters",
-              "500 characters"
-            ],
-            "status": "working",
-            "recordKey": "pricing-message",
-            "observedAt": "2026-12-09"
+              "How long it lasts",
+              "One cake",
+              "Three cakes",
+              "One month"
+            ]
           },
           {
             "cells": [
-              "Photo",
-              "None",
-              "1"
-            ],
-            "status": "working",
-            "recordKey": "pricing-photo",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Music",
-              "None",
-              "Up to 60 seconds"
-            ],
-            "status": "working",
-            "recordKey": "pricing-music",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Gift card",
-              "Not included",
-              "Choice of 8 designs"
-            ],
-            "status": "working",
-            "recordKey": "pricing-card",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Link stays live",
-              "90 days",
-              "One year"
-            ],
-            "status": "working",
-            "recordKey": "pricing-days",
-            "observedAt": "2026-12-09"
+              "Renews",
+              "No",
+              "No",
+              "Monthly"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-09"
+        ]
       }
     },
     {
-      "id": "trust",
-      "title": "Pay once, securely",
-      "body": "Checkout is handled by Stripe and card details go to Stripe, never to this site. Prices are in US dollars and any tax is shown by Stripe before you pay; refunds follow the [refund policy](/refund-policy/). Questions about a payment go through the [contact page](/contact/)."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers on paying, cancelling and refunds."
+    },
+    {
+      "id": "secure-checkout",
+      "title": "Secure checkout",
+      "body": "Payment is handled by Stripe; your card details never reach this site."
     }
   ],
   "faq": [
     {
-      "question": "How many times am I charged?",
-      "answer": "Once, at checkout. No plan here renews, so nothing is billed again later and there is nothing to cancel."
+      "question": "How do I pay?",
+      "answer": "Checkout is with Stripe and takes the cards and wallets Stripe supports. A one-time gift is charged once; a Birthday Pass is charged again every month or every year until you cancel."
     },
     {
-      "question": "What payment methods are accepted?",
-      "answer": "Cards, Apple Pay and Google Pay, all processed by Stripe on its own checkout page."
+      "question": "When do I get my gift credits?",
+      "answer": "Credits are added to your account as soon as the payment is confirmed. Your photo, music and message are unlocked on the cake at the same moment."
     },
     {
-      "question": "When does my paid gift unlock?",
-      "answer": "As soon as Stripe confirms the payment. You return to your cake with the photo, music and card ready to add."
+      "question": "How do I cancel the Birthday Pass?",
+      "answer": "Sign in and open [Your Plan](/billing/), then choose cancel. You can cancel anytime and you keep making photo cakes until the period you already paid for ends."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Yes, within 14 days if the recipient has not opened the gift yet. Ask through the [contact page](/contact/) with the order number from your Stripe receipt."
-    },
-    {
-      "question": "Do I need an account to buy?",
-      "answer": "No. You pay on Stripe's checkout page and come straight back to your cake."
+      "answer": "Refunds follow the [refund policy](/refund-policy/). If a payment failed or a credit never arrived, write through the [contact page](/contact/) with the email you paid with."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Decorate a Cake Online"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/pricing/#page",
-        "name": "Decorate a Cake Online pricing",
-        "publisher": {
-          "@id": "https://site.example/#org"
-        }
-      },
-      {
         "@type": "Product",
-        "@id": "https://site.example/pricing/#photo-gift",
         "name": "Photo Gift",
-        "description": "One cake gift with a photo, a 500-character message, 60 seconds of music and a gift card.",
+        "description": "One photo cake gift with photo, music and a 500-character message.",
+        "brand": {
+          "@type": "Organization",
+          "name": "Decorate a Cake Online"
+        },
         "offers": {
           "@type": "Offer",
           "price": "2.99",
-          "priceCurrency": "USD",
-          "url": "https://site.example/pricing/"
-        },
-        "brand": {
-          "@id": "https://site.example/#org"
+          "priceCurrency": "USD"
         }
       },
       {
         "@type": "Product",
-        "@id": "https://site.example/pricing/#three-gifts",
-        "name": "Three Gifts",
-        "description": "Three cake gifts, each with a photo, a 500-character message, 60 seconds of music and a gift card.",
+        "name": "3 Gift Pack",
+        "description": "Three photo cake gifts.",
+        "brand": {
+          "@type": "Organization",
+          "name": "Decorate a Cake Online"
+        },
         "offers": {
           "@type": "Offer",
           "price": "6.99",
-          "priceCurrency": "USD",
-          "url": "https://site.example/pricing/"
-        },
-        "brand": {
-          "@id": "https://site.example/#org"
+          "priceCurrency": "USD"
         }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How many times am I charged?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Once, at checkout. No plan here renews, so nothing is billed again later and there is nothing to cancel."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What payment methods are accepted?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cards, Apple Pay and Google Pay, all processed by Stripe on its own checkout page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When does my paid gift unlock?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "As soon as Stripe confirms the payment. You return to your cake with the photo, music and card ready to add."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, within 14 days if the recipient has not opened the gift yet. Ask through the contact page with the order number from your Stripe receipt."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need an account to buy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. You pay on Stripe's checkout page and come straight back to your cake."
-            }
-          }
-        ]
+        "@type": "Product",
+        "name": "Birthday Pass",
+        "description": "Up to 10 photo cakes a month.",
+        "brand": {
+          "@type": "Organization",
+          "name": "Decorate a Cake Online"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Birthday Pass (yearly)",
+        "description": "Up to 10 photo cakes a month, billed yearly.",
+        "brand": {
+          "@type": "Organization",
+          "name": "Decorate a Cake Online"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
       }
     ]
   }

@@ -1,0 +1,68 @@
+{
+  "title": "Cookie Policy | Decorate a Cake Online",
+  "description": "Which cookies Decorate a Cake Online sets: sign-in, checkout and remembered choices. No advertising cookies, and how to remove them.",
+  "h1": "Cookies",
+  "heroText": "Decorate a Cake Online uses a small number of cookies so that signing in and paying work. This page lists them and shows how to remove them.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies this site sets",
+      "body": "The site sets only cookies a feature needs. There are no advertising cookies and no third-party marketing trackers.",
+      "table": {
+        "caption": "Cookies by purpose",
+        "columns": [
+          "Purpose",
+          "What it stores",
+          "How long"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Signing in",
+              "A session identifier after Google sign-in",
+              "Until you sign out or the session expires"
+            ]
+          },
+          {
+            "cells": [
+              "Checkout",
+              "Which paid option you chose before payment",
+              "For the visit"
+            ]
+          },
+          {
+            "cells": [
+              "Remembered choices",
+              "Settings such as a billing preference",
+              "Up to one year"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "other-storage",
+      "title": "Storage in your browser",
+      "body": "The free cake is drawn in your browser, not on a server. Small preferences such as a closed notice may be kept in your browser's own storage, which does not identify you.",
+      "items": [
+        {
+          "title": "Clearing it",
+          "body": "Clearing your browser's site data removes a cake in progress and any saved preferences. A cake already saved as a private link is not affected."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can block or delete cookies in your browser settings. Blocking them keeps the free tool working but breaks signing in and payment. How personal data is handled otherwise is described in the [privacy policy](/privacy/), and the rules for using the site are in the [terms](/terms/)."
+    }
+  ]
+}

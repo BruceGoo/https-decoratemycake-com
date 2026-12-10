@@ -1,0 +1,290 @@
+{
+  "title": "Design a Cake Online Free With a Name | Decorate a Cake Online",
+  "description": "Design a cake online free with a name: write who it is for, add a message up to 120 characters, sprinkles and candles, and send a private link they can blow out. No sign-up.",
+  "h1": "Design a cake online free with a name",
+  "heroText": "Design a cake online free with a name on it. Start here, write who the cake is for, add sprinkles and candles, and save a link the birthday person opens to blow out the candles. There is nothing to sign up for.",
+  "ctas": [
+    {
+      "label": "Make a named cake",
+      "href": "/birthday-cake-with-name/",
+      "primary": true
+    },
+    {
+      "label": "Put a photo on it",
+      "href": "/birthday-cake-with-photo/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "name-and-message",
+      "title": "Name first, then the message",
+      "body": "The name is the first thing they read, so the cake is built around it.",
+      "steps": [
+        {
+          "title": "Write the name",
+          "body": "Type the name exactly as they should see it. The name family actually uses, a nickname or 'Nana', reads warmer than a formal one."
+        },
+        {
+          "title": "Add the message",
+          "body": "Beside the name goes a birthday message of up to 120 characters, about one sentence. 'Happy 30th, Maya. Love you loads.' uses 33."
+        },
+        {
+          "title": "Finish the cake",
+          "body": "Around the name go the cake base, up to three tiers, a frosting colour, piping, sprinkles and candles."
+        },
+        {
+          "title": "Send the link",
+          "body": "Save it and paste the link into a text or a chat. They open it, see their own name and blow out the candles."
+        }
+      ],
+      "image": {
+        "src": "/images/writing-birthday-card.png",
+        "alt": "A hand writing a birthday card with a marker",
+        "credit": "Castorly Stock via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-writing-using-a-marker-3951838/"
+      }
+    },
+    {
+      "id": "messages-by-recipient",
+      "title": "Name and message examples",
+      "body": "Each message below fits the 120-character limit with room to spare.",
+      "table": {
+        "caption": "Ready-to-copy names and messages, with character counts",
+        "columns": [
+          "Name on the cake",
+          "Message",
+          "Characters",
+          "Suits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Maya, 30",
+              "Happy 30th, Maya. Love you loads.",
+              "31",
+              "A close friend"
+            ],
+            "status": "working",
+            "recordKey": "name-example-maya"
+          },
+          {
+            "cells": [
+              "Dad",
+              "Happy birthday, Dad. Thanks for everything.",
+              "43",
+              "A parent"
+            ],
+            "status": "working",
+            "recordKey": "name-example-dad"
+          },
+          {
+            "cells": [
+              "Nana Jo",
+              "Nana Jo, 80 today and still the boss.",
+              "37",
+              "A grandparent"
+            ],
+            "status": "working",
+            "recordKey": "name-example-nana"
+          },
+          {
+            "cells": [
+              "Leo 7",
+              "Leo is 7! Have the best day ever.",
+              "33",
+              "A child"
+            ],
+            "status": "working",
+            "recordKey": "name-example-leo"
+          },
+          {
+            "cells": [
+              "Sam & Kate",
+              "Happy birthday to the both of you!",
+              "35",
+              "Two people sharing a cake"
+            ],
+            "status": "working",
+            "recordKey": "name-example-sam-kate"
+          },
+          {
+            "cells": [
+              "Ms. Rivera",
+              "Happy birthday, Ms. Rivera, from Class 4B.",
+              "41",
+              "A teacher"
+            ],
+            "status": "working",
+            "recordKey": "name-example-rivera"
+          },
+          {
+            "cells": [
+              "Grandpa Bill",
+              "Happy birthday, Grandpa Bill. See you Sunday.",
+              "46",
+              "A grandparent you will see"
+            ],
+            "status": "working",
+            "recordKey": "name-example-bill"
+          },
+          {
+            "cells": [
+              "Ava Rose",
+              "Ava Rose is one today!",
+              "23",
+              "A first birthday"
+            ],
+            "status": "working",
+            "recordKey": "name-example-ava"
+          }
+        ]
+      }
+    },
+    {
+      "id": "make-the-name-read",
+      "title": "How to make the words land",
+      "body": "A few habits separate a message they screenshot from one they skim.",
+      "items": [
+        {
+          "title": "Count before you type",
+          "body": "120 characters is roughly 18 to 20 words. A first draft over that can lose a word or two without losing its meaning."
+        },
+        {
+          "title": "Say the age",
+          "body": "A number gives the message a point. 'Leo is 7!' lands harder than a plain 'Happy birthday'."
+        },
+        {
+          "title": "Use their word for themselves",
+          "body": "What family and friends actually call them beats a full formal name on a cake."
+        },
+        {
+          "title": "One idea per message",
+          "body": "A wish, a thank-you or an inside joke: choose one. Two squeezed into a sentence read as a list."
+        },
+        {
+          "title": "Read the name backwards",
+          "body": "The name is the part they will notice first. Spell-checking it backwards catches slips your eye skips."
+        }
+      ]
+    },
+    {
+      "id": "free-private-yours",
+      "title": "Free, private and yours to remove",
+      "body": "A named cake costs nothing and is seen only by the people you choose.",
+      "items": [
+        {
+          "title": "Free, no account",
+          "body": "Name, message, sprinkles, candles and the link are free. You save without signing up."
+        },
+        {
+          "title": "Private by link",
+          "body": "Only people who receive the link see the cake. It is not listed on the site or left open to search engines."
+        },
+        {
+          "title": "Delete any time",
+          "body": "Either of you can delete the cake, and the link then shows nothing. A child's name is personal information too, and the US [rule on children's privacy online](https://www.ecfr.gov/current/title-16/part-312) asks a parent or guardian to agree before it is shared."
+        }
+      ]
+    },
+    {
+      "id": "make-the-named-cake",
+      "title": "Put their name on a cake",
+      "body": "The name takes a second, the cake two more."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I send the same named cake to several people?",
+      "answer": "Yes. Anyone who has the link can open it, so one cake can reach a whole family group. For a different name, save a second cake with its own link."
+    },
+    {
+      "question": "Does the birthday person need to install anything?",
+      "answer": "No. The link opens in any recent phone or computer browser and shows the cake at once. The [full cake decorator](/) runs in the browser the same way."
+    },
+    {
+      "question": "Can I write a longer message?",
+      "answer": "Yes, on a paid gift cake. It takes a 500-character message, one photo and a song. See [what a cake with a photo](/birthday-cake-with-photo/) includes and the prices on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "What if I spell the name wrong?",
+      "answer": "Save the cake again with the correction; you get a new link. Delete the first one so the wrong version stops opening."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://site.example/birthday-cake-with-name/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Decorate a Cake Online",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cake With a Name",
+            "item": "https://site.example/birthday-cake-with-name/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/birthday-cake-with-name/#app",
+        "name": "Decorate a Cake Online: Cake With a Name",
+        "url": "https://site.example/birthday-cake-with-name/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "inLanguage": "en",
+        "description": "A birthday cake with a name and a message, made in the browser and sent as a private link.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/birthday-cake-with-name/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I send the same named cake to several people?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Anyone who has the link can open it. For a different name, save a second cake with its own link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the birthday person need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The link opens in any recent phone or computer browser and shows the cake at once."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write a longer message?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, on a paid gift cake. It takes a 500-character message, one photo and a song."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I spell the name wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Save the cake again with the correction; you get a new link. Delete the first one."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

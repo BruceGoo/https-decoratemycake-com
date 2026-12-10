@@ -1,0 +1,62 @@
+{
+  "title": "Your Plan - Decorate a Cake Online",
+  "description": "See your Birthday Pass, the photo cakes you have left this month and your unused gift credits. Cancel or manage billing here.",
+  "h1": "Your plan",
+  "heroText": "This page shows the plan you are signed in with: your gift credits, how many photo cakes you have left this period and when a subscription renews. Sign in to see it.",
+  "ctas": [
+    {
+      "label": "Sign in with Google",
+      "href": "/billing/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-see",
+      "title": "What this page shows",
+      "body": "One card per thing you own, with its number and its date.",
+      "items": [
+        {
+          "title": "Plan and status",
+          "body": "Birthday Pass monthly, yearly, or none. If it is active, the renewal date is beside it."
+        },
+        {
+          "title": "Photo cakes left",
+          "body": "How many of this month's cakes you have used and how many remain."
+        },
+        {
+          "title": "Gift credits",
+          "body": "One-time credits from a Photo Gift or 3 Gift Pack that you have not spent."
+        },
+        {
+          "title": "Your cakes",
+          "body": "The cakes you have saved, with their private links, so you can resend or delete one."
+        }
+      ]
+    },
+    {
+      "id": "cancel-or-change",
+      "title": "Cancel or change",
+      "body": "You manage everything here; nothing is hidden in email.",
+      "steps": [
+        {
+          "title": "Cancel the pass",
+          "body": "Choose cancel. Your plan stays active until the date you already paid for."
+        },
+        {
+          "title": "Add credits",
+          "body": "When you need one more cake, a one-time gift is on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Delete a cake",
+          "body": "Remove a saved cake and its photo. Its private link stops opening."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

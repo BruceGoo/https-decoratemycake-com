@@ -4,7 +4,6 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
-import SiteEvents from "@/components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -12,12 +11,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // The event beacon is mounted here, above every page's own chrome, so it is
-  // in the first-load script of every route of the site.
-  return (
-    <>
-      {children}
-      <SiteEvents />
-    </>
-  );
+  return children;
 }

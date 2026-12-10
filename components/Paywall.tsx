@@ -1,5 +1,4 @@
 "use client";
-import { track } from "@/lib/track";
 
 // The paywall moments' standard cards (Shipsite's starter; the site's engineer owns the file once it is in the tree).
 // Owner, 2026-12-04 (conversion system, layer 3): sites stop hand-building paywalls; each moment shows one offer from

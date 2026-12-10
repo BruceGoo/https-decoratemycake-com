@@ -1,289 +1,584 @@
 {
   "title": "Decorate a Cake Online",
-  "description": "Decorate a cake online for free. Add a name and a message, send it as a private link, and they blow out the candles. No sign-up.",
+  "description": "Decorate a birthday cake online for free with a name and message, get a private link, and let them blow out the candles.",
   "brandName": "Decorate a Cake Online",
   "domain": "https-decoratemycake-com.shipsite-preview.dev",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Decorate a Cake Online Free, No Sign-Up",
-      "description": "Decorate a cake online for free: pick the shape, tiers, frosting colour and candles, write their name, then send it as a link they open to blow out the candles. No sign-up.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Decorate a Cake",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "955acb04d9b333d55c7352f7fbb0a06d23486a7bc656c9d0bd62e8fc8e537f40",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:c8ef3c4925de2b075785a33609ab1c12145eeba6bdd27297e04aff7de7cd8e47",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-09"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing | Decorate a Cake Online",
-      "description": "Decorating and sending a cake is free. Upgrade one gift with their photo, music and a card for $2.99, paid once. See what each option includes.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "24eb4c0e66c0e5247c7efbb6d04540d6a41414dc8771e925122c7f95bc13d900",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:1a5dd3b71ff367774b446911adea15540fec2890c68d8dbfcc9f9eb1037c1ca9",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-09"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact | Decorate a Cake Online",
-      "description": "Write to Decorate a Cake Online through the contact form about a cake that looks wrong, a missing feature, a payment or refund, or a privacy request.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "41e64ee00a1addcf36da08204384591a0b672ae85fc0ef060987eccfa06ec8a7",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:c11ba7563722a47e1c55d7d86e933c691159325b8f518d3993a0e34e23a661d3",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-09"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy | Decorate a Cake Online",
-      "description": "What Decorate a Cake Online stores when you make and send a cake, how long it is kept, how to delete it, and that payment is handled by Stripe.",
-      "index": true,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "0b53154c9188c4dc35d47cb91d805db581563eafd7bcc7ae71cc9205435c255a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:2d337b3d7fb3bf20379221ae5768d85ba376b249dc55f596ee150d474ab40a12",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-09"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use | Decorate a Cake Online",
-      "description": "The terms for using Decorate a Cake Online: digital gifts only, what you may upload, who can open a gift link, and how the service may change.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "64272257939508c4d41d0a64aa46feb614b10eda900b452bc68c0a4c4cb322e4",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:2e69bbb8266316d17c59fae73f5116a367dd612b5a2422dd4dee1c755c00bdc0",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-09"
-    },
-    {
-      "path": "/refund-policy/",
-      "contentKey": "refund-policy",
-      "title": "Refund Policy | Decorate a Cake Online",
-      "description": "Refunds for paid cake gifts on Decorate a Cake Online: 14 days while the recipient has not opened the gift, and how to ask.",
-      "index": true,
-      "canonical": "/refund-policy/",
-      "navLabel": "Refunds",
-      "role": "legal",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund-policy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "c3b18e01e80ecf01d49fe934483cab0cd9c8325d469bab257a87fbe88b6d7b91",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:c9204ecdcce1cc4ad091dc7606b0afdeade3a2b0da2ef468426b8e47d2fa30ec",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-09"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Decorate a Cake Online: Free Birthday Cake Maker, No Sign-Up",
+    "description": "Decorate a cake online free with no sign-up: pick the cake base, sprinkles and candles, write a name and message, then send a private link the birthday person can blow out.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Cake Decorator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "6d67189065f4b46d6a348dc774dfd81bd08e60125ed55baa2d6dbdc00a0b05cc",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:7caf86a763721d59115fda71dd90fd3c2dbc1979f61aa7fbc13c1509ceb3116b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/birthday-cake-with-name/",
+    "contentKey": "cake-with-name",
+    "title": "Design a Cake Online Free With a Name | Decorate a Cake Online",
+    "description": "Design a cake online free with a name: write who it is for, add a message up to 120 characters, sprinkles and candles, and send a private link they can blow out. No sign-up.",
+    "index": true,
+    "canonical": "/birthday-cake-with-name/",
+    "navLabel": "Cake With a Name",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/birthday-cake-with-name/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d545b3a0de1a61b1fabd44dc2b832a9206c9cf5e1d8ce06f247284ee65d7e66b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:cd7b6febe5b23a260552fc3ae461b62046ba8a8af1371b9ba1cc5bbf79b62f1d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/birthday-cake-with-photo/",
+    "contentKey": "cake-with-photo",
+    "title": "Birthday Cake With a Photo: Design a Cake Online Free",
+    "description": "Decorate a birthday cake online free, then add a photo, music and a message as a gift. The recipient gets a private link and blows out the candles.",
+    "index": true,
+    "canonical": "/birthday-cake-with-photo/",
+    "navLabel": "Cake With a Photo",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/birthday-cake-with-photo/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f7f09b9ced7f76fa839c6b3d8b6178e369bb19fd2113078e9620330f55373d55",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4ec38cf54a8961e0ef238d865d82736c4d3f81d5fcfa4ed749f2cff75d1a393a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Decorate a Cake Online: Pricing for Photo Cake Gifts",
+    "description": "Send a virtual birthday cake with a photo, music and message. Prices for one gift, a 3 gift pack, and a monthly or yearly Birthday Pass.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "fdfa67d6854ecff505f63b93eaa12ac5d0114966c98be5fe8305b8eb645ec0f1",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:f89d76b7e1706923265524a63e2bf0f13458a33037088e8daf419b92ede6159b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/billing/",
+    "contentKey": "billing",
+    "title": "Your Plan - Decorate a Cake Online",
+    "description": "See your Birthday Pass, the photo cakes you have left this month and your unused gift credits. Cancel or manage billing here.",
+    "index": false,
+    "canonical": "/billing/",
+    "navLabel": "Your Plan",
+    "role": "feature",
+    "routeArchetype": "billing",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/billing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "575e27235d773b2892f08248ee2c0c5ead328d7f946b51c42191deb84c2f22ee",
+    "requiredStates": [
+      "unauthenticated_redirect",
+      "loading",
+      "ready",
+      "error"
+    ],
+    "requiredActions": [
+      "load_entitlement",
+      "open_portal",
+      "cancel_or_return"
+    ],
+    "copyContractRef": "copy:24aadebdea5968006618bece32e2e179c1e3eda2c20ac4b1c524859a519710b6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy - Decorate a Cake Online",
+    "description": "What Decorate a Cake Online stores (your cakes, photos, messages and account) and what it does not (sell it, read your card). How to delete your data.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:01a42abd2574edeb82e2d686e16dd1e2b025a8b663dcb13d0826d72630ebf3ee",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use | Decorate a Cake Online",
+    "description": "The terms for using Decorate a Cake Online: the free cake tool, paid photo cakes, what you may upload, and who is responsible for what.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d6c14edf2034e9801c800dfc21a2250a4f9d7d1c4a655844780e0405eddf8720",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund Policy | Decorate a Cake Online",
+    "description": "Refund policy for Decorate a Cake Online: when one-time gift credits and the Birthday Pass are refunded, how to cancel, and your statutory rights.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refund Policy",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3950dd819c0c685e5b57a56253bb9c29b51afb39e6408c4f9a345a2d503a339f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact | Decorate a Cake Online",
+    "description": "Write to the owner of Decorate a Cake Online through the contact form: a cake that looks wrong, a payment question, or a request to remove a photo.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "105e49c9ad608c1ef1a71c099d92e05faa5f5b44a36abf8f6b96d79a3d8ccc01",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3ee2fd7b93e1147244fcb283116eaa6147190a0297d06a733369823c51d335d8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | Decorate a Cake Online",
+    "description": "Which cookies Decorate a Cake Online sets: sign-in, checkout and remembered choices. No advertising cookies, and how to remove them.",
+    "index": true,
+    "canonical": "/cookies/",
+    "routeArchetype": "legal",
+    "coverageMode": "inherited_template",
+    "publicExposure": true,
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ece867bb8f9daaf66b7c5a114873b688a6799a4a791b3e8d8433deaa42307123",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "How to Get a Refund | Decorate a Cake Online",
+    "description": "How to request a refund from Decorate a Cake Online: what to send, what is checked, and when the money returns to your card or bank.",
+    "index": true,
+    "canonical": "/refund/",
+    "routeArchetype": "legal",
+    "coverageMode": "inherited_template",
+    "publicExposure": true,
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:24676221d0a3c2ec5931e992557862ab3181d2f3f77bd0cc33c8384b49967808",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-10"
+  }
+],
   "nav": [
-    {
-      "label": "Decorate a cake",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Cake Decorator",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Cake With a Name",
+        "href": "/birthday-cake-with-name/"
+      },
+      {
+        "label": "Cake With a Photo",
+        "href": "/birthday-cake-with-photo/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
+  "background": "#f9dfe2",
+  "surface": "#fff7f5",
+  "text": "#3a1a12",
+  "accent": "#d7263d",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One 1200px container; the tool card spans it with the headli",
+  "navigationModel": "A quiet header: candle mark and name left, five links groupe",
+  "heroComposition": "The headline and one sentence sit left of the tool card; the",
+  "radiusFamily": "Frosted edges: 24px on cards and pictures, 12px on controls,",
+  "buttonGeometry": "One filled rounded rectangle, 52px tall, raspberry; secondar",
+  "surfaceTreatment": "A milk-white card one tone above the strawberry ground; no s",
+  "backgroundTexture": "None: a flat strawberry-milk field.",
+  "dataDisplay": "Plan rows as three side-by-side columns with tabular figures",
+  "iconLanguage": "Sparse 2px cocoa line glyphs drawn in code, round caps; the",
+  "sectionSequence": [
+    "opening-with-the-tool",
+    "how-it-works-with-a-candle-photograph",
+    "what-is-free-and-where-it-stops-with-a-card-writing-photograph",
+    "one-closing-action-back-to-the-tool",
+    "collapsed-questions",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "Candle flames flicker gently while lit and go out in sequenc",
+    "The result enters by rising 8px and fading in over 240ms",
+    "Saving shows one bar filling in place of the button's label"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1200,
+  "colors": {
     "background": "#f9dfe2",
-    "surface": "#fff7f4",
+    "surface": "#fff7f5",
     "text": "#3a1a12",
     "accent": "#d7263d",
-    "font": "system-ui, sans-serif"
+    "secondary": "#ffc233",
+    "gradient": {
+      "angle": 180,
+      "from": "#f5c9ce",
+      "to": "#efa8b1"
+    },
+    "font": "'Nunito Sans', system-ui, -apple-system, sans-serif",
+    "headingFont": "'Baloo 2', 'Nunito Sans', system-ui, sans-serif"
   },
-  "visual": {
-    "layoutArchetype": "One container; each section is a row whose text spans about",
-    "navigationModel": "Header: mark and name left, three links grouped (Decorate a",
-    "heroComposition": "Headline and one sentence in a narrow left column, the cake",
-    "radiusFamily": "Card corners 18px, buttons 14px, option pills 999px, inputs",
-    "buttonGeometry": "Filled rectangles at 14px corners, 48px minimum height; one",
-    "surfaceTreatment": "Cards sit one step lighter than the pink ground with no shad",
-    "backgroundTexture": "None: one flat strawberry-milk field.",
-    "dataDisplay": "Facts in real tables with a cocoa header row; prices and all",
-    "iconLanguage": "None beyond the mark; options are words and colour swatches.",
-    "sectionSequence": [
-      "hero-tool",
-      "build-the-cake",
-      "send-it-as-a-link",
-      "free-and-paid",
-      "privacy-line",
-      "faq",
-      "closing",
-      "footer"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "Flames flicker softly while lit and go out at once on blow;",
-      "The link card rises 8px into place under the Send button",
-      "A pressed option changes fill at once, within 150ms"
-    ],
-    "typeScale": 1.45,
-    "headingWeight": 700,
-    "headingCase": "none",
-    "contentMeasure": 82,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#f9dfe2",
-      "surface": "#fff7f4",
-      "text": "#3a1a12",
-      "accent": "#d7263d",
-      "secondary": "#f2b705",
-      "gradient": {
-        "angle": 180,
-        "from": "#f5c9ce",
-        "to": "#efa8b1"
-      },
-      "font": "Nunito, 'Segoe UI', sans-serif",
-      "headingFont": "'Baloo 2', 'Trebuchet MS', sans-serif"
-    },
-    "variantDefaults": {
-      "hero": "The frozen h1 at display size on two lines, one lede, no eye",
-      "tool": "One bounded card: drawn cake left, controls right, one prima",
-      "cards": "Flat panels one tone above the ground, no icons, equal tops",
-      "table": "Real bordered table with a cocoa header row",
-      "faq": "Question rows that open on click, one style site-wide",
-      "actions": "One underlined link in the tool's own verb"
-    },
-    "aestheticDirection": "strawberry-milk card",
-    "customDialect": {
-      "space": {
-        "related": 1.1,
-        "group": 1,
-        "section": 1.2
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.05,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Decorate a cake online and send the wish",
-      "lede": "Pick a shape, stack tiers, write their name, then send a link they open to blow out the candles. Free, no sign-up."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+  "variantDefaults": {
+    "hero": "H1 at display size in Baloo 2, one sentence, at most two lin",
+    "cards": "Milk-white flat panels with a heading and one sentence, no i",
+    "faq": "Question rows that open on click, one style site-wide.",
+    "input": "Milk-white field with a 1.5px cocoa edge, 12px corners, 48px",
+    "select": "Field family with a CSS-drawn cocoa chevron.",
+    "tool": "One milk-white frosted card holding canvas, options, the one",
+    "upload": "A dashed drop zone with a visible edge and a Choose photo bu",
+    "steps": "Plain numbers at text size, each with a heading and one line",
+    "table": "Real table with cocoa header text and tinted recommended col"
   },
+  "aestheticDirection": "strawberry-milk card",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.5,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Decorate a cake online and send it",
+    "lede": "Pick the cake base, write a name, and get a private link the birthday person opens to blow out the candles."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "one frosted card: the cake canvas above, the name field and",
+                "capability": "cake-decorator"
+              },
+              {
+                "type": "tool",
+                "variant": "the send step of the same card: one primary button, progress",
+                "capability": "save-cake-link"
+              },
+              {
+                "type": "tool",
+                "variant": "collapsed paid extras inside the same card: photo, music and",
+                "emphasis": "quiet",
+                "capability": "photo-cake-gift"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "source": "examples-and-limits"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "media",
+                "source": "examples-and-limits"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "source": "make-one"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "actions",
+                "label": "Make a cake"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "faq",
+                "source": "faq"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/birthday-cake-with-name/": {
     "root": {
       "type": "shell",
       "children": [
@@ -292,7 +587,6 @@
         },
         {
           "type": "row",
-          "variant": "first screen: headline column beside one tool card",
           "children": [
             {
               "type": "group",
@@ -301,12 +595,6 @@
                 {
                   "type": "hero",
                   "emphasis": "lead"
-                },
-                {
-                  "type": "media",
-                  "label": "recipient photo",
-                  "emphasis": "quiet",
-                  "collapse": "hide"
                 }
               ]
             },
@@ -316,8 +604,38 @@
               "children": [
                 {
                   "type": "tool",
-                  "variant": "one card: drawn cake left, controls right, send button and l",
-                  "capability": "cake-designer"
+                  "variant": "the same card with the name field focused and a sample 'Ava'",
+                  "capability": "cake-decorator"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the send step of the same card",
+                  "capability": "save-cake-link"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "name-and-message"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "name-and-message"
                 }
               ]
             }
@@ -331,10 +649,139 @@
               "span": 12,
               "children": [
                 {
+                  "type": "table",
+                  "source": "messages-by-recipient",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
                   "type": "cards",
-                  "variant": "eight plain items in two rows of four, no icons",
-                  "source": "build-the-cake",
+                  "source": "make-the-name-read",
                   "collapse": "stack"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "free-private-yours",
+                  "collapse": "stack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "make-the-named-cake"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "actions",
+                  "label": "Write the name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/birthday-cake-with-photo/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the same card with the photo drop zone open under the name f",
+                  "capability": "cake-decorator"
+                },
+                {
+                  "type": "tool",
+                  "variant": "open, not collapsed: photo drop zone, music select and the 5",
+                  "capability": "photo-cake-gift"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the send step of the same card",
+                  "capability": "save-cake-link"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "photo-on-cake"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "send-it"
                 }
               ]
             }
@@ -349,8 +796,7 @@
               "children": [
                 {
                   "type": "steps",
-                  "variant": "three plain numbered steps, numbers at text size",
-                  "source": "send-it-as-a-link"
+                  "source": "send-it"
                 }
               ]
             },
@@ -360,8 +806,7 @@
               "children": [
                 {
                   "type": "media",
-                  "source": "send-it-as-a-link",
-                  "emphasis": "quiet"
+                  "source": "photo-or-name"
                 }
               ]
             }
@@ -369,31 +814,26 @@
         },
         {
           "type": "row",
-          "variant": "surface-coloured band",
           "children": [
             {
               "type": "group",
-              "span": 7,
+              "span": 6,
               "children": [
                 {
-                  "type": "prose",
-                  "source": "free-and-paid"
-                },
-                {
-                  "type": "table",
-                  "source": "free-and-paid",
-                  "mobilePresentation": "cards"
+                  "type": "cards",
+                  "source": "choose-photo",
+                  "collapse": "stack"
                 }
               ]
             },
             {
               "type": "group",
-              "span": 5,
+              "span": 6,
               "children": [
                 {
-                  "type": "media",
-                  "source": "free-and-paid",
-                  "emphasis": "quiet"
+                  "type": "cards",
+                  "source": "photo-or-name",
+                  "collapse": "stack"
                 }
               ]
             }
@@ -408,7 +848,17 @@
               "children": [
                 {
                   "type": "prose",
-                  "source": "privacy-line"
+                  "source": "make-your-photo-cake"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "actions",
+                  "label": "Decorate my photo cake"
                 }
               ]
             }
@@ -416,30 +866,89 @@
         },
         {
           "type": "faq",
-          "variant": "question rows that open on click, one style site-wide"
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
         },
         {
           "type": "row",
           "children": [
             {
               "type": "group",
-              "span": 7,
+              "span": 8,
               "children": [
                 {
-                  "type": "actions",
-                  "variant": "one link in the tool's own verb, Make a cake now, href #cake",
-                  "source": "closing"
+                  "type": "hero",
+                  "emphasis": "lead"
                 }
               ]
             },
             {
               "type": "group",
-              "span": 5,
+              "span": 4,
               "children": [
                 {
-                  "type": "media",
-                  "source": "closing",
-                  "emphasis": "quiet"
+                  "type": "actions",
+                  "source": "secure-checkout"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "Free column, one-time gifts column and Birthday Pass column",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "first body cell of each row is the row label; recommended co",
+                  "source": "comparison",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq",
+                  "source": "faq"
                 }
               ]
             }
@@ -451,1561 +960,1251 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "three plan cards side by side, each with one big price and i",
-                    "source": "plans",
-                    "collapse": "stack"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "table",
-                    "source": "compare",
-                    "mobilePresentation": "cards"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "trust"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "variant": "question rows that open on click, collapsed"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "form",
-                    "variant": "one card: name, email, topic select, message, one primary se",
-                    "capability": "contact-message",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name",
-                        "name": "contact-name",
-                        "placeholder": "Sam",
-                        "required": true,
-                        "inputType": "text"
-                      },
-                      {
-                        "type": "input",
-                        "label": "Email",
-                        "name": "contact-email",
-                        "placeholder": "sam@example.com",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "select",
-                        "label": "What is it about",
-                        "name": "contact-topic",
-                        "required": true,
-                        "options": [
-                          "[object Object]",
-                          "[object Object]",
-                          "[object Object]",
-                          "[object Object]"
-                        ]
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "Your message",
-                        "name": "contact-message",
-                        "placeholder": "What happened?",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "four plain items, no icons",
-                    "source": "what-to-write",
-                    "collapse": "stack"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "three quiet items, no icons",
-                    "source": "not-covered",
-                    "collapse": "stack"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 9,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-is-stored"
-                  },
-                  {
-                    "type": "table",
-                    "source": "what-is-stored",
-                    "mobilePresentation": "cards"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "who-can-see"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "cookies-and-payment"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "how-long"
-                  },
-                  {
-                    "type": "cards",
-                    "variant": "four quiet items",
-                    "source": "how-long",
-                    "collapse": "stack"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "your-rights"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "children"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 9,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "the-service"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "your-content"
-                  },
-                  {
-                    "type": "cards",
-                    "variant": "two quiet items",
-                    "source": "your-content",
-                    "collapse": "stack"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "gift-links"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "changes-and-termination"
-                  },
-                  {
-                    "type": "cards",
-                    "variant": "one quiet item",
-                    "source": "changes-and-termination",
-                    "collapse": "stack"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "disclaimer-and-liability"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund-policy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "Eligible and Not eligible as two plain items",
-                    "source": "the-rule",
-                    "collapse": "stack"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "two plain steps with a link to the contact page",
-                    "source": "how-to-ask"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "variant": "first screen: headline column beside one tool card",
-            "children": [
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "hero",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "media",
-                    "label": "recipient photo",
-                    "emphasis": "quiet",
-                    "collapse": "hide"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one card: drawn cake left, controls right, send button and l",
-                    "capability": "cake-designer"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "eight plain items in two rows of four, no icons",
-                    "source": "build-the-cake",
-                    "collapse": "stack"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "three plain numbered steps, numbers at text size",
-                    "source": "send-it-as-a-link"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "send-it-as-a-link",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "variant": "surface-coloured band",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "free-and-paid"
-                  },
-                  {
-                    "type": "table",
-                    "source": "free-and-paid",
-                    "mobilePresentation": "cards"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "free-and-paid",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "privacy-line"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "variant": "question rows that open on click, one style site-wide"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "actions",
-                    "variant": "one link in the tool's own verb, Make a cake now, href #cake",
-                    "source": "closing"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "closing",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/billing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "statusStrip",
+                  "variant": "one card per owned thing: plan and renewal date, photo cakes",
+                  "source": "what-you-see"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "cancel-or-change"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help-with"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-happens-next"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "one frosted card: the cake canvas above, the name field and",
+                  "capability": "cake-decorator"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the send step of the same card: one primary button, progress",
+                  "capability": "save-cake-link"
+                },
+                {
+                  "type": "tool",
+                  "variant": "collapsed paid extras inside the same card: photo, music and",
+                  "emphasis": "quiet",
+                  "capability": "photo-cake-gift"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "examples-and-limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "examples-and-limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "make-one"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "actions",
+                  "label": "Make a cake"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "cake-designer",
-      "title": "Decorate a cake",
-      "jtbd": "Draw a cake in the browser from the visitor's choices of shape, 1-3 tiers, frosting colour, drip, piping, toppings and candles, with a name and message written on it.",
-      "inputs": [
-        {
-          "id": "shape",
-          "kind": "select",
-          "label": "Shape",
-          "required": true,
-          "options": [
-            {
-              "value": "round",
-              "label": "Round"
-            },
-            {
-              "value": "heart",
-              "label": "Heart"
-            },
-            {
-              "value": "square",
-              "label": "Square"
-            },
-            {
-              "value": "petal",
-              "label": "Petal"
-            }
-          ]
-        },
-        {
-          "id": "tiers",
-          "kind": "select",
-          "label": "Tiers",
-          "required": true,
-          "options": [
-            {
-              "value": "1",
-              "label": "1"
-            },
-            {
-              "value": "2",
-              "label": "2"
-            },
-            {
-              "value": "3",
-              "label": "3"
-            }
-          ]
-        },
-        {
-          "id": "frosting",
-          "kind": "select",
-          "label": "Frosting colour",
-          "required": true,
-          "options": [
-            {
-              "value": "pink",
-              "label": "Pink"
-            },
-            {
-              "value": "chocolate",
-              "label": "Chocolate"
-            },
-            {
-              "value": "vanilla",
-              "label": "Vanilla"
-            },
-            {
-              "value": "mint",
-              "label": "Mint"
-            },
-            {
-              "value": "blue",
-              "label": "Blue"
-            },
-            {
-              "value": "white",
-              "label": "White"
-            }
-          ]
-        },
-        {
-          "id": "drip",
-          "kind": "select",
-          "label": "Drip",
-          "options": [
-            {
-              "value": "none",
-              "label": "None"
-            },
-            {
-              "value": "chocolate",
-              "label": "Chocolate"
-            },
-            {
-              "value": "white",
-              "label": "White"
-            },
-            {
-              "value": "raspberry",
-              "label": "Raspberry"
-            }
-          ]
-        },
-        {
-          "id": "piping",
-          "kind": "select",
-          "label": "Piping",
-          "options": [
-            {
-              "value": "none",
-              "label": "None"
-            },
-            {
-              "value": "shell",
-              "label": "Shell border"
-            },
-            {
-              "value": "dots",
-              "label": "Dots"
-            },
-            {
-              "value": "swirl",
-              "label": "Swirl"
-            }
-          ]
-        },
-        {
-          "id": "topping",
-          "kind": "select",
-          "label": "Toppings",
-          "options": [
-            {
-              "value": "strawberries",
-              "label": "Strawberries"
-            },
-            {
-              "value": "sprinkles",
-              "label": "Sprinkles"
-            },
-            {
-              "value": "cherries",
-              "label": "Cherries"
-            },
-            {
-              "value": "macarons",
-              "label": "Macarons"
-            }
-          ]
-        },
-        {
-          "id": "candles",
-          "kind": "number",
-          "label": "Candles",
-          "placeholder": "3",
-          "required": true
-        },
-        {
-          "id": "cake-name",
-          "kind": "text",
-          "label": "Their name",
-          "placeholder": "Maya",
-          "required": true
-        },
-        {
-          "id": "cake-message",
-          "kind": "text",
-          "label": "Message (120 characters)",
-          "placeholder": "Happy birthday, you old thing.",
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "a short wish of 5-120 characters typed on a phone"
+  {
+    "id": "cake-decorator",
+    "title": "Cake Decorator",
+    "jtbd": "Draw a cake in the browser from the visitor's choices of shape, 1-3 tiers, frosting colour, drip, piping, toppings and candles, with a name and message written on it.",
+    "inputs": [
+      {
+        "id": "shape",
+        "kind": "select",
+        "label": "Cake shape",
+        "required": true,
+        "options": [
+          {
+            "value": "round",
+            "label": "Round"
+          },
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "heart",
+            "label": "Heart"
           }
-        }
-      ],
-      "output": {
-        "label": "The cake",
-        "description": "An SVG cake in #cake-canvas that redraws at once on every change: shape buttons [data-shape], tier buttons [data-tiers], swatches [data-frosting], rows [data-drip] and [data-piping], topping buttons ["
+        ]
       },
-      "acceptance": [
-        {
-          "id": "basic",
-          "given": {
-            "shape": "heart",
-            "tiers": "2",
-            "frosting": "pink",
-            "cake-name": "Maya",
-            "cake-message": "Happy birthday, you old thing."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Maya"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "[data-tiers]",
-              "nth": 1
-            },
-            {
-              "do": "click",
-              "target": "[data-shape]",
-              "nth": 1
-            },
-            {
-              "do": "type",
-              "target": "#cake-name",
-              "text": "Maya"
-            },
-            {
-              "do": "assert-text",
-              "target": "#cake-canvas",
-              "contains": "Maya"
-            },
-            {
-              "do": "click",
-              "target": "#blow-out"
-            },
-            {
-              "do": "assert-attr",
-              "target": "#blow-out",
-              "attr": "aria-pressed",
-              "equals": "true"
-            }
-          ]
-        },
-        {
-          "id": "no-name",
-          "given": {
-            "shape": "round",
-            "tiers": "1",
-            "frosting": "vanilla",
-            "cake-name": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Add their name first"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "#send-cake"
-            }
-          ],
-          "expectedState": "error"
-        },
-        {
-          "id": "toppers-undo",
-          "given": {
-            "shape": "round",
-            "tiers": "1",
-            "frosting": "chocolate",
-            "cake-name": "Leo"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Leo"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "[data-topping]",
-              "nth": 0
-            },
-            {
-              "do": "click",
-              "target": "#cake-canvas",
-              "nth": 0
-            },
-            {
-              "do": "assert-count",
-              "target": "#cake-canvas [data-topper]",
-              "min": 1
-            },
-            {
-              "do": "click",
-              "target": "#undo"
-            },
-            {
-              "do": "assert-count",
-              "target": "#cake-canvas [data-topper]",
-              "min": 0,
-              "max": 0
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The cake is drawn by the visitor's own browser; nothing leaves the device until Send is pressed."
-    },
-    {
-      "id": "gift-link",
-      "title": "Send the cake as a link",
-      "jtbd": "Save the finished cake as a private link that shows the cake, plays the message and lets the recipient blow out the candles.",
-      "inputs": [
-        {
-          "id": "cake-name",
-          "kind": "text",
-          "label": "Their name",
-          "placeholder": "Maya",
-          "required": true
-        },
-        {
-          "id": "cake-message",
-          "kind": "text",
-          "label": "Message",
-          "placeholder": "Happy birthday, you old thing.",
-          "multiline": true
-        }
-      ],
-      "output": {
-        "label": "The gift link",
-        "description": "The primary button #send-cake is not ready (aria-disabled, label Add their name first) until #cake-name has text, then reads Send this cake; a press with no name shows the line Add their name first an"
+      {
+        "id": "tiers",
+        "kind": "number",
+        "label": "Tiers (1 to 3)",
+        "placeholder": "1",
+        "required": true
       },
-      "acceptance": [
-        {
-          "id": "sent",
-          "given": {
-            "cake-name": "Maya",
-            "cake-message": "Happy birthday, you old thing."
+      {
+        "id": "frost",
+        "kind": "select",
+        "label": "Frosting colour",
+        "required": true,
+        "options": [
+          {
+            "value": "white",
+            "label": "White"
           },
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "#send-cake"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-gift-link]",
-              "attr": "data-state",
-              "value": "saved",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-gift-link]",
-              "contains": "/g/"
-            }
-          ],
-          "setup": [
-            {
-              "toolId": "cake-designer",
-              "acceptanceId": "basic"
-            }
-          ]
-        }
-      ],
-      "execution": "server",
-      "privacy": "upload-ephemeral",
-      "privacyNote": "On Send the cake design, name and message go to this site's own store and are kept 90 days unless deleted; no account, email or card detail is sent. Nothing is sent to any outside provider."
-    },
-    {
-      "id": "photo-gift",
-      "title": "Photo Gift upgrade",
-      "jtbd": "Place the visitor's uploaded photo on the cake, add up to 60 seconds of chosen music and a 500-character message once the Stripe payment is confirmed.",
-      "inputs": [
-        {
-          "id": "gift-photo",
-          "kind": "file",
-          "label": "Their photo",
-          "required": true,
-          "typical": {
-            "kind": "photo",
-            "profile": "a 12 MP phone JPEG, 2-6 MB"
+          {
+            "value": "light-grey",
+            "label": "Light grey"
+          },
+          {
+            "value": "grey",
+            "label": "Grey"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
           }
-        },
-        {
-          "id": "music",
-          "kind": "select",
-          "label": "Music",
-          "options": [
-            {
-              "value": "happy-birthday",
-              "label": "Happy Birthday"
-            },
-            {
-              "value": "confetti",
-              "label": "Confetti"
-            }
-          ]
-        },
-        {
-          "id": "card",
-          "kind": "select",
-          "label": "Gift card",
-          "options": [
-            {
-              "value": "confetti",
-              "label": "Confetti"
-            },
-            {
-              "value": "stars",
-              "label": "Stars"
-            }
-          ]
-        },
-        {
-          "id": "cake-message",
-          "kind": "text",
-          "label": "Message (500 characters)",
-          "placeholder": "A longer message.",
-          "multiline": true
-        }
-      ],
-      "output": {
-        "label": "The upgraded gift",
-        "description": "The upgrade card [data-upgrade] shows Photo Gift at $2.99 paid once; the photo from #gift-photo is placed on the cake as a movable topper [data-topper] and the message is accepted up to 500 characters"
+        ]
       },
-      "acceptance": [
-        {
-          "id": "photo-placed",
-          "given": {
-            "cake-message": "A longer message."
+      {
+        "id": "piping",
+        "kind": "select",
+        "label": "Piping",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
           },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Photo Gift"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "gift-photo",
-              "fixture": "image-png"
-            },
-            {
-              "do": "assert-count",
-              "target": "#cake-canvas [data-topper=data-photo]",
-              "min": 1
-            },
-            {
-              "do": "assert-attr",
-              "target": "[data-shipsite-checkout]",
-              "attr": "data-product",
-              "equals": "photo-gift"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-upgrade]",
-              "contains": "$2.99"
-            }
-          ],
-          "setup": [
-            {
-              "toolId": "cake-designer",
-              "acceptanceId": "basic"
-            }
-          ]
-        }
-      ],
-      "execution": "server",
-      "privacy": "upload-ephemeral",
-      "privacyNote": "The photo is uploaded to this site's own storage for the paid gift's one-year life; payment happens on Stripe's checkout and card details never reach this site."
-    },
-    {
-      "id": "contact-message",
-      "title": "Contact form",
-      "jtbd": "Send the visitor's message (name, email, topic and text) from the contact form to the person who runs the site and show a status line saying whether it was sent.",
-      "inputs": [
-        {
-          "id": "contact-name",
-          "kind": "text",
-          "label": "Your name",
-          "placeholder": "Sam",
-          "required": true
-        },
-        {
-          "id": "contact-email",
-          "kind": "text",
-          "label": "Email",
-          "placeholder": "sam@example.com",
-          "required": true
-        },
-        {
-          "id": "contact-topic",
-          "kind": "select",
-          "label": "What is it about",
-          "required": true,
-          "options": [
-            {
-              "value": "cake",
-              "label": "A cake that looks wrong"
-            },
-            {
-              "value": "feature",
-              "label": "A missing feature"
-            },
-            {
-              "value": "payment",
-              "label": "A payment or refund"
-            },
-            {
-              "value": "privacy",
-              "label": "A privacy request"
-            }
-          ]
-        },
-        {
-          "id": "contact-message",
-          "kind": "text",
-          "label": "Your message",
-          "placeholder": "What happened?",
-          "required": true,
-          "multiline": true
-        }
-      ],
-      "output": {
-        "label": "Status line",
-        "description": "A line under the send button saying the message was sent, or that it was not and to try again."
+          {
+            "value": "dots",
+            "label": "Dots"
+          },
+          {
+            "value": "swirls",
+            "label": "Swirls"
+          }
+        ]
       },
-      "acceptance": [
-        {
-          "id": "sent",
-          "given": {
-            "contact-name": "Sam",
-            "contact-email": "sam@example.com",
-            "contact-topic": "payment",
-            "contact-message": "Order 123, refund please."
+      {
+        "id": "drip",
+        "kind": "select",
+        "label": "Drip",
+        "required": true,
+        "options": [
+          {
+            "value": "no",
+            "label": "No drip"
           },
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "[data-shipsite-contact] button[type=submit]"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-shipsite-contact] [role=status]",
-              "contains": "sent"
-            }
-          ]
+          {
+            "value": "yes",
+            "label": "Drip"
+          }
+        ]
+      },
+      {
+        "id": "sprinkles",
+        "kind": "select",
+        "label": "Sprinkles",
+        "required": true,
+        "options": [
+          {
+            "value": "no",
+            "label": "No sprinkles"
+          },
+          {
+            "value": "yes",
+            "label": "Sprinkles"
+          }
+        ]
+      },
+      {
+        "id": "cherries",
+        "kind": "select",
+        "label": "Cherries",
+        "required": true,
+        "options": [
+          {
+            "value": "no",
+            "label": "No cherries"
+          },
+          {
+            "value": "yes",
+            "label": "Cherries"
+          }
+        ]
+      },
+      {
+        "id": "candles",
+        "kind": "number",
+        "label": "Candles (0 to 9)",
+        "placeholder": "3",
+        "required": true
+      },
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Name on the cake",
+        "placeholder": "Maya",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Message (120 characters)",
+        "placeholder": "Happy birthday!",
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "one or two sentences, 20-120 characters"
         }
-      ],
-      "execution": "server",
-      "privacy": "upload-ephemeral",
-      "privacyNote": "The form's fields go to this site's own server and on to the owner's mailbox; nothing is sent to an outside provider."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Draw a cake in the browser from the visitor's choices of shape, 1-3 tiers, frosting colour, drip, piping, toppings and candles, with a name and message written on it.",
-      "Save the finished cake as a private link that shows the cake, plays the message and lets the recipient blow out the candles.",
-      "Place the visitor's uploaded photo on the cake, add up to 60 seconds of chosen music and a 500-character message once the Stripe payment is confirmed."
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
+    "output": {
+      "label": "Your cake, drawn live",
+      "description": "A canvas #cake shows the cake in the chosen shape, tiers, frosting colour, drip, piping, sprinkles, cherries and candles with lit flames; the name is written in icing on the top tier and the message o"
+    },
+    "acceptance": [
+      {
+        "id": "name-on-cake",
+        "given": {
+          "shape": "heart",
+          "tiers": "2",
+          "frost": "white",
+          "piping": "swirls",
+          "drip": "yes",
+          "sprinkles": "yes",
+          "cherries": "no",
+          "candles": "5",
+          "name": "Maya",
+          "message": "Happy 7th, Maya!"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "for Maya"
+          },
+          {
+            "kind": "contains",
+            "value": "5 candles"
+          },
+          {
+            "kind": "not-contains",
+            "value": "cherries"
+          }
+        ],
+        "actions": [
+          {
+            "do": "select",
+            "target": "#shape",
+            "value": "heart"
+          },
+          {
+            "do": "type",
+            "target": "#name",
+            "text": "Maya"
+          },
+          {
+            "do": "wait",
+            "ms": 300
+          },
+          {
+            "do": "expect-canvas-change"
+          },
+          {
+            "do": "assert-attr",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "equals": "success"
+          }
+        ]
+      },
+      {
+        "id": "default-round",
+        "given": {
+          "shape": "round",
+          "tiers": "1",
+          "frost": "white",
+          "piping": "none",
+          "drip": "no",
+          "sprinkles": "no",
+          "cherries": "no",
+          "candles": "3",
+          "name": "Sam",
+          "message": "Happy birthday"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Round cake, 1 tier"
+          },
+          {
+            "kind": "contains",
+            "value": "for Sam"
+          }
+        ],
+        "actions": [
+          {
+            "do": "type",
+            "target": "#name",
+            "text": "Sam"
+          },
+          {
+            "do": "download",
+            "target": "Download image",
+            "minBytes": 1000,
+            "type": "png"
+          }
+        ]
+      },
+      {
+        "id": "message-too-long",
+        "given": {
+          "shape": "round",
+          "tiers": "1",
+          "frost": "white",
+          "piping": "none",
+          "drip": "no",
+          "sprinkles": "no",
+          "cherries": "no",
+          "candles": "3",
+          "name": "Sam",
+          "message": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+        },
+        "expect": [
+          {
+            "kind": "equals",
+            "value": "Keep the message to 120 characters."
+          }
+        ],
+        "actions": [
+          {
+            "do": "type",
+            "target": "#message",
+            "text": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The cake is drawn on a canvas in the visitor's browser; nothing is uploaded to draw it."
   },
+  {
+    "id": "save-cake-link",
+    "title": "Send the cake",
+    "jtbd": "Save the finished cake as a private link that shows the cake, plays the message and lets the recipient blow out the candles.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Name on the cake",
+        "placeholder": "Maya",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Message (120 characters)",
+        "placeholder": "Happy birthday!",
+        "multiline": true
+      }
+    ],
+    "output": {
+      "label": "A private link",
+      "description": "Pressing the primary button [data-send] shows 'Saving your cake…' with a progressbar, then [data-tool-output] with data-state=\"success\" shows the link https://decoratemycake.com/c/id/ in a text field,"
+    },
+    "acceptance": [
+      {
+        "id": "link-made",
+        "given": {
+          "name": "Maya",
+          "message": "Happy 7th, Maya!"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Copy link"
+          },
+          {
+            "kind": "contains",
+            "value": "Download image"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-send]"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "/c/"
+          }
+        ],
+        "setup": [
+          {
+            "toolId": "cake-decorator",
+            "acceptanceId": "name-on-cake"
+          }
+        ]
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "Only the cake's choices, name and message are saved to the site's own storage to make the link; anyone holding the link or the maker can delete the cake at any time, which removes it."
+  },
+  {
+    "id": "photo-cake-gift",
+    "title": "Photo cake gift",
+    "jtbd": "Place the visitor's uploaded photo on the cake, add up to 60 seconds of chosen music and a 500-character message once the Stripe payment is confirmed.",
+    "inputs": [
+      {
+        "id": "credit",
+        "kind": "select",
+        "label": "Gift credit",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "No credit yet"
+          },
+          {
+            "value": "have",
+            "label": "Use a gift credit"
+          }
+        ]
+      },
+      {
+        "id": "music",
+        "kind": "select",
+        "label": "Music for the cake",
+        "required": true,
+        "options": [
+          {
+            "value": "happy-piano",
+            "label": "Happy piano"
+          },
+          {
+            "value": "soft-guitar",
+            "label": "Soft guitar"
+          },
+          {
+            "value": "warm-strings",
+            "label": "Warm strings"
+          }
+        ]
+      },
+      {
+        "id": "longmessage",
+        "kind": "text",
+        "label": "Message (500 characters)",
+        "placeholder": "Happy birthday!",
+        "multiline": true
+      },
+      {
+        "id": "photo",
+        "kind": "file",
+        "label": "Photo for the top of the cake",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a 12 MP phone JPEG, 3-6 MB, portrait"
+        }
+      }
+    ],
+    "output": {
+      "label": "A photo cake link",
+      "description": "With a gift credit the photo is drawn on the top tier, the music and 500-character message are attached, and [data-tool-output] shows the /c/id/ link with 'Copy link'. Without a credit the panel shows"
+    },
+    "acceptance": [
+      {
+        "id": "photo-with-credit",
+        "given": {
+          "credit": "have",
+          "music": "happy-piano",
+          "longmessage": "Have the best day, Maya!"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1 photo"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-photo-send]"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "/c/"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "topper.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+          }
+        },
+        "setup": [
+          {
+            "toolId": "cake-decorator",
+            "acceptanceId": "name-on-cake"
+          }
+        ]
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "The photo and message are saved to the site's own storage only after the Stripe payment is confirmed, shown only to people with the private link, and deleted with the cake."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Draw a cake in the browser from the visitor's choices of shape, 1-3 tiers, frosting colour, drip, piping, toppings and candles, with a name and message written on it.","Save the finished cake as a private link that shows the cake, plays the message and lets the recipient blow out the candles.","Place the visitor's uploaded photo on the cake, add up to 60 seconds of chosen music and a 500-character message once the Stripe payment is confirmed."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "2e5cae0435ad2232b9407a344f6721baa6a99ab749dc617a41999dd746fb6db2",
   "assetPlan": [
-    {
-      "path": "/images/friends-birthday-party-phone.png",
-      "subject": "Friends at a birthday party, one reading a phone",
-      "purpose": "",
-      "alt": "Friends laughing at a birthday party while one reads something on a phone",
-      "source": "https://images.pexels.com/photos/27177970/pexels-photo-27177970.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/happy-birthday-celebration-with-friends-27177970/",
-      "license": "pexels-license",
-      "attribution": "Helena Lopes via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A small figure under the lede, 4:5 crop, 18px corners, no filter, credit in small type at its foot; hidden below 1100px so it never crowds the tool.",
-      "shape": "rounded 4:5 card"
-    },
-    {
-      "path": "/images/writing-birthday-card.png",
-      "subject": "A hand writing a card with a marker",
-      "purpose": "",
-      "alt": "A hand writing a birthday card with a marker",
-      "source": "https://images.pexels.com/photos/3951838/pexels-photo-3951838.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-writing-using-a-marker-3951838/",
-      "license": "pexels-license",
-      "attribution": "Castorly Stock via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "send-it-as-a-link",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 4:3 figure in the right five columns, 18px corners, caption under it in small type.",
-      "shape": "rounded 4:3",
-      "caption": "The message you type is the card they read beside the cake."
-    },
-    {
-      "path": "/images/keepsake-gift-ribbon.png",
-      "subject": "Gift boxes with ribbon",
-      "purpose": "",
-      "alt": "Close-up of gift boxes tied with ribbon",
-      "source": "https://images.pexels.com/photos/5872362/pexels-photo-5872362.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-black-gift-boxes-5872362/",
-      "license": "pexels-license",
-      "attribution": "Max Fischer via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "free-and-paid",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 4:3 figure at the right of the surface band.",
-      "shape": "rounded 4:3"
-    },
-    {
-      "path": "/images/birthday-cake-cutting.png",
-      "subject": "A woman cutting a piece of birthday cake",
-      "purpose": "",
-      "alt": "A woman cutting a slice of a birthday cake",
-      "source": "https://images.pexels.com/photos/17917264/pexels-photo-17917264.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-cutting-a-piece-of-cake-17917264/",
-      "license": "pexels-license",
-      "attribution": "Atlantic Ambience via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "closing",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 4:3 figure in the right five columns.",
-      "shape": "rounded 4:3"
-    },
-    {
-      "path": "/images/entities/free-monthly-cakes.svg",
-      "subject": "Cakes a month",
-      "purpose": "",
-      "alt": "Cakes a month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-monthly-cakes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/message-length.svg",
-      "subject": "Message length",
-      "purpose": "",
-      "alt": "Message length",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "message-length",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/photo.svg",
-      "subject": "Photo on the cake",
-      "purpose": "",
-      "alt": "Photo on the cake",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "photo",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/music.svg",
-      "subject": "Music when they open it",
-      "purpose": "",
-      "alt": "Music when they open it",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "music",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/card.svg",
-      "subject": "Gift card design",
-      "purpose": "",
-      "alt": "Gift card design",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "card",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/link-days.svg",
-      "subject": "Link stays live",
-      "purpose": "",
-      "alt": "Link stays live",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "link-days",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/price.svg",
-      "subject": "Price",
-      "purpose": "",
-      "alt": "Price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-gifts.svg",
-      "subject": "Gifts included",
-      "purpose": "",
-      "alt": "Gifts included",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-gifts",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-message.svg",
-      "subject": "Message length",
-      "purpose": "",
-      "alt": "Message length",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-message",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-photo.svg",
-      "subject": "Photo",
-      "purpose": "",
-      "alt": "Photo",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-photo",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-music.svg",
-      "subject": "Music",
-      "purpose": "",
-      "alt": "Music",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-music",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-card.svg",
-      "subject": "Gift card",
-      "purpose": "",
-      "alt": "Gift card",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-card",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-days.svg",
-      "subject": "Link stays live",
-      "purpose": "",
-      "alt": "Link stays live",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-days",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/data-cake.svg",
-      "subject": "Cake design, name and message",
-      "purpose": "",
-      "alt": "Cake design, name and message",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "data-cake",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/data-photo.svg",
-      "subject": "Photo",
-      "purpose": "",
-      "alt": "Photo",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "data-photo",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/data-music.svg",
-      "subject": "Music choice",
-      "purpose": "",
-      "alt": "Music choice",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "data-music",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/data-order.svg",
-      "subject": "Email address and order number",
-      "purpose": "",
-      "alt": "Email address and order number",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "data-order",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/data-card.svg",
-      "subject": "Card details",
-      "purpose": "",
-      "alt": "Card details",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "data-card",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#f9dfe2;--surface:#fff7f4;--text:#3a1a12;--accent:#d7263d;--accent-press:#b81d31;--secondary:#f2b705;--muted:#7a4a44;--edge:#3a1a12;--ground-hover:#ffe9ec;--radius-card:18px;--radius-control:14px;--radius-pill:999px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--font-display:'Baloo 2','Trebuchet MS',sans-serif;--font-body:Nunito,'Segoe UI',sans-serif}\nhtml{background:var(--background);color:var(--text);font:400 17px/1.6 var(--font-body)}\nbody{margin:0}\nh1,h2,h3,.lead{text-wrap:balance}\np,li,figcaption{text-wrap:pretty}\nh1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0 0 var(--space-3)}\nh1{font-size:clamp(40px,4.6vw,64px);font-weight:700;letter-spacing:-0.01em}\nh2{font-size:clamp(26px,2.4vw,34px)}\nh3{font-size:20px}\n.lead{font-size:19px;line-height:1.55;max-width:46ch}\np{max-width:80ch}\n.small{font-size:14px;color:var(--muted)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-5);border:2px solid transparent;border-radius:var(--radius-control);font:700 17px var(--font-body);cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out}\n.btn-primary{background:var(--accent);color:#ffffff;border-color:var(--accent)}\n.btn-primary:hover{background:var(--accent-press);border-color:var(--accent-press)}\n.btn-primary:active{background:#981628;border-color:#981628}\n.btn-primary[aria-disabled=true],.btn-primary:disabled{background:color-mix(in srgb,var(--accent) 45%,var(--background));border-color:transparent;color:#ffffff;cursor:not-allowed}\n.btn-primary[aria-disabled=true]:hover{background:color-mix(in srgb,var(--accent) 45%,var(--background))}\n.btn-secondary{background:transparent;color:var(--text);border-color:var(--edge)}\n.btn-secondary:hover{background:var(--ground-hover)}\n.btn-secondary:active{background:#ffdbe0}\n.btn-secondary:disabled{border-color:var(--muted);color:var(--muted);cursor:not-allowed}\n.btn-primary:focus-visible,.btn-secondary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.quiet-link{color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}\n.quiet-link:hover{color:var(--accent)}\n.opt{min-height:44px;padding:0 var(--space-4);border:1.5px solid var(--edge);border-radius:var(--radius-pill);background:var(--surface);color:var(--text);font:600 16px var(--font-body);cursor:pointer}\n.opt:hover{background:var(--ground-hover)}\n.opt[aria-pressed=true],.opt[aria-checked=true]{background:var(--edge);color:#ffffff}\n.opt:active{transform:translateY(1px)}\n.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.swatch{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge)}\n.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--edge);outline:3px solid var(--surface);outline-offset:-6px}\n.field,input,select,textarea{min-height:48px;padding:var(--space-2) var(--space-3);background:var(--surface);border:1.5px solid var(--edge);border-radius:10px;font:400 17px var(--font-body);color:var(--text)}\ninput:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}\nselect{appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--edge) 50%),linear-gradient(135deg,var(--edge) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}\ninput[type=range]{appearance:none;min-height:44px;padding:0;border:0;background:transparent}\ninput[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:var(--edge)}\ninput[type=range]::-moz-range-track{height:8px;border-radius:999px;background:var(--edge)}\ninput[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\ninput[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\ninput[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}\n.upload{border:2px dashed var(--edge);border-radius:var(--radius-control);padding:var(--space-5);background:var(--surface);display:flex;gap:var(--space-4);align-items:center}\n.upload.dragover{border-color:var(--accent);background:var(--ground-hover)}\n.upload:focus-within{outline:3px solid var(--accent);outline-offset:3px}\n.card{background:var(--surface);border-radius:var(--radius-card)}\n.flame{transform-origin:50% 100%;animation:flicker 900ms ease-in-out infinite}\n.blown .flame{opacity:0;animation:none}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}\n@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}\n@keyframes flicker{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.86)}}",
+  {
+    "path": "/images/friends-birthday-party-phone.png",
+    "subject": "Two friends in party hats at a kitchen table laughing at a phone, a lit candle on the table",
+    "purpose": "",
+    "alt": "Two people in orange party hats laugh at a kitchen table while one reads a phone; a candle burns on the table",
+    "source": "https://images.pexels.com/photos/27177970/pexels-photo-27177970.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/happy-birthday-celebration-with-friends-27177970/",
+    "license": "pexels-license",
+    "attribution": "Helena Lopes via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A full-width band directly under the tool card, cropped to a straight 360px strip so the faces and the phone stay in frame; no frame; a small credit line in the"
+  },
+  {
+    "path": "/images/birthday-cake-candles.png",
+    "subject": "A chocolate-decorated cake with lit pink number candles",
+    "purpose": "",
+    "alt": "Close-up of a chocolate cake topped with lit pink number candles",
+    "source": "https://images.pexels.com/photos/3859921/pexels-photo-3859921.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/candles-burning-3859921/",
+    "license": "pexels-license",
+    "attribution": "Helena Lopes via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the four steps at 4:5 with the card's 24px corners; its warm chocolate sits against the pink as a dark block",
+    "caption": "The candles are lit when the link is opened."
+  },
+  {
+    "path": "/images/writing-birthday-card.png",
+    "subject": "A hand writing birthday words in marker on a card",
+    "purpose": "",
+    "alt": "A hand writes birthday words in marker on a card with green scribbles",
+    "source": "https://images.pexels.com/photos/3951838/pexels-photo-3951838.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-writing-using-a-marker-3951838/",
+    "license": "pexels-license",
+    "attribution": "Castorly Stock via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "examples-and-limits",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the five free-and-limits points at 4:5 with 24px corners",
+    "caption": "The message is the part only you could have written."
+  },
+  {
+    "path": "/images/cake-page-birthday-cake.png",
+    "subject": "A frosted single-tier cake with piped topping on a white stand",
+    "purpose": "",
+    "alt": "A single-tier frosted cake with blue and orange piping on a white stand",
+    "source": "https://images.pexels.com/photos/27176374/pexels-photo-27176374.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/birthday-cake-and-snacks-for-1-year-old-child-27176374/",
+    "license": "pexels-license",
+    "attribution": "Helena Lopes via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/birthday-cake-with-name/",
+    "sectionId": "name-and-message",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the first section at 4:5 with 24px corners"
+  },
+  {
+    "path": "/images/keepsake-gift-ribbon.png",
+    "subject": "Two black gift boxes tied with white ribbon on a peach ground",
+    "purpose": "",
+    "alt": "Two gift boxes tied with white ribbon on a peach background",
+    "source": "https://images.pexels.com/photos/5872362/pexels-photo-5872362.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-black-gift-boxes-5872362/",
+    "license": "pexels-license",
+    "attribution": "Max Fischer via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/birthday-cake-with-photo/",
+    "sectionId": "send-it",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A square 1:1 figure beside the send-and-open steps",
+    "caption": "A photo cake is a gift you send, not something shipped."
+  },
+  {
+    "path": "/images/birthday-cake-cutting.png",
+    "subject": "Hands cutting a sliced yellow birthday cake",
+    "purpose": "",
+    "alt": "Hands cut a sliced yellow birthday cake",
+    "source": "https://images.pexels.com/photos/17917264/pexels-photo-17917264.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-cutting-a-piece-of-cake-17917264/",
+    "license": "pexels-license",
+    "attribution": "Atlantic Ambience via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/birthday-cake-with-photo/",
+    "sectionId": "photo-or-name",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Beside the photo-or-name points at 4:5"
+  },
+  {
+    "path": "/images/cake-sprinkles-toppings.png",
+    "subject": "Two chocolate cupcakes with white frosting, sprinkles and number candles",
+    "purpose": "",
+    "alt": "Two cupcakes with white frosting, sprinkles and pink number candles",
+    "source": "https://images.pexels.com/photos/28482147/pexels-photo-28482147.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/colorful-cupcakes-with-numbered-candles-for-29th-birthday-28482147/",
+    "license": "pexels-license",
+    "attribution": "juliane Monari via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/c/{id}/",
+    "sectionId": "enjoy-the-cake",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A small 4:5 figure under the headline in the right column, never larger than the cake"
+  },
+  {
+    "path": "/images/entities/name-example-maya.svg",
+    "subject": "Maya, 30",
+    "purpose": "",
+    "alt": "Maya, 30",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "name-example-maya",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/name-example-dad.svg",
+    "subject": "Dad",
+    "purpose": "",
+    "alt": "Dad",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "name-example-dad",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/name-example-nana.svg",
+    "subject": "Nana Jo",
+    "purpose": "",
+    "alt": "Nana Jo",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "name-example-nana",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/name-example-leo.svg",
+    "subject": "Leo 7",
+    "purpose": "",
+    "alt": "Leo 7",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "name-example-leo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/name-example-sam-kate.svg",
+    "subject": "Sam & Kate",
+    "purpose": "",
+    "alt": "Sam & Kate",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "name-example-sam-kate",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/name-example-rivera.svg",
+    "subject": "Ms. Rivera",
+    "purpose": "",
+    "alt": "Ms. Rivera",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "name-example-rivera",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/name-example-bill.svg",
+    "subject": "Grandpa Bill",
+    "purpose": "",
+    "alt": "Grandpa Bill",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "name-example-bill",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/name-example-ava.svg",
+    "subject": "Ava Rose",
+    "purpose": "",
+    "alt": "Ava Rose",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "name-example-ava",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/gift-credits.svg",
+    "subject": "Gift credits",
+    "purpose": "",
+    "alt": "Gift credits",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Gift credits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/how-long-it-lasts.svg",
+    "subject": "How long it lasts",
+    "purpose": "",
+    "alt": "How long it lasts",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "How long it lasts",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/renews.svg",
+    "subject": "Renews",
+    "purpose": "",
+    "alt": "Renews",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Renews",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/photo-gift.svg",
+    "subject": "Photo Gift",
+    "purpose": "",
+    "alt": "Photo Gift",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Photo Gift",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/3-gift-pack.svg",
+    "subject": "3 Gift Pack",
+    "purpose": "",
+    "alt": "3 Gift Pack",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "3 Gift Pack",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/birthday-pass-monthly.svg",
+    "subject": "Birthday Pass, monthly",
+    "purpose": "",
+    "alt": "Birthday Pass, monthly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Birthday Pass, monthly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/birthday-pass-yearly.svg",
+    "subject": "Birthday Pass, yearly",
+    "purpose": "",
+    "alt": "Birthday Pass, yearly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Birthday Pass, yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/signing-in.svg",
+    "subject": "Signing in",
+    "purpose": "",
+    "alt": "Signing in",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Signing in",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/checkout.svg",
+    "subject": "Checkout",
+    "purpose": "",
+    "alt": "Checkout",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Checkout",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/remembered-choices.svg",
+    "subject": "Remembered choices",
+    "purpose": "",
+    "alt": "Remembered choices",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Remembered choices",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#f9dfe2;--surface:#fff7f5;--text:#3a1a12;--accent:#d7263d;--accent-deep:#b81d31;--accent-pressed:#9a1628;--secondary:#ffc233;--text-soft:rgba(58,26,18,.72);--edge:rgba(58,26,18,.6);--font:'Nunito Sans',system-ui,sans-serif;--heading:'Baloo 2',system-ui,sans-serif;--r-card:24px;--r-ctl:12px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;--max:1200px}\nhtml{background:var(--background);color:var(--text);font:18px/1.6 var(--font);-webkit-text-size-adjust:100%}\nbody{margin:0}\nh1,h2,h3,.lead{text-wrap:balance}\np,li,figcaption{text-wrap:pretty}\nh1,h2,h3{font-family:var(--heading);font-weight:600;line-height:1.15;margin:0 0 var(--s2)}\n.container{max-width:var(--max);margin:0 auto;padding:0 var(--s3)}\n@media(max-width:600px){.container{padding:0 var(--s1)}html{font-size:17px}}\na{color:inherit}\na:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--text);outline-offset:2px}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s3);border:0;border-radius:var(--r-ctl);background:var(--accent);color:#fff;font:700 18px/1 var(--font);cursor:pointer;text-decoration:none;transition:background-color 120ms ease}\n.btn:hover{background:var(--accent-deep)}\n.btn:active{background:var(--accent-pressed)}\n.btn[aria-disabled=\"true\"]{opacity:.45;cursor:not-allowed}\n.btn[aria-disabled=\"true\"]:hover{background:var(--accent)}\n.btn:disabled{background:var(--surface);color:rgba(58,26,18,.45);cursor:not-allowed}\n.link{background:none;border:0;padding:6px 0;color:var(--text);font:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;min-height:24px}\n.link:hover{text-decoration-color:var(--accent);font-weight:700}\ninput[type=text],input[type=email],input[type=number],select,textarea{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--edge);border-radius:var(--r-ctl);background-color:var(--surface);color:var(--text);font:inherit}\nselect{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}\ninput:hover,select:hover,textarea:hover{border-color:var(--text)}\ninput:focus,select:focus,textarea:focus{border-color:var(--accent);border-width:2px}\ninput[aria-invalid=\"true\"],textarea[aria-invalid=\"true\"]{border-color:var(--accent)}\ninput[type=range]{accent-color:var(--accent);min-height:44px;border:0;padding:0;background:transparent}\ninput[type=checkbox],input[type=radio]{accent-color:var(--accent);width:24px;height:24px}\n.seg{display:flex;gap:var(--s1);flex-wrap:wrap}\n.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}\n.seg button:hover{background:#fbeef0}\n.seg button[aria-pressed=\"true\"]{background:var(--text);color:var(--surface);border-color:var(--text)}\n.drop{border:1.5px dashed var(--edge);border-radius:var(--r-ctl);padding:var(--s3);background:var(--surface);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}\n.drop.dragover{border:2px solid var(--accent);background:#fbe9ec}\n.drop .btn{background:var(--surface);color:var(--text);border:1.5px solid var(--text)}\n.drop .btn:hover{background:#fbeef0}\n.card{background:var(--surface);border-radius:var(--r-card);padding:var(--s3)}\n.card .card{border-radius:calc(var(--r-card) - var(--s3))}\n.bar{height:8px;border-radius:999px;background:rgba(58,26,18,.14);overflow:hidden}\n.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width 240ms ease-out}\n.enter{animation:enter 240ms cubic-bezier(.3,0,.2,1)}\n@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n.flame{transform-origin:50% 100%;animation:flicker 1.2s ease-in-out infinite alternate}\n@keyframes flicker{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(1.12) rotate(3deg)}}\nfigure{margin:0}\nfigure img{display:block;width:100%;height:auto;border-radius:var(--r-card)}\nfigcaption{font-size:15px;color:var(--text-soft);margin-top:var(--s1)}\n@media(prefers-reduced-motion:reduce){.flame,.enter{animation:none}.bar>i,.btn{transition:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "cake-designer",
-      "gift-link",
-      "photo-gift",
-      "contact-message"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "cake-decorator",
+    "save-cake-link",
+    "photo-cake-gift"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"],
   "ogImage": "/images/friends-birthday-party-phone.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Make a cake",
-      "links": [
-        {
-          "label": "Decorate a cake",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Help",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund policy",
-          "href": "/refund-policy/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Decorate a Cake Online is an independent site run by its owner. It makes digital cakes only: nothing is baked, printed or shipped. Payments are processed by Stripe.",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
+  {
+    "title": "Make a cake",
+    "links": [
+      {
+        "label": "Cake Decorator",
+        "href": "/"
+      },
+      {
+        "label": "Cake With a Name",
+        "href": "/birthday-cake-with-name/"
+      },
+      {
+        "label": "Cake With a Photo",
+        "href": "/birthday-cake-with-photo/"
+      }
+    ]
+  },
+  {
+    "title": "Your cakes",
+    "links": [
+      {
+        "label": "Your Plan",
+        "href": "/billing/"
+      }
+    ]
+  },
+  {
+    "title": "Prices and help",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Request a refund",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
     ]
   }
+],
+  "footerNote": "Decorate a Cake Online is an independent site run by its owner. It makes a cake on a screen, not one from a shop: nothing is baked, printed or shipped. Photos: Helena Lopes, Atlantic Ambience, juliane Monari, Max Fischer and Castorly Stock via Pexels."
 }

@@ -1,0 +1,49 @@
+{
+  "title": "How to Get a Refund | Decorate a Cake Online",
+  "description": "How to request a refund from Decorate a Cake Online: what to send, what is checked, and when the money returns to your card or bank.",
+  "h1": "How to get a refund",
+  "heroText": "Refund requests go through the message form on the contact page. Whether a purchase qualifies is decided by the refund policy, which this page turns into a short procedure.",
+  "ctas": [
+    {
+      "label": "Start a refund request",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps-to-request",
+      "title": "How to request",
+      "body": "Send one message with the four details below and you will not be asked for them again.",
+      "steps": [
+        {
+          "title": "Name the purchase",
+          "body": "Write the plan exactly as it appears on your statement: Photo Gift, 3 Gift Pack, Birthday Pass monthly or Birthday Pass yearly. The [pricing page](/pricing/) lists them."
+        },
+        {
+          "title": "Add the payment details",
+          "body": "Give the date, the amount and the currency as shown by your bank or card."
+        },
+        {
+          "title": "Say whether you used it",
+          "body": "State if a gift credit was used or a photo cake was made. Unused purchases inside the refund window are returned in full."
+        },
+        {
+          "title": "Confirm the account",
+          "body": "If you paid while signed in, send the message from the same address so the order can be found. You do not need to sign up again."
+        }
+      ]
+    },
+    {
+      "id": "after-you-send",
+      "title": "After you send",
+      "body": "Each request is checked against the recorded payment and answered on working days, usually within two days. Approved refunds go back to the card or account that paid, and your bank sets how long that takes.",
+      "items": [
+        {
+          "title": "Before you ask",
+          "body": "Read the full [refund policy](/refund-policy/) to see which purchases are not returned, such as a partly used pack or a started month."
+        }
+      ]
+    }
+  ]
+}

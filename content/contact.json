@@ -1,75 +1,58 @@
 {
   "title": "Contact | Decorate a Cake Online",
-  "description": "Write to Decorate a Cake Online through the contact form about a cake that looks wrong, a missing feature, a payment or refund, or a privacy request.",
-  "h1": "Contact Decorate a Cake Online",
-  "heroText": "Use the form on this page to write to the person who runs this site. Messages arrive directly and are answered in the order they come in.",
+  "description": "Write to the owner of Decorate a Cake Online through the contact form: a cake that looks wrong, a payment question, or a request to remove a photo.",
+  "h1": "Contact",
+  "heroText": "Use the message form on this page to reach the person who runs Decorate a Cake Online. Tell us what went wrong and what you expected, and you will get a reply by email.",
   "ctas": [
     {
-      "label": "Send a message",
-      "href": "/contact/",
+      "label": "Try the free cake tool",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Include what is listed with each kind of message so it can be acted on without back-and-forth.",
+      "title": "What to write and what to include",
+      "body": "One message, one subject, with the details listed beside it, is answered fastest.",
       "items": [
         {
           "title": "A cake that looks wrong",
-          "body": "Send the gift link and say what you expected instead. A screenshot of your phone or browser helps."
+          "body": "Send the cake's private link and say what you expected: a drip or piping that renders oddly, a name that does not fit, candles that will not blow out."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you were trying to make, for example a colour or topping you could not find."
+          "title": "Photo, music or message not working",
+          "body": "Send the order confirmation and the cake link. Say which paid option you bought and whether the photo, the track or the text is missing."
         },
         {
-          "title": "A payment or refund question",
-          "body": "Include the order number from your Stripe receipt. The rules are on the [refund policy](/refund-policy/)."
+          "title": "A payment question",
+          "body": "Include the date, the amount and the plan name from your bank statement. Refund requests follow the [refund policy](/refund-policy/)."
         },
         {
-          "title": "A privacy request",
-          "body": "Send the gift link and say whether you want it deleted or a copy of what is stored. Your rights are on the [privacy page](/privacy/)."
+          "title": "Remove my photo or name",
+          "body": "Send the link to the cake and the address you want the reply sent to. Removal requests are handled under the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "A feature you wish existed",
+          "body": "Say what you wanted to make, for example a birthday message in another script, and where you stopped. The [home page](/) shows what the tool does today."
         }
       ]
     },
     {
-      "id": "not-covered",
-      "title": "What cannot be helped with",
-      "body": "Some requests belong elsewhere.",
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Decorate a Cake Online makes a cake on screen, not a real one. We cannot bake, deliver or advise on a physical cake, recover a link you did not save, or move a paid cake to a different account than the one that paid.",
       "items": [
         {
-          "title": "Real cakes and printing",
-          "body": "This site makes digital cakes only, so it cannot bake, print or ship anything."
-        },
-        {
-          "title": "Other cake apps",
-          "body": "Problems inside an app you downloaded go to that app's support."
-        },
-        {
-          "title": "Card details",
-          "body": "Payments go through Stripe, so a question about a card itself goes to your bank or Stripe."
+          "title": "No sign up means no account history",
+          "body": "A free cake made with no sign up is found only through its link. Keep the link when you save the cake."
         }
       ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Messages are read by the owner and answered on working days, usually within two days. Payment and removal requests are handled first."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Decorate a Cake Online"
-      },
-      {
-        "@type": "ContactPage",
-        "@id": "https://site.example/contact/#page",
-        "name": "Contact Decorate a Cake Online",
-        "publisher": {
-          "@id": "https://site.example/#org"
-        }
-      }
-    ]
-  }
+  ]
 }

@@ -1,0 +1,165 @@
+{
+  "title": "Birthday Cake With a Photo: Design a Cake Online Free",
+  "description": "Decorate a birthday cake online free, then add a photo, music and a message as a gift. The recipient gets a private link and blows out the candles.",
+  "h1": "Birthday cake with a photo",
+  "heroText": "Design a cake online free with photo, music and a message: start by decorating the cake, then add your picture and send it as a gift link. Drawing the cake costs nothing and needs no sign-up.",
+  "ctas": [
+    {
+      "label": "Decorate my photo cake",
+      "href": "/birthday-cake-with-photo/",
+      "primary": true
+    },
+    {
+      "label": "See gift prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "photo-on-cake",
+      "title": "Your photo on the cake",
+      "body": "A photo cake is the finished cake with your picture on it, a message of up to 500 characters and up to 60 seconds of music you choose. The photo, music and message are unlocked by a gift credit, and your cake is saved once the payment is confirmed.",
+      "items": [
+        {
+          "title": "1 photo per cake",
+          "body": "Upload one picture from your device. It sits on the top of the cake you decorated, above the icing and under the candles."
+        },
+        {
+          "title": "A written message",
+          "body": "Write up to 500 characters. The birthday person reads it on the cake card when they open their link."
+        },
+        {
+          "title": "Up to 60 seconds of music",
+          "body": "Pick one track per cake from the site's list. It plays for the recipient with the cake."
+        },
+        {
+          "title": "Saved as a private link",
+          "body": "Only people who receive the link can open the cake. Share it by any messenger and delete the cake later from [your plan page](/billing/)."
+        }
+      ]
+    },
+    {
+      "id": "choose-photo",
+      "title": "Choose a photo that reads well",
+      "body": "The picture is small on the cake, so a close, sharp photo works better than a wide group shot. A few simple checks before you upload save a redo.",
+      "items": [
+        {
+          "title": "Fill the frame with the face",
+          "body": "Crop in on the birthday person before uploading. Faces that are tiny in the original stay tiny on the cake."
+        },
+        {
+          "title": "Use even light",
+          "body": "A photo taken in daylight or a lit room keeps its colours. Dark phone shots turn muddy when they shrink."
+        },
+        {
+          "title": "Avoid busy backgrounds",
+          "body": "A plain wall behind the subject lets the picture stand out against the frosting colour you picked."
+        },
+        {
+          "title": "Keep it upright",
+          "body": "Turn a sideways photo the right way up first, so the picture does not sit at an angle on the cake."
+        }
+      ]
+    },
+    {
+      "id": "send-it",
+      "title": "Send and open the cake",
+      "body": "When the cake is ready you get a private link to send. Nothing is baked, printed or shipped: the whole gift lives on the screen.",
+      "steps": [
+        {
+          "title": "Send the link",
+          "body": "Share the private link in a message or a chat. Your recipient does not need an account to open it."
+        },
+        {
+          "title": "They read and listen",
+          "body": "The cake card shows your photo, your message and the candles you added, and plays your music."
+        },
+        {
+          "title": "They blow out the candles",
+          "body": "The recipient finishes the cake by blowing out the candles, which turns a decorated cake into a small event."
+        }
+      ]
+    },
+    {
+      "id": "photo-or-name",
+      "title": "Photo or name",
+      "body": "A photo is one way to make a cake theirs. If you would rather keep the gift free, a [cake with the birthday person's name](/birthday-cake-with-name/) written in icing costs nothing.",
+      "items": [
+        {
+          "title": "Cake with a photo",
+          "body": "Best when you have a picture that makes them laugh or melt. It needs a gift credit from the plans."
+        },
+        {
+          "title": "Cake with a name",
+          "body": "Best for a quick surprise. Decorate, write the name on it, and send the link without paying."
+        }
+      ]
+    },
+    {
+      "id": "make-your-photo-cake",
+      "title": "Make your photo cake",
+      "body": "Your picture and the cake are one step away at the top of this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the photo cake really free?",
+      "answer": "Decorating the cake is free and needs no sign-up. Adding your photo, music and message is the paid part: one gift credit covers one cake, and credits come from the plans on the pricing page."
+    },
+    {
+      "question": "Is this a cake I can eat?",
+      "answer": "No. Decorate a Cake Online makes a cake on a screen, not one from a shop. Your recipient opens a link, sees the cake you designed with your photo and message, and blows out the candles."
+    },
+    {
+      "question": "What can I write on the cake?",
+      "answer": "A message of up to 500 characters goes on the gift card with your photo. The birthday name and a short greeting are also written on the cake itself while you decorate it."
+    },
+    {
+      "question": "Who can see the cake I send?",
+      "answer": "Only the people you send the private link to. Search engines do not list these pages. If you change your mind, you can delete the cake and its photo from your plan page."
+    },
+    {
+      "question": "Can I add more than one photo or song?",
+      "answer": "Each cake carries 1 photo and 1 music track of up to 60 seconds. To use a second picture or song, make a second cake; each one needs its own gift credit. You can also start over from the [free cake maker](/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Decorate a Cake Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "Decorate a birthday cake online free, then add a photo, music and a message and send it as a private link.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Decorate a Cake Online"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Decorate a Cake Online",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cake With a Photo",
+            "item": "https://site.example/birthday-cake-with-photo/"
+          }
+        ]
+      }
+    ]
+  }
+}

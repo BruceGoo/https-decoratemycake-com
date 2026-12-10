@@ -1,40 +1,75 @@
 {
-  "title": "Refund Policy — Decorate a Cake Online",
-  "description": "Refund Policy for Decorate a Cake Online: data practices, commitments, and how to reach the operator.",
+  "title": "Refund Policy | Decorate a Cake Online",
+  "description": "Refund policy for Decorate a Cake Online: when one-time gift credits and the Birthday Pass are refunded, how to cancel, and your statutory rights.",
   "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Decorate a Cake Online. Practices change only after this page is updated.",
-  "ctas": [],
-  "sections": [
+  "heroText": "Everything sold here is a digital product: gift credits, a photo on a cake, music and a message. This page explains which purchases can be refunded and which cannot.",
+  "ctas": [
     {
-      "id": "14-day-refund-for-an-unopened-paid-gift",
-      "title": "14-Day Refund For An Unopened Paid Gift",
-      "body": "Paid gifts are one-time purchases: you pay once and nothing renews. Payments are taken by Stripe, a payment provider; this site never sees or stores your card details. The price and any tax are shown before you pay. If you change your mind before paying, leave the checkout page: nothing is charged. For 14 days after a payment you can ask for a full refund while the gift has not been opened yet. Ask through the [contact page](/contact/) with the order number on your Stripe receipt; the money goes back to the same card."
-    },
-    {
-      "id": "opened-gifts-non-refundable-one-free-remake",
-      "title": "Opened Gifts Non-Refundable; One Free Remake",
-      "body": "A gift that has already been opened is not refunded: the recipient has seen the photo, message, music and card it paid for. If a paid gift does not work as described (a photo that does not show, music that does not play, a card that does not open), ask through the [contact page](/contact/) within 90 days of payment: the gift is remade once free of charge, or refunded if a remake cannot fix it. Nothing here limits the rights you have under the consumer law of where you live."
-    },
-    {
-      "id": "if-subscriptions-are-sold-renewal-period-and-one",
-      "title": "If Subscriptions Are Sold: Renewal Period And One-Click Cancellation Via The Stripe Customer Portal",
-      "body": "This site sells no subscription today. Every paid option on the [pricing page](/pricing/) is paid once and never renews, so there is no renewal period and nothing to cancel. If a subscription is ever sold, its renewal period and how to cancel it will be written here and on the pricing page before it goes on sale."
-    },
-    {
-      "id": "how-to-request-a-refund-contact-path",
-      "title": "How To Request A Refund (Contact Path)",
-      "body": "Use the [contact page](/contact/) with the order number on your Stripe receipt and a few words about what went wrong; the operator answers and pays refunds back to the same card. You may also ask what data relates to you, request corrections, or request deletion the same way."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "label": "Request a refund",
+      "href": "/refund/",
+      "primary": true
     }
   ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-09"
-  }
+  "sections": [
+    {
+      "id": "refund-conditions",
+      "title": "What can be refunded",
+      "body": "The outcome depends on what you bought and whether you have used it.",
+      "table": {
+        "caption": "Refund conditions by purchase",
+        "columns": [
+          "Purchase",
+          "Refundable when",
+          "Not refundable"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Photo Gift",
+              "You ask within 14 days and no gift credit has been used",
+              "Any credit already used on a cake"
+            ]
+          },
+          {
+            "cells": [
+              "3 Gift Pack",
+              "You ask within 14 days and no gift credit has been used",
+              "Any credit already used on a cake"
+            ]
+          },
+          {
+            "cells": [
+              "Birthday Pass, monthly",
+              "No refund for a started month; cancel any time",
+              "Used days of the current month"
+            ]
+          },
+          {
+            "cells": [
+              "Birthday Pass, yearly",
+              "You ask within 14 days of the first payment and no photo cake has been made",
+              "Any month in which a photo cake was made"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling the Birthday Pass",
+      "body": "You can cancel the Birthday Pass at any time from [your plan page](/billing/). Cancelling keeps your photo cakes available until the end of the period you already paid for, and you are not charged again.",
+      "items": [
+        {
+          "title": "After cancelling",
+          "body": "Finished cakes keep their private links. See the [pricing page](/pricing/) for what each option includes."
+        }
+      ]
+    },
+    {
+      "id": "other-cases",
+      "title": "Duplicate or refused charges",
+      "body": "If you were charged twice for the same purchase, or a payment was taken but no credit appeared, tell us through the [contact page](/contact/). The extra charge is refunded in full to the same payment method. Nothing on this page limits rights the law of your country gives you."
+    }
+  ]
 }

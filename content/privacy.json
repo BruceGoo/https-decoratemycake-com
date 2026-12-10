@@ -1,147 +1,76 @@
 {
-  "title": "Privacy Policy | Decorate a Cake Online",
-  "description": "What Decorate a Cake Online stores when you make and send a cake, how long it is kept, how to delete it, and that payment is handled by Stripe.",
-  "h1": "Privacy Policy",
-  "heroText": "This page says plainly what Decorate a Cake Online stores when you make a cake, who can see it, how long it stays and how to delete it. Payment is handled by Stripe, and card details never reach this site.",
+  "title": "Privacy Policy - Decorate a Cake Online",
+  "description": "What Decorate a Cake Online stores (your cakes, photos, messages and account) and what it does not (sell it, read your card). How to delete your data.",
+  "h1": "Privacy policy",
+  "heroText": "Decorate a Cake Online is an independent site run by its owner. This page says what is stored when you decorate, pay for or open a cake, and how to have it deleted.",
   "ctas": [
     {
-      "label": "Decorate a free cake",
-      "href": "/",
+      "label": "Ask for your data to be deleted",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-is-stored",
+      "id": "what-we-store",
       "title": "What is stored",
-      "body": "Only what a gift needs in order to open is stored, on this site's own servers.",
-      "table": {
-        "caption": "Data stored by this site",
-        "columns": [
-          "Data",
-          "When",
-          "Why"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Cake design, name and message",
-              "Every cake",
-              "To show the cake when the link is opened"
-            ],
-            "status": "working",
-            "recordKey": "data-cake",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Photo",
-              "Paid gifts",
-              "To place on the cake"
-            ],
-            "status": "working",
-            "recordKey": "data-photo",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Music choice",
-              "Paid gifts",
-              "To play when the gift is opened"
-            ],
-            "status": "working",
-            "recordKey": "data-music",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Email address and order number",
-              "Paid gifts",
-              "Received from Stripe to link the purchase to your gifts"
-            ],
-            "status": "working",
-            "recordKey": "data-order",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Card details",
-              "Never",
-              "Payment happens on Stripe's checkout page"
-            ],
-            "status": "working",
-            "recordKey": "data-card",
-            "observedAt": "2026-12-09"
-          }
-        ],
-        "lastCheckedAt": "2026-12-09"
-      }
-    },
-    {
-      "id": "who-can-see",
-      "title": "Who can see a gift",
-      "body": "A gift is protected by its link, not by encryption: there is no list of gifts anywhere, but anyone who has the link can open it. Send the link only to the person it is for. Gift links are not indexed by search engines."
-    },
-    {
-      "id": "cookies-and-payment",
-      "title": "Cookies and payment",
-      "body": "This site sets no advertising or analytics cookies. It keeps its own anonymous count of visits and key actions (a cake started or saved, a link copied, a gift opened), sent to this site's own server as an event with the page address and no name, cookie or device identifier. When you pay, Stripe's checkout page loads on Stripe's own domain under Stripe's privacy policy; this site only receives confirmation of the payment, your email address and the order number. The order record is kept for 7 years for accounting and then deleted; server access logs are kept for at most 30 days by the hosting provider. A gift's access and delete tokens stay in your own browser, and the server holds only a coded copy of them."
-    },
-    {
-      "id": "how-long",
-      "title": "How long it is kept",
-      "body": "A gift is kept while its link is live and deleted after it ends.",
+      "body": "Only what is needed to show and send your cake is kept.",
       "items": [
         {
-          "title": "Photos, messages and AI",
-          "body": "They are never used to train AI models, and only anonymous totals, such as gifts opened per week, are counted."
+          "title": "Your cakes",
+          "body": "The design choices, name, message, photo and chosen music of each cake you save, so its link keeps working."
         },
         {
-          "title": "Free cakes",
-          "body": "The link ends after 90 days."
+          "title": "Your account",
+          "body": "The name and email address that sign-in provides, used to attach plans and credits to you."
         },
         {
-          "title": "Paid gifts",
-          "body": "The link ends after one year."
+          "title": "Your payments",
+          "body": "A record of the plan and credits you bought. Card details stay with the payment processor and never reach this site."
         },
         {
-          "title": "Delete sooner",
-          "body": "Every gift page has a delete button. Deletion is completed within 48 hours."
+          "title": "Messages you send",
+          "body": "Whatever you write through the contact form, kept so your request can be answered."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-do",
+      "title": "What we do not do",
+      "body": "Your content is yours.",
+      "items": [
+        {
+          "title": "No selling of data",
+          "body": "Personal details and cakes are not sold or given to advertisers."
+        },
+        {
+          "title": "No public cakes",
+          "body": "Gift links are not listed in search engines and can be deleted from Your Plan."
+        },
+        {
+          "title": "No reading your card",
+          "body": "Payments are handled by Stripe under its own privacy terms."
         }
       ]
     },
     {
       "id": "your-rights",
-      "title": "Your rights",
-      "body": "California residents may ask to know, delete or correct personal information, and this site does not sell or share it. Use the [contact page](/contact/) with the gift link and the request."
-    },
-    {
-      "id": "children",
-      "title": "Children",
-      "body": "This site does not collect information from children under 13. A photo of a child may be put on a cake only with the consent of a parent or guardian."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 30 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Your choices",
+      "body": "You can ask for a copy of what is held about you or for all of it to be deleted at any time.",
+      "steps": [
+        {
+          "title": "Delete a single cake",
+          "body": "Remove it from Your Plan; its photo and message go with it."
+        },
+        {
+          "title": "Delete your account",
+          "body": "Write through the contact page from your sign-in email and everything linked to it is removed."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Decorate a Cake Online"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/privacy/#page",
-        "name": "Privacy Policy",
-        "publisher": {
-          "@id": "https://site.example/#org"
-        }
-      }
-    ]
+    "@type": "WebPage"
   }
 }

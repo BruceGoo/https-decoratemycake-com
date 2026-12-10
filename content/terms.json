@@ -1,74 +1,61 @@
 {
   "title": "Terms of Use | Decorate a Cake Online",
-  "description": "The terms for using Decorate a Cake Online: digital gifts only, what you may upload, who can open a gift link, and how the service may change.",
+  "description": "The terms for using Decorate a Cake Online: the free cake tool, paid photo cakes, what you may upload, and who is responsible for what.",
   "h1": "Terms of Use",
-  "heroText": "By using Decorate a Cake Online you agree to these terms. They cover what the service is, what you may upload and what happens to gifts over time.",
+  "heroText": "These terms cover everything you do on Decorate a Cake Online, from decorating a free cake to buying a photo cake. By using the site you accept them.",
   "ctas": [
     {
-      "label": "Decorate a free cake",
-      "href": "/",
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Decorate a Cake Online is an independent site run by its owner. It provides digital gifts only: no cake is baked, printed or shipped. It is not affiliated with any bakery, app or brand, and payment processing by Stripe does not make it part of Stripe."
-    },
-    {
-      "id": "your-content",
-      "title": "What you upload",
-      "body": "You confirm that you have the right to use every photo, name, message and piece of music you add.",
+      "id": "free-tool",
+      "title": "The free cake tool",
+      "body": "The free cake tool needs no sign up. You pick the shape, tiers, frosting colour, drip, piping, toppings and candles, write a name and a birthday message, and save the result as a private link.",
       "items": [
         {
-          "title": "Not allowed",
-          "body": "Anything unlawful, infringing, threatening or harassing, or a photo of a person without their consent."
+          "title": "Private links",
+          "body": "Each link shows your cake and lets the recipient blow out the candles. Whoever holds the link can open it, so share it only with people you want to see it."
         },
         {
-          "title": "Your responsibility",
-          "body": "You, not this site, are answerable for the content of a gift you send."
+          "title": "Your content",
+          "body": "Keep a copy of anything you write. The site does not promise to store a free cake for any fixed length of time."
         }
       ]
     },
     {
-      "id": "gift-links",
-      "title": "Gift links",
-      "body": "A gift is reached only by its link, and anyone holding the link can open it. Links are not guaranteed to stay available forever: a free link ends after 90 days, a paid link after one year, and either can be deleted by its maker. If a payment is reversed, the gifts it paid for end."
-    },
-    {
-      "id": "changes-and-termination",
-      "title": "Changes, removal and ending",
-      "body": "This site may change or stop the service, and removes a gift that breaks these terms within 48 hours of it being reported.",
+      "id": "paid-cakes",
+      "title": "Paid photo cakes",
+      "body": "A paid cake adds your photo, one music track of up to 60 seconds and a message of up to 500 characters. Photo Gift and 3 Gift Pack are one-time purchases. Birthday Pass is a subscription billed monthly or yearly.",
       "items": [
         {
-          "title": "Ending your use",
-          "body": "You can stop at any time and delete your gifts. Sections that by their nature should survive ending do so, including the limit below."
+          "title": "Prices and limits",
+          "body": "Current prices, credits and monthly limits are listed on the [pricing page](/pricing/) and are not repeated here."
+        },
+        {
+          "title": "When payment counts",
+          "body": "A paid cake is unlocked only after the payment provider confirms the charge."
         }
       ]
     },
     {
-      "id": "disclaimer-and-liability",
-      "title": "Disclaimers and liability",
-      "body": "The service is provided as is, without a promise that it will be uninterrupted or error-free. To the fullest extent the law allows, this site is not liable for indirect losses, and its total liability to you is limited to what you paid it, if anything. Nothing here limits rights the law gives you and that cannot be waived."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Decorate a Cake Online"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/terms/#page",
-        "name": "Terms of Use",
-        "publisher": {
-          "@id": "https://site.example/#org"
+      "id": "what-you-may-upload",
+      "title": "What you may upload",
+      "body": "You may only add a photo you took yourself or have permission to use, and music only from the tracks the site offers. Do not upload images of people who object, or material that belongs to someone else.",
+      "items": [
+        {
+          "title": "Report a cake",
+          "body": "If a cake uses your photo or name without your consent, write through the [contact page](/contact/) with its link and we will remove it."
         }
-      }
-    ]
-  }
+      ]
+    },
+    {
+      "id": "independent-site",
+      "title": "An independent site",
+      "body": "Decorate a Cake Online is an independent site run by its owner. It is not affiliated with, sponsored or endorsed by any bakery, greeting card company or game studio, and it does not sell or deliver real cakes."
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "Decorate a Cake Online",
   "short_name": "Decorate a Cake Online",
-  "description": "Decorate a cake online for free. Add a name and a message, send it as a private link, and they blow out the candles. No sign-up.",
+  "description": "Decorate a birthday cake online for free with a name and message, get a private link, and let them blow out the candles.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f9dfe2",
