@@ -1,65 +1,58 @@
 "use client";
-
-// Installs the site's event helper once per page (page_view on load, the key
-// actions through track() when they happen) and, on the production site only,
-// the owner's analytics tags read from lib/site-config.json (analyticsTags).
+// The measurement kit's watcher (platform-owned: rewritten on every build, like lib/shipsite-events.ts). Header,
+// Footer and ToolFrame mount it, so every page built on the kit reports without a line of the site's own; it renders
+// nothing, and however many are mounted, one watches.
+//   - page_view on every page and every client-side navigation;
+//   - the tool's steps from ToolFrame's data-state (lib/shipsite-steps.ts TOOL_FRAME, the kit's frame only, never a
+//     site's own [data-operation] element): task_start when it starts working, task_complete or task_error (its
+//     data-error code) when that run ends; never on page load;
+//   - export on a press of a[download] or anything marked data-shipsite-export;
+//   - paywall_shown and cta_click from the selling funnel's marks (lib/shipsite-funnel.js), unless the site installed it.
 import { useEffect } from "react";
-import siteConfig from "@/lib/site-config.json";
-import { installEvents, track } from "@/lib/track";
+import { usePathname } from "next/navigation";
+import { pageView, track, trackSeen } from "../lib/shipsite-events";
+import { installShipsiteFunnel } from "../lib/shipsite-funnel";
+import { TOOL_FRAME, toolState, toolStep, type ToolRun, type ToolState } from "../lib/shipsite-steps";
 
-type Tags = { ga4?: string; clarity?: string; cloudflare?: string; gtm?: string; plausible?: { src: string; domain: string } };
-
-function addScript(src: string, attrs: Record<string, string> = {}) {
-  const s = document.createElement("script");
-  s.src = src; s.async = true;
-  for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
-  document.head.appendChild(s);
+function watch(): void {
+  const w = window as any;
+  if (w.__shipsiteKit) return;
+  w.__shipsiteKit = true;
+  const runs = new WeakMap<Element, ToolRun>();
+  const states = new WeakMap<Element, ToolState>();
+  const read = (frame: Element) => {
+    const after = toolState(frame.getAttribute("data-state"));
+    const before = states.get(frame) ?? "idle";
+    states.set(frame, after);
+    const run = runs.get(frame) ?? { started: 0, open: false };
+    runs.set(frame, run);
+    const step = toolStep(run, before, after, frame.getAttribute("data-error"));
+    if (step) trackSeen(step.name, step.props);
+  };
+  // A frame already showing a result on load (restored, server-rendered) is its starting state, not a step.
+  document.querySelectorAll(TOOL_FRAME).forEach((frame) => states.set(frame, toolState(frame.getAttribute("data-state"))));
+  new MutationObserver((changes) => {
+    for (const change of changes) {
+      const target = change.target as Element;
+      if (change.type === "attributes" && target.matches?.(TOOL_FRAME)) read(target);
+      if (change.type === "childList") change.addedNodes.forEach((node) => {
+        if (node instanceof Element) node.querySelectorAll?.(TOOL_FRAME).forEach((frame) => { if (!states.has(frame)) states.set(frame, toolState(frame.getAttribute("data-state"))); });
+      });
+    }
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-state"] });
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element | null;
+    const control = target?.closest?.("[data-shipsite-export], a[download]");
+    if (!control) return;
+    const format = control.getAttribute("data-shipsite-export") || "";
+    trackSeen("export", /^[a-z0-9][a-z0-9_.-]{0,19}$/i.test(format) ? { format } : {});
+  }, true);
+  try { installShipsiteFunnel((name, props) => track(name, props, { kit: true })); } catch { /* the page keeps working */ }
 }
 
-function loadAnalytics(tags: Tags) {
-  if (tags.gtm) {
-    const w = window as unknown as { dataLayer: unknown[] };
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-    addScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`);
-  }
-  if (tags.ga4) {
-    const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
-    w.dataLayer = w.dataLayer || [];
-    w.gtag = function () { w.dataLayer.push(arguments); };
-    w.gtag("js", new Date());
-    w.gtag("config", tags.ga4);
-    addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`);
-  }
-  if (tags.clarity) {
-    const w = window as unknown as { clarity: { q: unknown[]; push: (...a: unknown[]) => void } };
-    const c: { q: unknown[]; push: (...a: unknown[]) => void } = { q: [], push(...args: unknown[]) { (c.q as unknown[]).push(args); } };
-    w.clarity = c;
-    addScript(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
-  }
-  if (tags.plausible?.src) {
-    addScript(tags.plausible.src, { "data-domain": tags.plausible.domain || "" });
-  }
-  if (tags.cloudflare) {
-    addScript("https://static.cloudflareinsights.com/beacon.min.js", { "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }) });
-  }
-}
-
-// Reports one event when a page that is not the tool mounts (the pricing page
-// is seen), at mount and not before.
-export function TrackMount({ name, props = {} }: { name: string; props?: Record<string, string> }) {
-  "use client";
-  useEffect(() => { track(name, props); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return null;
-}
-
-export default function SiteEvents() {
-  useEffect(() => {
-    installEvents();
-    const production = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
-    if (!production) return;
-    const tags = ((siteConfig as { analyticsTags?: Tags }).analyticsTags || {}) as Tags;
-    if (Object.keys(tags).length) loadAnalytics(tags);
-  }, []);
+export function SiteEvents() {
+  const path = usePathname();
+  useEffect(() => { watch(); }, []);
+  useEffect(() => { pageView(); }, [path]);
   return null;
 }

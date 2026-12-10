@@ -3,7 +3,7 @@ import pricingRaw from "@/content/pricing.json";
 const pricing = pricingRaw as unknown as import("@/lib/content").PageContent;
 import { PageFrame, SectionBlocks, BackToTool, chromeConfig } from "@/components/site/Blocks";
 import WeekResults from "@/components/site/WeekResults";
-import { TrackMount } from "@/components/SiteEvents";
+import { TrackMount } from "@/components/site/TrackMount";
 
 const TIERS = [
   { id: "free", name: "Free", price: "$0", period: "", note: "A cake with a name and a short message", terms: "No card and no account: there is nothing to pay, renew or cancel.", features: ["10 gifts a month", "4 shapes, 3 tiers, 6 frosting colours", "Link lives 90 days", "Message up to 120 characters"], cta: null },
