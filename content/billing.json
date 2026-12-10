@@ -8,7 +8,8 @@
       "label": "Sign in with Google",
       "href": "/billing/",
       "primary": true,
-      "action": "google_login"
+      "action": "none",
+      "note": "Accounts are not open yet. Until sign-in opens, this page describes what it will show; free cakes need no account."
     }
   ],
   "sections": [

@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_DESIGN, FROSTINGS, DRIPS, PIPINGS, CAKE_VX, CAKE_VY, CAKE_W, CAKE_H,
-  cakeSvg, hashDesign, type CakeDesign, type Topping, type PlacedTopper,
+  cakeSvg, type CakeDesign, type Topping, type PlacedTopper,
 } from "@/lib/cake";
 import { OfferCard, LimitCard, type PaywallOffer } from "@/components/Paywall";
 import { track } from "@/lib/track";
@@ -36,6 +36,8 @@ const TOPPINGS: { id: Topping; key: string }[] = [
 ];
 const TOKEN_KEY = "decoratemycake.delete-token";
 
+const loading = new Set<HTMLImageElement>();
+
 export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   const ui = rawUi as Ui;
   const [design, setDesign] = useState<CakeDesign>({ ...DEFAULT_DESIGN, name: "", message: "" });
@@ -52,6 +54,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   const [dismissed, setDismissed] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const svgHost = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const svg = useMemo(
     () => cakeSvg(design, { lit, photoUrl: photo, toppers }),
     [design, lit, photo, toppers],
@@ -65,6 +68,32 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
     if (!host) return;
     const svgEl = new DOMParser().parseFromString(svg, "text/html").querySelector("svg");
     if (svgEl) host.replaceChildren(host.ownerDocument.importNode(svgEl, true));
+    // The same drawing as raster: this canvas is the picture Download image saves.
+    const c = canvasRef.current;
+    if (c) {
+      const img = new Image();
+      // An SVG with no width/height or an empty <image href> does not load as a picture in Chromium,
+      // so the raster copy gets both fixed before it is drawn.
+      const noPhoto = svg.replace(/<image[\s\S]*?\/>/g, "");
+      // A second xmlns on the root makes the XML unparsable, so it is added only when the string lacks one.
+      const clean = photo ? svg : noPhoto;
+      const raster = clean.includes('xmlns="http://www.w3.org/2000/svg"') ? clean : clean.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
+      const sized = raster.replace("<svg ", `<svg width="${CAKE_W}" height="${CAKE_H}" `);
+      const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sized);
+      img.onload = () => {
+        c.width = img.width || CAKE_W; c.height = img.height || CAKE_H;
+        const ctx = c.getContext("2d"); if (!ctx) return;
+        ctx.fillStyle = "#fbf1ec"; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        c.dataset.drawn = String(svg.length);
+      };
+      // An unattached Image nothing else references can be collected before it loads, so each one is kept until it settles.
+      loading.add(img);
+      const settle = () => { loading.delete(img); };
+      img.addEventListener("load", settle);
+      img.addEventListener("error", settle);
+      img.src = url;
+    }
   }, [svg]);
   const deleteToken = useRef<string>("");
 
@@ -139,20 +168,16 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   }
 
   function download() {
-    const el = svgHost.current?.querySelector("svg");
-    if (!el) return;
-    const img = new Image();
-    const url = URL.createObjectURL(new Blob([el.outerHTML], { type: "image/svg+xml" }));
-    img.onload = () => {
-      const c = document.createElement("canvas");
-      c.width = 1200; c.height = Math.round(1200 * img.height / img.width);
-      const ctx = c.getContext("2d"); if (!ctx) return;
-      ctx.fillStyle = "#fbf1ec"; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
+    const src = canvasRef.current;
+    if (!src || !src.width) return;
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = Math.round(1200 * src.height / src.width);
+    const ctx = c.getContext("2d"); if (!ctx) return;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(src, 0, 0, c.width, c.height);
+    {
       c.toBlob((b) => { if (!b) return; const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "cake.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); track("export", { method: "download_image" }); }, "image/png");
     };
-    img.src = url;
   }
 
   const [credit, setCredit] = useState<"none" | "have">("none");
@@ -201,14 +226,15 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   );
 
   return (
-    <div className="tool" data-tool="cake-decorator" data-capability="cake-decorator" data-operation="tool-spec" data-state={state === "saving" ? "working" : state === "saved" ? "success" : state === "error" || state === "limit" ? "error" : "idle"}>
+    <div className="tool" data-tool="cake-decorator" data-capability="cake-decorator" data-operation="tool-spec" data-state={state === "saving" ? "working" : state === "saved" ? "success" : state === "error" || state === "limit" || messageTooLong ? "error" : "idle"}>
       <div className="tool-stage">
         <div id="cake" className="cake-canvas" data-shipsite-tool-scroll onClick={onCanvasClick} role="group"
           aria-label={fmt(ui, "cakeDrawingNamed", { shape: ui[design.shape] || design.shape, tiers: design.tiers, name: name || "…" })}
           data-selected-topping={topping}>
+          <canvas className="cake-raster" ref={canvasRef} width={CAKE_W} height={CAKE_H} aria-hidden="true" />
           <div className="cake-svg" ref={svgHost} />
         </div>
-        <p className="hint">{fmt(ui, "tapCake", { topping: ui[topping] })}</p>
+        {outputState === "error" ? null : <p className="hint">{fmt(ui, "tapCake", { topping: ui[topping] })}</p>}
         <p className="sr-only" data-tool-output data-state={outputState} aria-live="polite">{outputText}</p>
         <div className="stage-actions">
           <button type="button" id="blow-out" className="btn btn--soft" aria-pressed={!lit} onClick={() => setLit((v) => !v)}>
@@ -231,7 +257,6 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
           <textarea id="message" className="textarea" data-tool-input="message" rows={2} value={design.message} aria-invalid={messageTooLong || undefined}
             onChange={(e) => { update({ message: e.target.value }); if (e.target.value.trim().length <= maxMessage && state === "error" && error === fmt(ui, "errorMessageLong", { max: maxMessage })) { setError(null); setState("idle"); } }} />
         </label>
-        {messageTooLong ? <p className="ctl-error" role="alert">{fmt(ui, "errorMessageLong", { max: maxMessage })}</p> : null}
 
         <button type="button" id="send-cake" className="btn btn--primary primary btn--send" data-send onClick={send}
           aria-busy={state === "saving" || undefined} aria-disabled={state === "saving" || undefined}>
@@ -253,14 +278,14 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
             onChange={(e) => update({ candles: Math.max(0, Math.min(9, Number(e.target.value) || 0)) })} aria-label={ui.candles} />
           </label>
 
-        <details className="more" open>
+        {outputState === "error" ? null : <details className="more" open>
           <summary>{ui.moreOptions}</summary>
           {group(ui.drip, "drip", (v) => update({ drip: v }), [{ value: "no", on: design.drip === "none" || design.drip === "no", text: ui.no }, { value: "yes", on: !(design.drip === "none" || design.drip === "no"), text: ui.yes }])}
           {group(ui.sprinkles, "sprinkles", (v) => update({ sprinkles: v === "yes" }), [{ value: "no", on: !design.sprinkles, text: ui.no }, { value: "yes", on: Boolean(design.sprinkles), text: ui.yes }])}
           {group(ui.cherries, "cherries", (v) => update({ cherries: v === "yes" }), [{ value: "no", on: !design.cherries, text: ui.no }, { value: "yes", on: Boolean(design.cherries), text: ui.yes }])}
           {group(ui.piping, "piping", (v) => update({ piping: v as never }), PIPINGS.map((p) => ({ value: p.id, on: design.piping === p.id, text: p.id === "none" ? ui.none : ui[p.id], cls: "swatch", attrs: { "data-piping": p.id } })))}
           {group(ui.toppings, "topping", (v) => setTopping(v as never), TOPPINGS.map((t) => ({ value: t.id, on: topping === t.id, text: ui[t.key], cls: "swatch", attrs: { "data-topping": t.id } })))}
-        </details>
+        </details>}
 
         {state === "limit" ? (
           <>
@@ -285,10 +310,10 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
             </>
           ) : null}
           {state === "deleted" ? <p className="gift-link-title">{ui.deleted}</p> : null}
-          {state !== "saved" && state !== "deleted" ? <p className="hint gift-link-empty">{ui.linkHint}</p> : null}
+          {state !== "saved" && state !== "deleted" && outputState !== "error" ? <p className="hint gift-link-empty">{ui.linkHint}</p> : null}
         </div>
 
-        {!dismissed ? (
+        {!dismissed && (photo || outputState !== "error") ? (
           <details data-upgrade data-tool="photo-cake-gift" data-capability="photo-cake-gift" data-operation="tool-spec" className="upgrade" data-shipsite-paywall="result"
             open={Boolean(photo) || state === "saved"}>
             <summary className="upgrade-summary">{photo ? ui.photoAdded : ui.upgradeTitle}</summary>
@@ -309,7 +334,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
                 onChange={(e) => { update({ message: e.target.value }); if (e.target.value.trim().length <= maxMessage && error === fmt(ui, "errorMessageLong", { max: maxMessage })) { setError(null); setState("idle"); } }} />
             </label>
             {photoError ? <p className="ctl-error" role="alert">{photoError}</p> : null}
-            {credit === "none" ? <p className="hint"><a className="link" href={offer.href + "&back=" + encodeURIComponent("/birthday-cake-with-photo/?credit=1")} data-shipsite-checkout data-product="photo-gift" data-shipsite-cta="result">{ui.creditBuy}</a></p> : null}
+            {credit === "none" && outputState !== "error" ? <p className="hint">{ui.creditSoon}</p> : null}
             <button type="button" className="btn btn--primary primary btn--send" data-photo-send onClick={sendPhoto}
               aria-busy={state === "saving" || undefined} aria-disabled={state === "saving" || undefined}>{state === "saving" ? ui.sending : ui.sendPhoto}</button>
             <div className="ctl-row">

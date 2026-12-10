@@ -139,7 +139,7 @@ export function cakeSvg(d: CakeDesign, opts: { lit?: boolean; photoUrl?: string 
   const widths = tiers === 1 ? [220] : tiers === 2 ? [220, 160] : [220, 168, 116];
   const corner = shape === "square" ? 4 : shape === "round" ? 14 : shape === "heart" ? 22 : tierH / 2;
   const out: string[] = [];
-  out.push(`<svg class="cake-svg" viewBox="${CAKE_VX} ${CAKE_VY} ${W - 2 * CAKE_VX} ${H - CAKE_VY}" aria-hidden="true" focusable="false" data-cake xmlns="http://www.w3.org/2000/svg">`);
+  out.push(`<svg class="cake-svg" viewBox="${CAKE_VX} ${CAKE_VY} ${W - 2 * CAKE_VX} ${H - CAKE_VY}" aria-hidden="true" focusable="false" data-cake="" xmlns="http://www.w3.org/2000/svg">`);
   out.push(`<ellipse cx="${W / 2}" cy="${baseY + 6}" rx="200" ry="16" fill="#3a1a12" opacity="0.08"/>`);
   out.push(`<rect x="${W / 2 - 200}" y="${baseY}" width="400" height="12" rx="6" fill="#fffaf3" stroke="#3a1a12" stroke-opacity="0.12"/>`);
 

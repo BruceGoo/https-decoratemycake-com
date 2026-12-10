@@ -6,7 +6,6 @@ const page = raw as unknown as import("@/lib/content").PageContent;
 import type { PageSection } from "@/lib/content";
 import Link from "next/link";
 import { PageFrame, SectionBlocks, chromeConfig } from "@/components/site/Blocks";
-import { AccountArea } from "@/components/AccountArea";
 
 // The job is "what have I got left": the plan panel sits at the top, wide, and the copy
 // explaining gift credits and renewals follows it.
@@ -19,7 +18,7 @@ export default function BillingPage() {
           <h1 id="billing-h" className="display">{page.h1}</h1>
           <p className="lead">{page.heroText}</p>
           <div className="account-panel" data-shipsite-billing>
-            <AccountArea layout="list" />
+            <p className="hint">Sign-in is not open yet. Gift credits are kept on your device for now.</p>
           </div>
         </div>
       </section>
