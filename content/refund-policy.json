@@ -18,7 +18,7 @@
     {
       "id": "if-subscriptions-are-sold-renewal-period-and-one",
       "title": "If Subscriptions Are Sold: Renewal Period And One-Click Cancellation Via The Stripe Customer Portal",
-      "body": "This site sells no subscription today. Every paid option on the [pricing page](/pricing/) is paid once and never renews, so there is no renewal period and nothing to cancel. If a subscription is ever sold, its renewal period and how to cancel it will be written here and on the pricing page before it goes on sale."
+      "body": "This site sells no subscription today. Every paid option on the [pricing page](/pricing/) is paid once and never renews, so there is no renewal period and nothing to cancel. The free [birthday cake with a name](/birthday-cake-with-name/) page needs no payment at all. If a subscription is ever sold, its renewal period and how to cancel it will be written here and on the pricing page before it goes on sale."
     },
     {
       "id": "how-to-request-a-refund-contact-path",
