@@ -60,6 +60,11 @@ bucket_name = "decorate-cake-uploads-preview"
 name = "shipsite-site-prj-bd5a1e93-aa5-https-decoratem"
 workers_dev = true
 
+# The owner's subdomain under gongapps.cn, bound at the owner's request (not the zone's apex or www).
+[[env.production.routes]]
+pattern = "cake.gongapps.cn"
+custom_domain = true
+
 [env.production.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -75,7 +80,7 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 PRICE_PHOTO_GIFT_LIVE = "price_1UkaoDRve481GNjjPTZwB25g"
 PRICE_THREE_GIFTS_LIVE = "price_1UkaoERve481GNjjw6eEjmbq"
-NEXT_PUBLIC_SITE_URL = "https://prj-bd5a1e93-aa5-https-decoratem.shipsite-workers.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://cake.gongapps.cn"
 SHIPSITE_PROJECT_ID = "prj_bd5a1e93-aa5"
 SHIPSITE_TIERS = '[{"id":"photo-gift","credits":1},{"id":"three-gifts","credits":3}]'
 SHIPSITE_ENVIRONMENT = "production"
