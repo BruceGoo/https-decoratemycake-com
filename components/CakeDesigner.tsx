@@ -71,6 +71,8 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
     // The same drawing as raster: this canvas is the picture Download image saves.
     const c = canvasRef.current;
     if (c) {
+      // Clearing the previous picture at once shows the change before the new raster has loaded.
+      c.width = CAKE_W; c.height = CAKE_H;
       const img = new Image();
       // An SVG with no width/height or an empty <image href> does not load as a picture in Chromium,
       // so the raster copy gets both fixed before it is drawn.
