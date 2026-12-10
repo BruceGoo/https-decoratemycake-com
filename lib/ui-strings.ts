@@ -1,54 +1,137 @@
 // The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Page copy lives in content/*.json. Every label, state, error and aria-label a
+// component writes comes from here by key (uiStringsFor(language)), never a literal.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+export type UiStrings = typeof en;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+const en = {
+  skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  brandHome: "Decorate a Cake Online, home",
+  // cake designer controls
+  shape: "Shape",
+  tiers: "Tiers",
+  frosting: "Frosting colour",
+  drip: "Drip",
+  piping: "Piping",
+  toppings: "Toppings",
+  no: "No",
+  yes: "Yes",
+  credit: "Gift credit",
+  creditNone: "No credit yet",
+  creditHave: "Use a gift credit",
+  longMessage: "Long message (400 characters)",
+  errorNoCredit: "This gift needs a photo credit. Buy one below, then send.",
+  errorNoPhoto: "Add a photo first.",
+  sendPhoto: "Send the photo gift",
+  savedPhoto: "Gift saved with {count} {count, plural, one{photo} other{photos}}. ",
+  musicHappyPiano: "Happy piano",
+  musicSoftGuitar: "Soft guitar",
+  musicWarmStrings: "Warm strings",
+  tapTopping: "Tap to add",
+  cardConfetti: "Confetti",
+  cardStars: "Stars",
+  creditBuy: "Buy a Photo Gift credit ($2.99, paid once)",
+  onePhoto: "1 photo",
+  candles: "Candles",
+  theirName: "Their name",
+  message120: "Message (120 characters)",
+  message500: "Message (500 characters)",
+  music: "Music",
+  card: "Gift card",
+  moreOptions: "More options",
+  fewerOptions: "Fewer options",
+  tapCake: "Tap the cake to drop the {topping} where you want it",
+  undo: "Undo last topping",
+  chooseFile: "Choose a photo",
+  blowOut: "Blow out the candles",
+  relight: "Relight the candles",
+  sendNotReady: "Add their name first",
+  send: "Send this cake",
+  sending: "Saving your cake…",
+  savedTitle: "Your cake is saved. Send this link:",
+  copyLink: "Copy link",
+  copied: "Copied",
+  linkLivesUntil: "The link opens until {date}.",
+  deleteLink: "Delete this cake link",
+  deleteConfirm: "Delete it",
+  deleted: "The cake link is deleted.",
+  charCount: "{used}/{max}",
+  addPhoto: "Add their photo",
+  changePhoto: "Change photo",
+  removePhoto: "Remove photo",
+  photoOnCake: "Your photo is on the cake.",
+  unlocked: "Photo Gift unlocked",
+  // states and errors
+  errorName: "Add their name first",
+  errorNetwork: "That did not go through. Check your connection and press Send again.",
+  errorFreeLimit: "You have sent all 10 free cakes this month. A Photo Gift adds a photo, 60 seconds of music and a 500-character message.",
+  errorMessageLong: "Keep the message to {max} characters.",
+  errorPhotoLarge: "That photo is over 8 MB. Choose a smaller one.",
+  errorPhotoType: "Use a JPG or PNG photo.",
+  errorGeneric: "Something went wrong. Try once more.",
+  payOffline: "Payment is not connected yet, so a Photo Gift cannot be bought right now.",
+  working: "Working…",
+  // gift page
+  giftFor: "A cake for {name}",
+  giftLoading: "Opening the gift",
+  backToTool: "Decorate a cake",
+  contactTopic: "What is it about",
+  topicCake: "A cake that looks wrong", topicFeature: "A missing feature", topicPayment: "A payment or refund", topicPrivacy: "A privacy request",
+  contactError: "That did not send. Please try again.",
+  giftTap: "Tap the cake to blow out the candles",
+  giftBlown: "Candles out. Make a wish!",
+  giftRelight: "Light them again",
+  giftMakeOwn: "Make a cake for someone",
+  giftMissing: "This cake link is empty or has expired.",
+  giftFrom: "Someone made this for you",
+  giftPlayMusic: "Play music",
+  giftPauseMusic: "Pause music",
+  // contact form
+  contactName: "Your name",
+  contactEmail: "Email for the reply",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Your message was sent. We reply to the email you gave within two working days.",
+  contactInvalid: "Add a message and an email address we can reply to.",
+  contactRate: "Too many messages in an hour. Try again later.",
+  contactFailed: "That did not go through. Try once more.",
+  // paywall cards
+  limitTitle: "All 10 free cakes used this month",
+  limitUnit: "cakes a month",
+  limitWorkaround: "Or wait for next month: the free count starts again.",
+  resultTitle: "Add a photo and their song",
+  resultBulletPhoto: "Their photo placed on the cake",
+  resultBulletMusic: "60 seconds of music when the link opens",
+  resultBulletMessage: "A 500-character message and 8 gift cards",
+  resultTerms: "Paid once by Stripe. The link then lives one year.",
+  notNow: "Not now",
+  cakeDrawing: "Your cake. Pick a topping, then tap the cake to drop it.",
+  cakeWord: "cake", tierWord: "tier", tiersWord: "tiers", forName: "for {name}", downloadImage: "Download image",
+  cakeDrawingNamed: "A {shape} cake with {tiers} {tiers, plural, one{tier} other{tiers}} for {name}",
+  none: "None",
+  candlesCount: "{count} {count, plural, one{candle} other{candles}}",
+  round: "Round", heart: "Heart", square: "Square", petal: "Petal",
+  pink: "Pink", chocolate: "Chocolate", vanilla: "Vanilla", mint: "Mint", blue: "Blue", white: "White",
+  raspberry: "Raspberry",
+  shell: "Shell", dots: "Dots", swirl: "Swirl",
+  strawberries: "Strawberries", sprinkles: "Sprinkles", cherries: "Cherries", macarons: "Macarons",
+  giftLinkLabel: "Your gift link",
+  photoGiftTitle: "Make it a Photo Gift",
+  photoGiftButton: "Add the photo, music and card for $2.99",
+  linkHint: "After you send the cake, its gift link appears here for you to copy.",
+  upgradeTitle: "Make it a Photo Gift: add a photo, a song and a gift card",
+  photoAdded: "Photo Gift: your photo, song and gift card",
+  free: "Free", photoGift: "Photo Gift", paidNoCap: "Pay per gift",
+  faqTitle: "Questions",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+export const uiStringsFor = (language?: string): UiStrings => {
+  void language; // the site serves one language today; a translation joins here by code
+  return en;
+};
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
+export default en;
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
-}

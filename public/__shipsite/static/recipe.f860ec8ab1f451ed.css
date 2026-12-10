@@ -1,0 +1,45 @@
+:root{--background:#f9dfe2;--surface:#fff7f5;--text:#3a1a12;--accent:#d7263d;--accent-deep:#b81d31;--accent-pressed:#9a1628;--secondary:#ffc233;--text-soft:rgba(58,26,18,.72);--edge:rgba(58,26,18,.6);--font:'Nunito Sans',system-ui,sans-serif;--heading:'Baloo 2',system-ui,sans-serif;--r-card:24px;--r-ctl:12px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;--max:1200px}
+html{background:var(--background);color:var(--text);font:18px/1.6 var(--font);-webkit-text-size-adjust:100%}
+body{margin:0}
+h1,h2,h3,.lead{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+h1,h2,h3{font-family:var(--heading);font-weight:600;line-height:1.15;margin:0 0 var(--s2)}
+.container{max-width:var(--max);margin:0 auto;padding:0 var(--s3)}
+@media(max-width:600px){.container{padding:0 var(--s1)}html{font-size:17px}}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s3);border:0;border-radius:var(--r-ctl);background:var(--accent);color:#fff;font:700 18px/1 var(--font);cursor:pointer;text-decoration:none;transition:background-color 120ms ease}
+.btn:hover{background:var(--accent-deep)}
+.btn:active{background:var(--accent-pressed)}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.btn[aria-disabled="true"]:hover{background:var(--accent)}
+.btn:disabled{background:var(--surface);color:rgba(58,26,18,.45);cursor:not-allowed}
+.link{background:none;border:0;padding:6px 0;color:var(--text);font:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.link:hover{text-decoration-color:var(--accent);font-weight:700}
+input[type=text],input[type=email],input[type=number],select,textarea{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--edge);border-radius:var(--r-ctl);background-color:var(--surface);color:var(--text);font:inherit}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input:hover,select:hover,textarea:hover{border-color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);border-width:2px}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--accent)}
+input[type=range]{accent-color:var(--accent);min-height:44px;border:0;padding:0;background:transparent}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:24px;height:24px}
+.seg{display:flex;gap:var(--s1);flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.seg button:hover{background:#fbeef0}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--surface);border-color:var(--text)}
+.drop{border:1.5px dashed var(--edge);border-radius:var(--r-ctl);padding:var(--s3);background:var(--surface);display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.drop.dragover{border:2px solid var(--accent);background:#fbe9ec}
+.drop .btn{background:var(--surface);color:var(--text);border:1.5px solid var(--text)}
+.drop .btn:hover{background:#fbeef0}
+.card{background:var(--surface);border-radius:var(--r-card);padding:var(--s3)}
+.card .card{border-radius:calc(var(--r-card) - var(--s3))}
+.bar{height:8px;border-radius:999px;background:rgba(58,26,18,.14);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width 240ms ease-out}
+.enter{animation:enter 240ms cubic-bezier(.3,0,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.flame{transform-origin:50% 100%;animation:flicker 1.2s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(1.12) rotate(3deg)}}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:var(--r-card)}
+figcaption{font-size:15px;color:var(--text-soft);margin-top:var(--s1)}
+@media(prefers-reduced-motion:reduce){.flame,.enter{animation:none}.bar>i,.btn{transition:none}}
