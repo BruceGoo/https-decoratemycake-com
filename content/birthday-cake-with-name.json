@@ -1,0 +1,92 @@
+{
+  "title": "Design a Cake Online Free With a Name | Decorate a Cake Online",
+  "description": "Put any name on a birthday cake online, free and with no sign-up. Pick a cake, type the name, then save the image or send it as a birthday greeting.",
+  "h1": "Design a Birthday Cake Online Free With a Name",
+  "heroText": "Yes, you can put a name on a birthday cake right here. Pick a cake base, type the name, and it appears piped on the cake top in your browser. It is free, needs no sign-up and installs nothing. When it looks right, save the picture or send the cake as a birthday greeting by link.",
+  "ctas": [
+    {
+      "label": "See what sending costs",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "decorator",
+      "title": "The name-on-cake decorator",
+      "body": "The tool below is the same cake decorator as the home page, preset for this job: a birthday cake base is selected and the text tool is open, waiting for a name. Try it with \"Emma\" or \"Grandpa Joe\" and watch the letters land on the cake top."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three short steps, all in the browser.",
+      "items": [
+        {
+          "title": "1. Pick a cake",
+          "body": "Choose a cake base and add candles or decorations if you like them."
+        },
+        {
+          "title": "2. Type the name",
+          "body": "Write the name in the text box; it appears on the cake top where you can drag it into place. A photo of the birthday person can go on too as a paid upgrade."
+        },
+        {
+          "title": "3. Save or send",
+          "body": "Download the picture for yourself, or send the cake as a private greeting link the birthday person can open and blow out."
+        }
+      ]
+    },
+    {
+      "id": "name-or-photo",
+      "title": "Name on cake or photo on cake",
+      "body": "Each suits a different cake.",
+      "items": [
+        {
+          "title": "When a name is enough",
+          "body": "For a quick greeting, the name plus a short message of up to 120 characters is all a cake needs, and it is free."
+        },
+        {
+          "title": "When to add a photo",
+          "body": "When the gift should feel more personal, put their face on the cake. One photo per cake is part of the paid gift options, which also allow a 500-character message."
+        }
+      ]
+    },
+    {
+      "id": "ideas",
+      "title": "Names and messages that fit a cake top",
+      "body": "Short lines read best in frosting. For more, browse the [birthday message ideas](/birthday-message-ideas/).",
+      "items": [
+        {
+          "title": "Names",
+          "body": "A first name, \"Mum\", \"Best Dad\", or a nickname only they answer to."
+        },
+        {
+          "title": "Short messages",
+          "body": "\"Happy 30th, Sam\", \"Make a wish, Lily\", \"Another year sweeter\" or just \"You did it\"."
+        }
+      ]
+    },
+    {
+      "id": "free-and-private",
+      "title": "Is it really free, and where does my design live?",
+      "body": "The name, the message and the cake itself are free, with no account needed: nothing is installed and you are never asked to register. While you decorate, the design stays on your own device. Only when you send it does the site store the cake behind its private link, which stays live for 90 days and can be deleted with one click. Paid upgrades, refund terms in the [refund policy](/refund-policy/), are one-time purchases, never a subscription."
+    },
+    {
+      "id": "start",
+      "title": "Ready to pipe the name?",
+      "body": "Scroll back to the decorator on this page, type the name, and your cake is waiting to be sent."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I put a name on a cake online without signing up?",
+      "answer": "Yes. The decorator on this page works without an account: pick a cake, type the name, and save or send it."
+    },
+    {
+      "question": "Can the birthday person open the cake on their phone?",
+      "answer": "Yes. The greeting link opens on a phone and lets them blow out the candles."
+    },
+    {
+      "question": "How long can the message on the cake be?",
+      "answer": "A free cake carries a message of up to 120 characters; the paid gift options allow 500."
+    }
+  ]
+}

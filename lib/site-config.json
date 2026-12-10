@@ -184,6 +184,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/birthday-cake-with-name/",
+      "contentKey": "birthday-cake-with-name",
+      "role": "tool_variant",
+      "title": "Design a Cake Online Free With a Name",
+      "description": "Put any name on a birthday cake online, free and with no sign-up. Pick a cake, type the name, then save the image or send it as a birthday greeting.",
+      "index": true,
+      "navLabel": "Cake with a name",
+      "lastModified": "2026-12-10",
+      "canonical": "/birthday-cake-with-name/"
     }
   ],
   "nav": [
@@ -194,6 +205,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Cake with a name",
+      "href": "/birthday-cake-with-name/"
     }
   ],
   "navGroups": [],
@@ -1969,6 +1984,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Cake with a name",
+          "href": "/birthday-cake-with-name/"
         }
       ]
     },

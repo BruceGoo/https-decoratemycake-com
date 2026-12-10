@@ -13,7 +13,10 @@ export default function RefundPolicyPage() {
             <h1 className="display">{refund.h1}</h1>
             <p className="lead">{refund.heroText}</p>
           </div>
-          <div className="span-8"><SectionBlocks sections={refund.sections} /></div>
+          <div className="span-8">
+            <SectionBlocks sections={refund.sections} />
+            <p className="prose related-link">Related: the free <a href="/birthday-cake-with-name/">birthday cake with a name</a> page explains what is free and what the paid gift options add.</p>
+          </div>
         </div>
       </article>
       <BackToTool verb="Decorate a cake" />

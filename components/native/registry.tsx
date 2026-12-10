@@ -4,12 +4,13 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import HomePage from "./HomePage";
-import ContactPage from "./ContactPage";
-import PricingPage from "./PricingPage";
-import PrivacyPage from "./PrivacyPage";
-import RefundPolicyPage from "./RefundPolicyPage";
-import TermsPage from "./TermsPage";
+import HomePage from "./HomePage.tsx";
+import ContactPage from "./ContactPage.tsx";
+import PricingPage from "./PricingPage.tsx";
+import PrivacyPage from "./PrivacyPage.tsx";
+import RefundPolicyPage from "./RefundPolicyPage.tsx";
+import TermsPage from "./TermsPage.tsx";
+import CakeWithNamePage from "./CakeWithNamePage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -28,5 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
   "/terms/": TermsPage,
+  "/birthday-cake-with-name/": CakeWithNamePage,
 };
+void HomePage; void ContactPage; void PricingPage; void PrivacyPage; void RefundPolicyPage; void TermsPage; void CakeWithNamePage;
 

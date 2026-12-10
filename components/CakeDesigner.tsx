@@ -36,8 +36,15 @@ const TOPPINGS: { id: Topping; key: string }[] = [
 ];
 const TOKEN_KEY = "decoratemycake.delete-token";
 
-export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
+export default function CakeDesigner({ ui: rawUi, preset }: { ui: unknown; preset?: "name" }) {
   const ui = rawUi as Ui;
+  // preset="name": the name-on-cake page promises the text tool open and waiting for a name.
+  const nameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (preset !== "name") return;
+    const t = window.setTimeout(() => nameRef.current?.focus(), 0);
+    return () => window.clearTimeout(t);
+  }, [preset]);
   const [design, setDesign] = useState<CakeDesign>({ ...DEFAULT_DESIGN, name: "", message: "" });
   const [topping, setTopping] = useState<Topping>("strawberries");
   const [toppers, setToppers] = useState<PlacedTopper[]>([]);
@@ -190,7 +197,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
       <div className="tool-controls">
         <label className="field">
           <span>{ui.theirName}</span>
-          <input id="cake-name" className="input" data-tool-input="cake-name" type="text" maxLength={24} value={design.name} placeholder={ui.theirName}
+          <input ref={nameRef} id="cake-name" className="input" data-tool-input="cake-name" type="text" maxLength={24} value={design.name} placeholder={ui.theirName}
             onChange={(e) => update({ name: e.target.value })} aria-invalid={error === ui.errorName || undefined} />
         </label>
         <label className="field">

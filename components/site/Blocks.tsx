@@ -3,6 +3,10 @@ import Link from "next/link";
 import type { PageContent, PageSection } from "@/lib/content";
 import { SiteHeader, SiteFooter, type SiteChromeConfig } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { inlineLinks } from "@/components/site/InlineLinks";
+import siteConfig from "@/lib/site-config.json";
+
+const KNOWN_ROUTES = new Set<string>(siteConfig.routes.map((r) => r.path));
 
 export const ui = uiStringsFor("en");
 
@@ -14,7 +18,7 @@ export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?
       {sections.map((s) => (
         <section key={s.id} id={s.id} className="section prose-block" aria-labelledby={`${s.id}-h`}>
           <h2 id={`${s.id}-h`} className="h2">{s.title}</h2>
-          <p className="prose">{s.body}</p>
+          <p className="prose">{inlineLinks(String(s.body), KNOWN_ROUTES)}</p>
           {s.items ? (
             <ul className="point-list">
               {s.items.map((it) => (
