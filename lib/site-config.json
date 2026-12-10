@@ -2002,9 +2002,8 @@
   "footerNote": "Decorate a Cake Online is an independent site run by its owner. It makes digital cakes only: nothing is baked, printed or shipped. Payments are processed by Stripe.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   }
