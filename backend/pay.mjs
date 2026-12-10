@@ -24,7 +24,7 @@ async function stripe(key, path, form, method = "POST") {
   return { status: res.status, data: await res.json() };
 }
 
-export function createPay({ request, url, env, store }) {
+export function createPay({ request, url, env, store, events }) {
   const cfg = stripeConfig(env);
   const connected = Boolean(cfg.key);
 
@@ -67,6 +67,7 @@ export function createPay({ request, url, env, store }) {
       if (!form["line_items[0][price]"]) return h.error(503, "price_missing");
       const out = await stripe(cfg.key, "/checkout/sessions", form);
       if (!out.data.url) return h.error(502, "checkout_failed", { detail: out.data.error?.message });
+      await events.write("checkout", { tier_id: tier.id, trigger: rec.trigger || url.searchParams.get("moment") || null });
       await store.put(`orders/${out.data.id}`, { id: out.data.id, session_id: sid, email: rec.email || null, tier: tier.id, credits_total: tier.credits, credits_used: 0, amount_usd: tier.amount_usd, status: "open", created_at: now() });
       return withCookie(h.redirect(out.data.url), setCookie);
     }
@@ -88,6 +89,9 @@ export function createPay({ request, url, env, store }) {
         const session = event.data.object;
         await markPaid(store, session);
         console.log(`shipsite_purchase ${JSON.stringify({ tier: session.metadata?.shipsite_tier_id, amount_usd: session.amount_total / 100 })}`);
+        await events.write("purchase", { tier_id: session.metadata?.shipsite_tier_id || null, amount_usd: session.amount_total / 100 });
+      } else if (event.type === "checkout.session.expired") {
+        await events.write("checkout_expired", { tier_id: event.data?.object?.metadata?.shipsite_tier_id || null });
       } else if (event.type === "charge.refunded") {
         const charge = event.data.object;
         console.log(`shipsite_refund ${JSON.stringify({ amount_usd: -(charge.amount_refunded / 100) })}`);

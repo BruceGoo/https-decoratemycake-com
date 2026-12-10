@@ -8,6 +8,7 @@ import {
   cakeSvg, hashDesign, type CakeDesign, type Topping, type PlacedTopper,
 } from "@/lib/cake";
 import { OfferCard, LimitCard, type PaywallOffer } from "@/components/Paywall";
+import { track } from "@/lib/track";
 
 type Ui = Record<string, string>;
 const fmt = (ui: Ui, key: string, vars: Record<string, string | number> = {}) => {
@@ -55,7 +56,9 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
     () => cakeSvg(design, { lit, photoUrl: photo, toppers }),
     [design, lit, photo, toppers],
   );
-  const update = (patch: Partial<CakeDesign>) => setDesign((d) => ({ ...d, ...patch }));
+  const update = (patch: Partial<CakeDesign>) => { if (!started.current) { started.current = true; track("task_start", { source: "control" }); } setDesign((d) => ({ ...d, ...patch })); };
+  const started = useRef(false);
+  useEffect(() => { if (!dismissed && state === "saved") track("price_view", { location: "result" }); }, [dismissed, state]);
 
   useEffect(() => {
     const host = svgHost.current;
@@ -88,6 +91,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
     const x = Math.round(((e.clientX - el.left) / el.width) * CAKE_W);
     const y = Math.round(((e.clientY - el.top) / el.height) * CAKE_H);
     setToppers((t) => [...t, { kind: topping, x, y }].slice(-40));
+    if (!started.current) { started.current = true; track("task_start", { source: "canvas" }); }
   }, [topping]);
 
   async function ensureToken() {
@@ -111,18 +115,19 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
         body: JSON.stringify({ cake: { ...design, name, toppers }, cake_name: name, message: design.message.trim(), delete_token_hash }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 429) { setState("limit"); return; }
+      if (res.status === 429) { setState("limit"); track("price_view", { location: "limit" }); return; }
       if (!res.ok) throw new Error(data.error || "fail");
       setLink(new URL(data.url, location.origin).href);
       setExpires(String(data.expires_at || ""));
       setState("saved"); setCopied(false); setConfirmDelete(false);
+      track("task_complete", { tier: "free", has_photo: Boolean(photo), has_music: false, message_chars: design.message.trim().length });
     } catch {
       setState("error"); setError(ui.errorNetwork);
     }
   }
 
   async function copy() {
-    try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
+    try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2000); track("export", { method: "copy_link" }); } catch {}
   }
 
   async function remove() {
@@ -249,12 +254,12 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
             <label className="upload">
               <span>{photo ? ui.changePhoto : ui.addPhoto}</span>
               <span className="upload-pick" aria-hidden="true">{ui.chooseFile}</span>
-              <input id="gift-photo" data-tool-input="gift-photo" type="file" accept="image/jpeg,image/png" onChange={onPhoto} />
+              <input id="gift-photo" data-tool-input="gift-photo" type="file" accept="image/jpeg,image/png" onChange={(e) => { track("upgrade_click", { trigger: "photo", tier_id: offer?.tierId ?? null }); onPhoto(e); }} />
             </label>
             {photo ? <p className="hint" role="status">{ui.photoOnCake}</p> : null}
             <div className="ctl-row">
               <label className="ctl-label">{ui.music}
-                <select id="gift-music" data-tool-input="music" className="input" value={design.music || "happy-birthday"} onChange={(e) => setDesign({ ...design, music: e.target.value as CakeDesign["music"] })}>
+                <select id="gift-music" data-tool-input="music" className="input" value={design.music || "happy-birthday"} onChange={(e) => { track("upgrade_click", { trigger: "music", tier_id: offer?.tierId ?? null }); setDesign({ ...design, music: e.target.value as CakeDesign["music"] }); }}>
                   <option value="happy-birthday">Happy Birthday</option><option value="confetti">Confetti</option>
                 </select></label>
               <label className="ctl-label">{ui.card}

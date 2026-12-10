@@ -85,7 +85,7 @@
     {
       "id": "cookies-and-payment",
       "title": "Cookies and payment",
-      "body": "This site sets no advertising or analytics cookies. When you pay, Stripe's checkout page loads on Stripe's own domain under Stripe's privacy policy; this site only receives confirmation of the payment, your email address and the order number. The order record is kept for 7 years for accounting and then deleted; server access logs are kept for at most 30 days by the hosting provider. A gift's access and delete tokens stay in your own browser, and the server holds only a coded copy of them."
+      "body": "This site sets no advertising or analytics cookies. It keeps its own anonymous count of visits and key actions (a cake started or saved, a link copied, a gift opened), sent to this site's own server as an event with the page address and no name, cookie or device identifier. When you pay, Stripe's checkout page loads on Stripe's own domain under Stripe's privacy policy; this site only receives confirmation of the payment, your email address and the order number. The order record is kept for 7 years for accounting and then deleted; server access logs are kept for at most 30 days by the hosting provider. A gift's access and delete tokens stay in your own browser, and the server holds only a coded copy of them."
     },
     {
       "id": "how-long",
