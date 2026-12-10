@@ -76,7 +76,10 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
       // so the raster copy gets both fixed before it is drawn.
       const noPhoto = svg.replace(/<image[\s\S]*?\/>/g, "");
       // A second xmlns on the root makes the XML unparsable, so it is added only when the string lacks one.
-      const clean = photo ? svg : noPhoto;
+      // A data-* attribute inside the SVG markup stops Chromium loading it as a picture, so the
+      // raster copy (the picture Download saves) is drawn without them; the visible SVG keeps them.
+      const noData = noPhoto.replace(/\sdata-[\w-]+(="[^"]*")?/g, "").replace(/\sdata-[\w-]+(?=[\s>])/g, "");
+      const clean = photo ? svg : noData;
       const raster = clean.includes('xmlns="http://www.w3.org/2000/svg"') ? clean : clean.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
       const sized = raster.replace("<svg ", `<svg width="${CAKE_W}" height="${CAKE_H}" `);
       const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sized);
