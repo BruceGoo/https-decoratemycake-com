@@ -8,7 +8,6 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { uiStringsFor } from "@/lib/ui-strings";
-import SiteEvents from "@/components/SiteEvents";
 
 export type SiteChromeConfig = {
   brandName: string;
@@ -59,7 +58,6 @@ export function SiteFooter({ config, ui }: Props) {
   void ui;
   return (
     <>
-    <SiteEvents />
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid" style={{ ["--groups" as string]: String(config.footerGroups.length) }}>

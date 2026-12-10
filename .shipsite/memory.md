@@ -11,12 +11,13 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-10 · 不要再向站长要 Stripe 密钥。站长 12-08 在聊天里发的 live 密钥已经存在他已验证的 Stripe 收款配置里（request_secret 回答 not asked: in_payment_profile），每次工程运行都会拿到 SHIPSITE_SECRET_PAYMENT_SECRET_KEY，网站代码直接读 PAYMENT_SECRET_KEY；payment_readiness 显示 keysBound fal — why: 12-10 我又让站长去填密钥，他很不高兴（「我前面都发给你了，还要啥？」）。收款打不开的真正原因是网站还没有自己的域名、谷歌登录还没建（先免费上线），不是密钥。 (from dijiang:turn_3f9c59696b4044ca8ebd)
 
 ## Product decisions
 _(none yet)_
 
 ## Open issues
+- 2026-12-10 · Events are stored in R2 buckets (decorate-cake-events-preview/-production, 90-day lifecycle), not the shipsite_events D1 table: the Cloudflare account is at its D1 database limit and KV is blocked by the token. — why: npx wrangler d1 create answers "maximum number of D1 databases". When the owner frees a D1 slot, apply migrations/0001_shipsite_events.sql to preview and production, bind DB in wrangler.toml, and backend/events.mjs already writes to D1 when DB is bound. (from run_86e790e9-1f4)
 - 2026-12-09 · Decorate a Cake Online 的设计契约已通过（方向 Strawberry-milk card：草莓牛奶粉底 #f9dfe2、可可字 #3a1a12、覆盆子主按钮 #d7263d、奶油黄只给烛火），但首页首屏草图因站长 Cloudflare 浏览器当日额度用完而未能渲染。 — why: 下轮设计或构建第一件事是渲染或实建首屏核对：h1 用冻结的「Decorate a cake online」，口号不作 h1；三个时刻到达/装饰中/已发送；并按「首屏对比前三」里的「明显不如」项复核 3D 转盘和装饰数量的差距。 (from run_1315f4f1-558-design)
 - 2026-12-09 · Decorate a Cake Online 的设计契约已通过（方向 Strawberryberry-milk card：草莓牛奶粉底 #f9dfe2、可可字 #3a1a12、覆盆子主按钮 #d7263d、奶油黄只给烛火），但首页首屏连续两轮都没能渲染（Cloudflare 浏览器额度用完）。 — why: 下轮设计或构建第一件事是渲染或实建首屏核对：h1 用冻结的「Decorate a cake online」，口号不作 h1；三个时刻到达/装饰中/已发送；工程师还要按「首屏对比前三」里的「明显不如」项复核 3D 转盘和装饰数量差距。 (from run_1315f4f1-558-design)
 - 2026-12-07 · 首页首屏草稿已就绪（h1 为冻结标题「Decorate a cake online, free」，三个时刻 arrival/baked/wished 以 data-state 切换）但从未渲染成功；设计契约已通过检查。 — why: 本站 Cloudflare 浏览器池连续多轮繁忙（site_browser_busy），下轮设计或构建应先重新渲染该草稿核对，再照它构建；品牌口号「Every wish is a candle.」不是 h1，h1 必须带主关键词。 (from run_fd08ca5e-267-design)

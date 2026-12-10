@@ -2,7 +2,7 @@
 // the site's own Worker and draws the cake with the same renderer the tool uses.
 // A paid gift carries a tune: it is played here with the Web Audio API.
 import { cakeSvg, type CakeDesign } from "../../lib/cake";
-import { track } from "../../lib/track";
+import { installEvents, track } from "../../lib/track";
 
 type Gift = { id: string; cake: CakeDesign; cake_name: string; message: string; is_paid: boolean; photo_url: string | null; music: string | null; card: string | null; expires_at: string; opened_at: string | null };
 
@@ -16,6 +16,9 @@ const gone = document.querySelector<HTMLElement>('[data-moment="gone"]')!;
 const btn = document.getElementById("open-gift") as HTMLButtonElement;
 const blow = document.getElementById("blow-out") as HTMLButtonElement;
 const play = document.getElementById("play-music") as HTMLButtonElement;
+
+// The gift link is a page of the live site too: it reports its own page_view.
+installEvents();
 
 // Each tune: [midi note, beats] at 120 bpm. Three public-domain melodies.
 const TUNES: Record<string, number[][]> = {
