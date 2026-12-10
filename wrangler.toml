@@ -49,6 +49,10 @@ SHIPSITE_PROJECT_ID = "prj_bd5a1e93-aa5"
 SHIPSITE_TIERS = '[{"id":"photo-gift","credits":1},{"id":"three-gifts","credits":3}]'
 
 [[env.preview.r2_buckets]]
+binding = "EVENTS"
+bucket_name = "decorate-cake-events-preview"
+
+[[env.preview.r2_buckets]]
 binding = "BUCKET"
 bucket_name = "decorate-cake-uploads-preview"
 
@@ -75,6 +79,10 @@ NEXT_PUBLIC_SITE_URL = "https://prj-bd5a1e93-aa5-https-decoratem.shipsite-worker
 SHIPSITE_PROJECT_ID = "prj_bd5a1e93-aa5"
 SHIPSITE_TIERS = '[{"id":"photo-gift","credits":1},{"id":"three-gifts","credits":3}]'
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.r2_buckets]]
+binding = "EVENTS"
+bucket_name = "decorate-cake-events-production"
 
 [[env.production.r2_buckets]]
 binding = "BUCKET"

@@ -2,6 +2,7 @@
 // the site's own Worker and draws the cake with the same renderer the tool uses.
 // A paid gift carries a tune: it is played here with the Web Audio API.
 import { cakeSvg, type CakeDesign } from "../../lib/cake";
+import { track } from "../../lib/track";
 
 type Gift = { id: string; cake: CakeDesign; cake_name: string; message: string; is_paid: boolean; photo_url: string | null; music: string | null; card: string | null; expires_at: string; opened_at: string | null };
 
@@ -113,11 +114,13 @@ async function load() {
 btn.addEventListener("click", () => {
   if (!gift) return;
   show("opened");
+  track("gift_opened", { tier: gift?.is_paid ? "paid" : "free" });
   draw();
 });
 
 blow.addEventListener("click", () => {
   lit = !lit;
+  if (!lit) track("candle_blown", { tier: gift?.is_paid ? "paid" : "free" });
   draw();
   blow.setAttribute("aria-pressed", String(!lit));
   blow.textContent = lit ? "Blow out the candles" : "Light the candles again";

@@ -8,7 +8,8 @@ const enc = new TextEncoder();
 const dec = new TextDecoder();
 
 export function createStore(bucket) {
-  if (!bucket) throw new Error("BUCKET_binding_missing");
+  // Without the bucket (a local run) only the gift routes fail; the event record still answers.
+  if (!bucket) bucket = { put: async () => { throw new Error("BUCKET_binding_missing"); }, get: async () => { throw new Error("BUCKET_binding_missing"); }, delete: async () => { throw new Error("BUCKET_binding_missing"); }, list: async () => { throw new Error("BUCKET_binding_missing"); }, head: async () => { throw new Error("BUCKET_binding_missing"); } };
   return {
     async get(key) {
       const obj = await bucket.get(`db/${key}`);
