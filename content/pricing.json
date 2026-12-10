@@ -3,40 +3,7 @@
   "description": "Send a virtual birthday cake with a photo, music and message. Prices for one gift, a 3 gift pack, and a monthly or yearly Birthday Pass. Cancel anytime.",
   "h1": "Pricing for photo cake gifts",
   "heroText": "These plans are for people who want to send a virtual birthday cake with their own photo, music and written message. Decorating and sending a cake with a name is free; a plan adds the personal touches.",
-  "ctas": [
-    {
-      "label": "Buy Photo Gift",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "photo-gift",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 3 Gift Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "gift-pack-3",
-      "provider": "stripe"
-    },
-    {
-      "label": "Subscribe to Birthday Pass",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "birthday-pass",
-      "provider": "stripe"
-    },
-    {
-      "label": "Subscribe to Birthday Pass (yearly)",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "birthday-pass-yearly",
-      "provider": "stripe"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
