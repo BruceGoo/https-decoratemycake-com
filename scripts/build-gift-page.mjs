@@ -10,7 +10,9 @@ fs.mkdirSync(out, { recursive: true });
 const res = await build({
   entryPoints: [path.join(root, "scripts/gift-page/entry.ts")],
   bundle: true, format: "iife", minify: true, write: false, target: "es2020",
-  define: { "process.env.NODE_ENV": '"production"' },
+  // The gift page is built into every site build; lib/track.ts reads the build's
+  // environment, so it is defined here as Next defines it for the pages.
+  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_BUILD_ENV": JSON.stringify(process.env.NEXT_PUBLIC_BUILD_ENV === "production" ? "production" : "preview") },
 });
 const js = res.outputFiles[0].text;
 const css = fs.readFileSync(path.join(root, "scripts/gift-page/gift.css"), "utf8");

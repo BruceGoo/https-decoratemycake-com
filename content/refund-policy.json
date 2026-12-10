@@ -8,22 +8,22 @@
     {
       "id": "14-day-refund-for-an-unopened-paid-gift",
       "title": "14-Day Refund For An Unopened Paid Gift",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "body": "Paid gifts are one-time purchases: you pay once and nothing renews. Payments are taken by Stripe, a payment provider; this site never sees or stores your card details. The price and any tax are shown before you pay. If you change your mind before paying, leave the checkout page: nothing is charged. For 14 days after a payment you can ask for a full refund while the gift has not been opened yet. Ask through the [contact page](/contact/) with the order number on your Stripe receipt; the money goes back to the same card."
     },
     {
       "id": "opened-gifts-non-refundable-one-free-remake",
       "title": "Opened Gifts Non-Refundable; One Free Remake",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "body": "A gift that has already been opened is not refunded: the recipient has seen the photo, message, music and card it paid for. If a paid gift does not work as described (a photo that does not show, music that does not play, a card that does not open), ask through the [contact page](/contact/) within 90 days of payment: the gift is remade once free of charge, or refunded if a remake cannot fix it. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
       "id": "if-subscriptions-are-sold-renewal-period-and-one",
       "title": "If Subscriptions Are Sold: Renewal Period And One-Click Cancellation Via The Stripe Customer Portal",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "body": "This site sells no subscription today. Every paid option on the [pricing page](/pricing/) is paid once and never renews, so there is no renewal period and nothing to cancel. If a subscription is ever sold, its renewal period and how to cancel it will be written here and on the pricing page before it goes on sale."
     },
     {
       "id": "how-to-request-a-refund-contact-path",
       "title": "How To Request A Refund (Contact Path)",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "body": "Use the [contact page](/contact/) with the order number on your Stripe receipt and a few words about what went wrong; the operator answers and pays refunds back to the same card. You may also ask what data relates to you, request corrections, or request deletion the same way."
     },
     {
       "id": "non-affiliation",

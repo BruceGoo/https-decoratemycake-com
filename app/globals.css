@@ -275,6 +275,9 @@ table.data tr:last-child td, table.data tr:last-child th { border-bottom: 0; }
 .tier--lead li::before { color: var(--butter); }
 .tier .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); font-family: var(--font-display); font-weight: 700; font-size: 2.75rem; line-height: 1; }
 .tier .price span { font-family: var(--font-text); font-weight: 600; font-size: 1rem; color: var(--text-muted); }
+.tier .tier-terms { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--text-muted); }
+.tier--lead .tier-terms { color: #f3dcdc; }
+.tier-proof { margin: var(--space-5) 0 0; font-size: 1rem; color: var(--text-muted); }
 .tier--lead .price span { color: #f3dcdc; }
 .section > .container { display: flex; flex-direction: column; gap: var(--space-5); }
 .section > .container > .lead { max-width: 70ch; }
