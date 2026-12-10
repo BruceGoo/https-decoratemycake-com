@@ -1,0 +1,277 @@
+{
+  "title": "Decorate a Cake Online Free, No Sign-Up",
+  "description": "Decorate a cake online for free: pick the shape, tiers, frosting colour and candles, write their name, then send it as a link they open to blow out the candles. No sign-up.",
+  "h1": "Decorate a cake online",
+  "heroText": "Make a birthday cake in your browser and send it as a link. Choose the shape, tiers, frosting colour and candles, write their name and a message, and the person you send it to opens it, reads your words and blows out the candles. It is free, there is nothing to install, and you can make up to 10 cakes a month.",
+  "ctas": [
+    {
+      "label": "Decorate my cake",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See gift upgrades",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "build-the-cake",
+      "title": "Build the cake you have in mind",
+      "body": "Every cake starts plain and changes with each choice you make. Your cake is drawn by your own browser, the way any web page draws a picture ([Mozilla's web platform documentation](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)).",
+      "items": [
+        {
+          "title": "Shape",
+          "body": "Pick the outline first. Everything else sits on it."
+        },
+        {
+          "title": "Tiers",
+          "body": "Stack one, two or three layers for a small treat or a tall showpiece."
+        },
+        {
+          "title": "Frosting colour",
+          "body": "Set the base colour of the icing."
+        },
+        {
+          "title": "Drip",
+          "body": "Let a second colour run down the sides."
+        },
+        {
+          "title": "Piping",
+          "body": "Add lines of icing around the edges."
+        },
+        {
+          "title": "Toppings",
+          "body": "Finish with decorations scattered on top."
+        },
+        {
+          "title": "Candles",
+          "body": "Add lit candles your recipient can blow out."
+        },
+        {
+          "title": "Name and message",
+          "body": "Write their name in icing on the cake, then a message that shows beside it."
+        }
+      ]
+    },
+    {
+      "id": "send-it-as-a-link",
+      "title": "Send it as a link",
+      "body": "The cake becomes a gift when you send it.",
+      "steps": [
+        {
+          "title": "Finish your cake",
+          "body": "Change anything until it looks right."
+        },
+        {
+          "title": "Press send",
+          "body": "You get a link to share by text or chat. No account and no email address are needed."
+        },
+        {
+          "title": "They open it",
+          "body": "The link shows the cake, your name and your message, and the candles go out when they tap. It keeps working for 90 days unless you delete it first."
+        }
+      ]
+    },
+    {
+      "id": "free-and-paid",
+      "title": "Free now, more as a gift",
+      "body": "The free cake is the whole cake: decorated, named and sent.",
+      "table": {
+        "caption": "What the free cake and the paid gift each include",
+        "columns": [
+          "What",
+          "Free",
+          "Paid gift"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cakes a month",
+              "10",
+              "As many as you buy"
+            ],
+            "status": "working",
+            "recordKey": "free-monthly-cakes",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Message length",
+              "120 characters",
+              "500 characters"
+            ],
+            "status": "working",
+            "recordKey": "message-length",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Photo on the cake",
+              "Not included",
+              "One photo per gift"
+            ],
+            "status": "working",
+            "recordKey": "photo",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Music when they open it",
+              "Not included",
+              "Up to 60 seconds"
+            ],
+            "status": "working",
+            "recordKey": "music",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Gift card design",
+              "Not included",
+              "Choice of 8 designs"
+            ],
+            "status": "working",
+            "recordKey": "card",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Link stays live",
+              "90 days",
+              "One year"
+            ],
+            "status": "working",
+            "recordKey": "link-days",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Price",
+              "Free",
+              "From $2.99, paid once"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "privacy-line",
+      "title": "Only the people you send it to",
+      "body": "A gift link is not listed anywhere and is not indexed by search engines, but anyone who has the link can open it, so send it only to the person it is for."
+    },
+    {
+      "id": "closing",
+      "title": "Ready to send one?",
+      "body": "Your cake is waiting at the top of this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to decorate a cake online here?",
+      "answer": "No. You decorate and send without signing up or giving an email address. An account is never required for the free cake."
+    },
+    {
+      "question": "Is this a game or a real cake?",
+      "answer": "Neither. It is a digital cake: a picture with a name and message that you send as a link. Nothing is baked, printed or shipped. If you want a real cake, this site cannot help, but you can ask other questions through the [contact page](/contact/)."
+    },
+    {
+      "question": "Can I get a refund on a paid gift?",
+      "answer": "Yes, if you ask within 14 days and the recipient has not opened the gift yet. The rules are on the [refund policy](/refund-policy/)."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The cake is made and opened in the browser, so it works on a phone, tablet or computer with no app to install."
+    },
+    {
+      "question": "What does the site keep about me?",
+      "answer": "The cake, its name and message, and for paid gifts the photo, music and order number. Card details never reach this site. The full list is on the [privacy page](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "Decorate a Cake Online",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Decorate a Cake Online"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/#app",
+        "name": "Decorate a Cake Online",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "A modern web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Decorate a birthday cake in the browser, write a name and message, and send it as a link the recipient opens to blow out the candles.",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account to decorate a cake online here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You decorate and send without signing up or giving an email address. An account is never required for the free cake."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this a game or a real cake?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Neither. It is a digital cake: a picture with a name and message that you send as a link. Nothing is baked, printed or shipped."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund on a paid gift?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, if you ask within 14 days and the recipient has not opened the gift yet. The rules are on the refund policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The cake is made and opened in the browser, so it works on a phone, tablet or computer with no app to install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the site keep about me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The cake, its name and message, and for paid gifts the photo, music and order number. Card details never reach this site."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

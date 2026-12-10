@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T01:57:00.937Z",
+  "assets": {
+    "/images/birthday-cake-candles.png": {
+      "path": "/images/birthday-cake-candles.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a chocolate-decorated cake topped with lit pink number candles, chocolate curls, red candies, and small figures; a hand reaches toward the candles in warm light.",
+      "subjectTags": [
+        "birthday cake",
+        "candles",
+        "chocolate",
+        "celebration",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T01:57:00.937Z",
+      "sourceEtag": "d2695386341ac783b0aa164c0c36aa66"
+    },
+    "/images/birthday-cake-cutting.png": {
+      "path": "/images/birthday-cake-cutting.png",
+      "width": 1880,
+      "height": 1256,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Hands cutting a partially sliced yellow Minecraft-themed birthday cake decorated with yellow discs and a black figure topper at an outdoor party table with paper cups and plates.",
+      "subjectTags": [
+        "birthday cake",
+        "cake cutting",
+        "party",
+        "minecraft",
+        "outdoor",
+        "hands"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T01:57:00.937Z",
+      "sourceEtag": "100bd8d599896331efdb672b8d7d093d"
+    },
+    "/images/cake-page-birthday-cake.png": {
+      "path": "/images/cake-page-birthday-cake.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A frosted single-tier cake with blue and orange piped topping on a white pedestal stand, surrounded by cupcakes and muffins on a dessert table with number-one toppers.",
+      "subjectTags": [
+        "birthday cake",
+        "cake stand",
+        "cupcakes",
+        "dessert table",
+        "first birthday"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T01:57:00.937Z",
+      "sourceEtag": "a3dcc60507d208aecfd8fc653c447b07"
+    },
+    "/images/cake-sprinkles-toppings.png": {
+      "path": "/images/cake-sprinkles-toppings.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Two chocolate cupcakes with white frosting, colorful sprinkles, green liners, and pink glitter number two candles on a light fabric background.",
+      "subjectTags": [
+        "cupcakes",
+        "sprinkles",
+        "candles",
+        "birthday",
+        "frosting",
+        "second birthday"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T01:57:00.937Z",
+      "sourceEtag": "a49f2e93b562807ba6fa807d7376f027"
+    },
+    "/images/friends-birthday-party-phone.png": {
+      "path": "/images/friends-birthday-party-phone.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two people wearing orange party hats laugh at a kitchen table while one reads a phone; a lit candle, teacup, and juice glass sit on the table.",
+      "subjectTags": [
+        "birthday",
+        "party hats",
+        "friends",
+        "phone",
+        "kitchen",
+        "candle"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T01:57:00.937Z",
+      "sourceEtag": "f8365d6825f1ffadbae38f1706385470"
+    },
+    "/images/keepsake-gift-ribbon.png": {
+      "path": "/images/keepsake-gift-ribbon.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two black gift boxes tied with white satin ribbons on a plain peach background, studio product shot.",
+      "subjectTags": [
+        "gift box",
+        "ribbon",
+        "bow",
+        "black",
+        "packaging",
+        "studio"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "entity-icon",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T01:57:00.937Z",
+      "sourceEtag": "4bfdba285281b5dd38edba8998fa1671"
+    },
+    "/images/writing-birthday-card.png": {
+      "path": "/images/writing-birthday-card.png",
+      "width": 1880,
+      "height": 1148,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand writing 'You are invited Birthday' in marker on a card with green scribbled decoration; another hand wearing a ring holds the card.",
+      "subjectTags": [
+        "handwriting",
+        "card",
+        "marker",
+        "invitation",
+        "hands",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T01:57:00.937Z",
+      "sourceEtag": "80bf78008679063e9afc4c31b89f2d0c"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-09T01:57:00.937Z"
+  }
+}
