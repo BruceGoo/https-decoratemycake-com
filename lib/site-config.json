@@ -206,6 +206,28 @@
       "navLabel": "Message ideas",
       "lastModified": "2026-12-11",
       "canonical": "/birthday-cake-message-ideas/"
+    },
+    {
+      "path": "/birthday-cake-with-name/",
+      "contentKey": "birthday-cake-with-name",
+      "role": "guide",
+      "title": "Design a Cake Online Free with Their Name",
+      "description": "Design a cake online free with name: write their name in icing, add a message and send the gift link. No sign-up, 10 free cakes a month.",
+      "index": true,
+      "navLabel": "With a name",
+      "lastModified": "2026-12-11",
+      "canonical": "/birthday-cake-with-name/"
+    },
+    {
+      "path": "/birthday-cake-with-photo/",
+      "contentKey": "birthday-cake-with-photo",
+      "role": "guide",
+      "title": "Design a Cake Online Free with a Photo",
+      "description": "Design a cake online free with photo: decorate the cake free, then add their photo, music and a gift card for $2.99.",
+      "index": true,
+      "navLabel": "With a photo",
+      "lastModified": "2026-12-11",
+      "canonical": "/birthday-cake-with-photo/"
     }
   ],
   "nav": [
@@ -1994,10 +2016,18 @@
         },
         {
           "label": "Send a cake",
-          "href": "/send-a-virtual-birthday-cake/"
-        },
-        {
-          "label": "Message ideas",
+        "href": "/send-a-virtual-birthday-cake/"
+      },
+      {
+        "label": "Cake with a name",
+        "href": "/birthday-cake-with-name/"
+      },
+      {
+        "label": "Cake with a photo",
+        "href": "/birthday-cake-with-photo/"
+      },
+      {
+        "label": "Message ideas",
           "href": "/birthday-cake-message-ideas/"
         },
         {

@@ -1,0 +1,116 @@
+{
+  "h1": "Design a Cake Online Free with Their Name",
+  "heroText": "Write their name in icing, add a short message and send the link. Free, no sign-up.",
+  "sections": [
+    {
+      "id": "name-in-icing",
+      "title": "How the name goes on the cake",
+      "body": "Type the name in the field under the cake and it is piped in icing right on the top of it, in the lettering you pick. Change the name, the shape or the cake base and the icing follows instantly, so you can try Maya against a heart or a round cake before you send."
+    },
+    {
+      "id": "name-ideas",
+      "title": "Name and dedication ideas",
+      "body": "About fifteen ways to write it, grouped by who the cake is for. Pick one as it stands or change a word to make it yours.",
+      "table": {
+        "caption": "Names and dedications by who the cake is for",
+        "columns": [
+          "For",
+          "Ideas"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A friend",
+              "Maya · Best friend since Year 2 · To Sam, my partner in cake"
+            ]
+          },
+          {
+            "cells": [
+              "Your partner",
+              "Ana, I love you · For Leo, always · Mine · To us"
+            ]
+          },
+          {
+            "cells": [
+              "A parent",
+              "Mum, happy birthday · For Dad, 60 today · Thanks for everything, Mama"
+            ]
+          },
+          {
+            "cells": [
+              "A child",
+              "Lily is 7! · Happy 6th, Noah · For Ava, our star"
+            ]
+          },
+          {
+            "cells": [
+              "A coworker",
+              "Happy birthday, Priya · Team cake day · For Jon, enjoy the off-cut"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-is-free",
+      "title": "What the free cake includes",
+      "body": null,
+      "table": {
+        "caption": "The free cake",
+        "columns": [
+          "Includes",
+          "Detail"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Name and message",
+              "Their name plus a message up to 120 characters"
+            ]
+          },
+          {
+            "cells": [
+              "Gift link",
+              "Live for 90 days"
+            ]
+          },
+          {
+            "cells": [
+              "Allowance",
+              "10 cakes a month"
+            ]
+          },
+          {
+            "cells": [
+              "Account",
+              "None needed: no sign-up"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "more-ways",
+      "title": "Send it or find the words",
+      "body": "The cake is sent as a link they open on the day: see [how to send a virtual birthday cake](/send-a-virtual-birthday-cake/). Stuck for the message? Browse the [birthday cake message ideas](/birthday-cake-message-ideas/). Want the cake to carry a photo too? [Design a cake online free with photo](/birthday-cake-with-photo/), or go back to the [homepage](/) and start again."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I write any name?",
+      "answer": "Yes. Any name, nickname or short dedication up to 24 characters, in any alphabet your keyboard types."
+    },
+    {
+      "question": "How many characters fit?",
+      "answer": "The name field takes 24 characters, so a first name, two short names or a nickname fits. The message under the cake has room for 120 characters."
+    },
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. Decorating, the name, the message and sending the link are free: 10 cakes a month, no sign-up. Only the optional photo, music and gift card upgrade is paid."
+    },
+    {
+      "question": "Can they see who sent it?",
+      "answer": "Only if you say so. The cake carries no sender name or email, so sign your message if you want them to know it came from you."
+    }
+  ]
+}
