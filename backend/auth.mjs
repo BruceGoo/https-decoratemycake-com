@@ -2,6 +2,13 @@ import { h, sha256, randomHex, now, parseCookie } from "./util.mjs";
 
 const COOKIE = "shipsite_sid";
 const SESSION_DAYS = 30;
+const HINT_COOKIE = "shipsite_session_hint";
+const HINT_MAX_AGE = 2592000;
+
+// Where the Google sign-in returns the visitor: a path on this site only, never another host.
+function safeNext(value) {
+  return typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : "/?signed_in=1";
+}
 
 export function readSession(request) {
   return parseCookie(request.headers.get("Cookie"))[COOKIE] || null;
@@ -29,7 +36,7 @@ export async function ensureSession(request, env, store) {
 export function withCookie(res, setCookie) {
   if (!setCookie) return res;
   const headers = new Headers(res.headers);
-  headers.set("Set-Cookie", setCookie);
+  headers.append("Set-Cookie", setCookie);
   return new Response(res.body, { status: res.status, headers });
 }
 
@@ -74,13 +81,13 @@ export function createAuth({ env, store }) {
     if (path === "/api/auth/me") {
       const sid = readSession(request);
       const rec = sid ? await store.get(`sessions/${sid}`) : null;
-      if (!rec) return h.json({ signed_in: false, email: null, credits_remaining: 0 });
+      if (!rec || rec.expires_at <= now()) return h.json({ signed_in: false, email: null, credits_remaining: 0 });
       return h.json({ signed_in: Boolean(rec.google_sub), email: rec.email || null, credits_remaining: await creditsOf(store, sid) });
     }
     if (path === "/api/auth/google/start" && method === "GET") {
       if (!env.GOOGLE_CLIENT_ID) return h.error(409, "google_auth_not_configured");
       const state = randomHex(16);
-      const next = url.searchParams.get("next") || "/?signed_in=1";
+      const next = safeNext(url.searchParams.get("next") || url.searchParams.get("returnTo"));
       const params = new URLSearchParams({
         client_id: env.GOOGLE_CLIENT_ID,
         redirect_uri: `${originOf(request)}/api/auth/google/callback`,
@@ -96,7 +103,8 @@ export function createAuth({ env, store }) {
     }
     if (path === "/api/auth/google/callback" && method === "GET") {
       const cookie = parseCookie(request.headers.get("Cookie")).shipsite_oauth || "";
-      const [state, next] = cookie.split("|");
+      const [state, rawNext] = cookie.split("|");
+      const next = safeNext(rawNext ? decodeURIComponent(rawNext) : null);
       const code = url.searchParams.get("code");
       if (!code || !state || url.searchParams.get("state") !== state) return h.redirect("/?sign_in=failed");
       if (!env.GOOGLE_CLIENT_SECRET || !env.GOOGLE_CLIENT_ID) return h.redirect("/?sign_in=failed");
@@ -120,8 +128,12 @@ export function createAuth({ env, store }) {
       rec.email = info.email || null;
       await store.put(`sessions/${sid}`, rec);
       await store.put(`sessions/by-sub/${info.sub}`, { sid });
-      const res = h.redirect(next.startsWith("/") ? next : "/?signed_in=1");
-      return withCookie(res, setCookie);
+      const res = h.redirect(next);
+      const headers = new Headers(res.headers);
+      if (setCookie) headers.append("Set-Cookie", setCookie);
+      // Readable by the page: it asks /api/auth/me only while this cookie exists.
+      headers.append("Set-Cookie", `${HINT_COOKIE}=1; Path=/; Secure; SameSite=Lax; Max-Age=${HINT_MAX_AGE}`);
+      return new Response(res.body, { status: res.status, headers });
     }
     if (path === "/api/auth/logout" && method === "POST") {
       const sid = readSession(request);
@@ -132,7 +144,11 @@ export function createAuth({ env, store }) {
         rec.email = null;
         await store.put(`sessions/${sid}`, rec);
       }
-      return h.json({ signed_out: true });
+      const res = h.json({ signed_out: true });
+      const headers = new Headers(res.headers);
+      headers.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+      headers.append("Set-Cookie", `${HINT_COOKIE}=; Path=/; Secure; SameSite=Lax; Max-Age=0`);
+      return new Response(res.body, { status: res.status, headers });
     }
     return null;
   }
