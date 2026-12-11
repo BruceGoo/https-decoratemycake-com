@@ -1,116 +1,105 @@
 {
-  "h1": "Design a Cake Online Free with Their Name",
-  "heroText": "Write their name in icing, add a short message and send the link. Free, no sign-up.",
+  "h1": "Design a Cake Online Free with Name",
+  "heroText": "Make a birthday cake with name: write name on cake in the field below and it appears in icing at once. This cake with name generator is free and needs no sign-up.",
   "sections": [
     {
-      "id": "name-in-icing",
-      "title": "How the name goes on the cake",
-      "body": "Type the name in the field under the cake and it is piped in icing right on the top of it, in the lettering you pick. Change the name, the shape or the cake base and the icing follows instantly, so you can try Maya against a heart or a round cake before you send."
+      "id": "try-name-cake",
+      "title": "Try it: write a name on a cake",
+      "body": "Type a name in the field under the cake. It is piped in icing on the front while you type."
     },
     {
-      "id": "name-ideas",
-      "title": "Name and dedication ideas",
-      "body": "About fifteen ways to write it, grouped by who the cake is for. Pick one as it stands or change a word to make it yours.",
-      "table": {
-        "caption": "Names and dedications by who the cake is for",
-        "columns": [
-          "For",
-          "Ideas"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "A friend",
-              "Maya · Best friend since Year 2 · To Sam, my partner in cake"
-            ]
-          },
-          {
-            "cells": [
-              "Your partner",
-              "Ana, I love you · For Leo, always · Mine · To us"
-            ]
-          },
-          {
-            "cells": [
-              "A parent",
-              "Mum, happy birthday · For Dad, 60 today · Thanks for everything, Mama"
-            ]
-          },
-          {
-            "cells": [
-              "A child",
-              "Lily is 7! · Happy 6th, Noah · For Ava, our star"
-            ]
-          },
-          {
-            "cells": [
-              "A coworker",
-              "Happy birthday, Priya · Team cake day · For Jon, enjoy the off-cut"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "what-is-free",
-      "title": "What the free cake includes",
+      "id": "name-position",
+      "title": "Where the name looks best on the cake",
       "body": null,
-      "table": {
-        "caption": "The free cake",
-        "columns": [
-          "Includes",
-          "Detail"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Name and message",
-              "Their name plus a message up to 120 characters"
-            ]
-          },
-          {
-            "cells": [
-              "Gift link",
-              "Live for 90 days"
-            ]
-          },
-          {
-            "cells": [
-              "Allowance",
-              "10 cakes a month"
-            ]
-          },
-          {
-            "cells": [
-              "Account",
-              "None needed: no sign-up"
-            ]
-          }
-        ]
-      }
+      "items": [
+        {
+          "title": "Front, middle band",
+          "body": "The name is written across the front of the cake, the widest band on it, on every shape."
+        },
+        {
+          "title": "Short names read largest",
+          "body": "A first name or a nickname sits large. Two names such as \"Ana & Leo\" fit too: the field takes 24 characters."
+        },
+        {
+          "title": "Heart for a partner",
+          "body": "On the heart cake the name sits under the heart with the photo: the pick for a partner."
+        },
+        {
+          "title": "Longer than a name",
+          "body": "A short dedication such as \"Lily is 7!\" works in the name field as well."
+        }
+      ]
     },
     {
-      "id": "more-ways",
-      "title": "Send it or find the words",
-      "body": "The cake is sent as a link they open on the day: see [how to send a virtual birthday cake](/send-a-virtual-birthday-cake/). Stuck for the message? Browse the [birthday cake message ideas](/birthday-cake-message-ideas/). Want the cake to carry a photo too? [Design a cake online free with photo](/birthday-cake-with-photo/), or go back to the [homepage](/) and start again. For the song and candles to blow out, try the [virtual birthday cake with song and candles](/birthday-cake-with-song-and-candles/)."
+      "id": "fonts-colors",
+      "title": "Fonts and colors that work",
+      "body": null,
+      "items": [
+        {
+          "title": "One lettering",
+          "body": "The name is drawn in a rounded icing lettering, so it reads as piped icing, not typed text."
+        },
+        {
+          "title": "Icing that contrasts",
+          "body": "The name is written in a cocoa colour. Pink, cream, mint and white frostings make it stand out; a dark chocolate frosting reads softer."
+        },
+        {
+          "title": "Keep the front clear",
+          "body": "Leave piping off the band that carries the name when the name is long, so nothing crosses the letters."
+        },
+        {
+          "title": "Toppings around, not over",
+          "body": "Tap the cake to drop strawberries, sprinkles or cherries beside the letters. Undo last topping takes one off."
+        }
+      ]
+    },
+    {
+      "id": "add-photo-message",
+      "title": "Add a photo or a message",
+      "body": "The message field under the name takes 120 characters and is written below the cake. To put their face on the cake too, use the [birthday cake with photo](/birthday-cake-with-photo/) page. For words, copy a line from the [birthday cake message ideas](/birthday-cake-message-ideas/). To add candles and music, try the [birthday cake with candles and song](/birthday-cake-with-song-and-candles/)."
+    },
+    {
+      "id": "save-send",
+      "title": "Save it or send it to someone",
+      "body": null,
+      "items": [
+        {
+          "title": "Press send",
+          "body": "Your cake is saved and a private link appears under it."
+        },
+        {
+          "title": "Share the link",
+          "body": "Copy it into a chat, email or text message. Only the people you send it to can open it."
+        },
+        {
+          "title": "What they open",
+          "body": "The cake with their name, lit candles and a button to blow them out."
+        },
+        {
+          "title": "Delete it",
+          "body": "Press delete and the cake is gone before the link expires."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Can I write any name?",
+      "question": "Can I write any name on birthday cake online?",
       "answer": "Yes. Any name, nickname or short dedication up to 24 characters, in any alphabet your keyboard types."
     },
     {
-      "question": "How many characters fit?",
-      "answer": "The name field takes 24 characters, so a first name, two short names or a nickname fits. The message under the cake has room for 120 characters."
+      "question": "How many characters fit on a cake with name?",
+      "answer": "The name field takes 24 characters. The message under the cake has room for 120."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. Decorating, the name, the message and sending the link are free: 10 cakes a month, no sign-up. Only the optional photo, music and gift card upgrade is paid."
+      "question": "Can I choose a font?",
+      "answer": "There is one lettering on purpose: a rounded icing style that reads as piped on every frosting colour. Switch the frosting to change the contrast."
     },
     {
       "question": "Can they see who sent it?",
-      "answer": "Only if you say so. The cake carries no sender name or email, so sign your message if you want them to know it came from you."
+      "answer": "Only if you say so. Sign your message if you want them to know it came from you."
     }
-  ]
+  ],
+  "title": "Birthday Cake With Name: Write Name on Cake Online Free | Decorate a Cake Online",
+  "description": "Make a birthday cake with name online free: write name on cake in icing, add a message, and send it as a link. This cake with name generator runs in your browser."
 }

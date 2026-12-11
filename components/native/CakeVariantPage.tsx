@@ -15,7 +15,8 @@ export default function CakeVariantPage({ route, content, config }: NativeRouteP
   const chrome = chromeConfig(config);
   const focusName = route.path === "/birthday-cake-with-name/";
   const siblingHref = focusName ? "/birthday-cake-with-photo/" : "/birthday-cake-with-name/";
-  const siblingLabel = focusName ? "Design a cake online free with photo" : "Design a cake online free with name";
+  const siblingLabel = focusName ? "Birthday cake with photo" : "Birthday cake with name";
+  const siblingHeading = focusName ? "Design a cake online free with photo" : "Design a cake online free with name";
 
   useEffect(() => {
     if (!focusName) return;
@@ -37,7 +38,7 @@ export default function CakeVariantPage({ route, content, config }: NativeRouteP
           <h2 id="variant-more-h" className="h2">Keep going</h2>
           <ul className="point-list">
             <li><strong>Decorate a cake</strong><span>Make the cake on the homepage: free, no sign-up. <Link href="/#cake-canvas">Start decorating</Link>.</span></li>
-            <li><strong>{siblingLabel}</strong><span>The same tool with {focusName ? "their photo on top" : "their name in icing"}. <Link href={siblingHref}>{siblingLabel}</Link>.</span></li>
+            <li><strong>{siblingHeading}</strong><span>The same tool with {focusName ? "their photo on top" : "their name in icing"}. <Link href={siblingHref}>{siblingLabel}</Link>.</span></li>
             <li><strong>How to send it</strong><span>Copy the gift link and share it by chat or email. <Link href="/send-a-virtual-birthday-cake/">Send a virtual birthday cake</Link>.</span></li>
           </ul>
         </div>

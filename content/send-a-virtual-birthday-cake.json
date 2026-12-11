@@ -2,106 +2,101 @@
   "title": "Send a Virtual Birthday Cake by Link | Decorate a Cake Online",
   "description": "Decorate a virtual birthday cake, add a name, message and photo, and send it as a link by chat or email. Free, no sign-up; the recipient blows out the candles.",
   "h1": "Send a Virtual Birthday Cake",
-  "heroText": "A virtual birthday cake is a decorated cake page you send as a private link instead of a physical cake. Your recipient opens it on their phone, sees the cake you made for them and blows out the candles. You can make one right now, free and without signing up.",
-  "ctas": [
-    {
-      "label": "Decorate your free cake",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Send a cake online as an electronic birthday cake card: decorate a virtual birthday cake here, add their name and a message, and send the link by chat or email. They open it and blow out the candles.",
+  "ctas": [],
   "sections": [
     {
-      "id": "how-to-send",
-      "title": "How to send one, step by step",
-      "body": "Everything happens in the browser on the homepage. There is no account to create and nothing to download. Writing their name on it? You can [design a cake online free with name](/birthday-cake-with-name/). For the song and candles to blow out, try the [virtual birthday cake with song and candles](/birthday-cake-with-song-and-candles/).",
+      "id": "make-cake",
+      "title": "Make a cake you can send",
+      "body": "Use the virtual birthday cake tool above: pick a shape and frosting, tap the cake to drop toppings, type their name and a message."
+    },
+    {
+      "id": "when-to-send",
+      "title": "When to send an electronic cake",
+      "body": null,
       "items": [
         {
-          "title": "1. Decorate the cake",
-          "body": "Pick a cake base, then add icing, piping, sprinkles and candles. Drag, resize and rotate each piece until the cake looks right."
+          "title": "Same day, far away",
+          "body": "The birthday person is in another city or country and a real cake cannot get there in time."
         },
         {
-          "title": "2. Add their name and a photo",
-          "body": "Write the birthday person's name on the cake. If you upgrade to the photo gift, you can also place their photo right on it."
+          "title": "A last-minute wish",
+          "body": "Made and sent in two minutes, so it fits a birthday you nearly forgot."
         },
         {
-          "title": "3. Write the message",
-          "body": "Type a short birthday message that appears with the cake. If you are stuck for words, the ideas below are ready to copy."
+          "title": "With a group chat",
+          "body": "Everyone can open the same link and watch them blow out the candles on a call."
         },
         {
-          "title": "4. Pick the music",
-          "body": "The paid gift lets you add a song that plays when they open the link."
+          "title": "Instead of a card",
+          "body": "An electronic birthday cake card does what a paper card does, with their name on it."
         },
         {
-          "title": "5. Send the private link",
-          "body": "Copy the link and send it by chat or email. They open it, blow out the candles, and the cake stays live until you delete it or the link expires."
+          "title": "Ahead of a real one",
+          "body": "Send it on the day when the real cake arrives at the weekend."
         }
       ]
     },
     {
-      "id": "message-ideas",
-      "title": "Short birthday cake message ideas",
-      "body": "Copy one of these onto your cake, or browse the [full message ideas](/birthday-cake-message-ideas/) for more.",
+      "id": "send-steps",
+      "title": "Send steps: make it, generate it, send it",
+      "body": null,
       "items": [
         {
-          "title": "For a friend",
-          "body": "Happy birthday! Cake first, decisions later."
+          "title": "1. Make it",
+          "body": "Choose a shape, frosting and tiers, add candles and toppings, write their name and a message. For the words, browse the [birthday cake message ideas](/birthday-cake-message-ideas/). To add lit candles and a song that plays when they open it, see the [birthday cake with candles and song](/birthday-cake-with-song-and-candles/)."
         },
         {
-          "title": "For a partner",
-          "body": "Another year of you — my favourite gift. Happy birthday."
+          "title": "2. Generate it",
+          "body": "Press send. The cake becomes a private gift link, shown under the cake with its expiry date."
         },
         {
-          "title": "For a parent",
-          "body": "Happy birthday to the one who made every birthday special."
-        },
-        {
-          "title": "For a child",
-          "body": "Make a wish, superstar — blow the candles as loud as you can!"
-        },
-        {
-          "title": "For a coworker",
-          "body": "Happy birthday! Wishing you cake, coffee and a short meeting-free day."
+          "title": "3. Send it",
+          "body": "Press copy and paste the link into WhatsApp, iMessage, Messenger or an email."
         }
       ]
     },
     {
-      "id": "free-vs-paid",
-      "title": "The free cake and the photo gift",
-      "body": "Sending a cake is free. If you want the gift to carry more, the paid photo gift adds to it — see [pricing](/pricing/) for the full details.",
-      "items": [
-        {
-          "title": "Free cake",
-          "body": "Decorating, their name, a 120-character message, a private link, blowing out the candles and one-click delete."
-        },
-        {
-          "title": "Photo gift",
-          "body": "Adds their photo on the cake, a longer message, music and a custom link card."
-        }
-      ]
+      "id": "recipient-opens",
+      "title": "How the recipient opens it",
+      "body": "They tap the link on their phone or computer. Nothing to install and no account: the cake opens with its candles lit. They press the blow-out button and the flames go out."
     },
     {
-      "id": "privacy",
-      "title": "Privacy and control",
-      "body": "Gift links are private: they are never indexed by search engines, and only the people you send the link to can open the cake. You stay in control too — delete any gift with one click and it is gone."
+      "id": "with-real-cake",
+      "title": "Send it with a real cake",
+      "body": null,
+      "items": [
+        {
+          "title": "The card on the cake",
+          "body": "Send the link in the morning; the real cake arrives later with the same name on it."
+        },
+        {
+          "title": "On a video call",
+          "body": "Open the link together on a call and blow out the candles before the real ones."
+        },
+        {
+          "title": "For the office",
+          "body": "Send it to a coworker on the day, and bring the real cake to share."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Does the recipient need an account?",
-      "answer": "No. They just tap the link and the cake opens; nothing to install or sign in to."
+      "question": "Does the recipient need an account to open a virtual birthday cake?",
+      "answer": "No. They tap the link and the cake opens."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes — the tool is built mobile first, so both decorating the cake and opening it work on a phone."
-    },
-    {
-      "question": "When does the gift expire?",
-      "answer": "Free cake links stay live for 90 days; paid gifts stay live for one year. You can also delete a gift earlier with one click."
+      "question": "How long does a sent cake stay live?",
+      "answer": "Free cake links stay live for 90 days, paid gifts for one year. You can delete a gift earlier."
     },
     {
       "question": "Can I get a refund on a paid gift?",
-      "answer": "Refund rules are on the [refund policy](/refund-policy/) page."
+      "answer": "The terms are on the [refund policy](/refund-policy/) page. Other questions: the [contact page](/contact/)."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes: making the cake and opening it both work on a phone."
     }
   ]
 }
