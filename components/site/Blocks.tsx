@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { PageContent, PageSection } from "@/lib/content";
 import { SiteHeader, SiteFooter, type SiteChromeConfig } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 
 export const ui = uiStringsFor("en");
 
@@ -57,7 +58,7 @@ export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?
 export function PageFrame({ config, path, children }: { config: SiteChromeConfig; path: string; children: ReactNode }) {
   return (
     <>
-      <SiteHeader config={config} ui={ui} activePath={path} />
+      <SiteHeader config={config} ui={ui} activePath={path} accountArea={<AccountArea />} accountAreaList={<AccountArea layout="list" />} />
       <a className="skip-link" href="#main">{ui.skipToContent}</a>
       <main id="main" tabIndex={-1}>{children}</main>
       <SiteFooter config={config} ui={ui} />

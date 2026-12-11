@@ -28,7 +28,7 @@ export default function PricingPage() {
                 <p className="price"><strong>{t.price}</strong><span>{t.period}</span></p>
                 <p className="tier-terms">{t.terms}</p>
                 {t.cta ? (
-                  <p className="tier-soon">Coming soon</p>
+                  <a href={t.cta} data-shipsite-checkout="true" data-product={t.id} className="btn btn--primary btn--block">Buy {t.name}</a>
                 ) : (
                   <a href="/#decorate-cake" className="btn btn--secondary btn--block">Start a free cake</a>
                 )}
