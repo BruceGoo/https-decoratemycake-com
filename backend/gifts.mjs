@@ -2,9 +2,11 @@ import { h, sha256, randomHex, now } from "./util.mjs";
 import { ensureSession, readSession, creditsOf, useCredit, withCookie } from "./auth.mjs";
 import { clientIp } from "./store.mjs";
 
-const FREE_DAYS = 90;
-const PAID_DAYS = 365;
-const FREE_GIFTS_PER_MONTH = 10;
+export const FREE_DAYS = 90;
+export const PAID_DAYS = 365;
+export const FREE_GIFTS_PER_MONTH = 10;
+export const FREE_MESSAGE = 120;
+export const PAID_MESSAGE = 500;
 const MAX_PHOTO = 8 * 1024 * 1024;
 const SHAPES = ["round", "heart", "square", "petal"];
 const idOk = (id) => /^g_[a-z0-9]{6,24}$/.test(String(id || ""));
@@ -40,7 +42,7 @@ export function createGifts({ request, url, method, env, store }) {
       const message = String(body.message || "").trim();
       if (!cake || !cake_name || !message) return h.error(400, "invalid_body");
       const paid = body.paid === true;
-      const limit = paid ? 500 : 120;
+      const limit = paid ? PAID_MESSAGE : FREE_MESSAGE;
       if (message.length > limit) return h.error(413, "message_too_long", { limit });
       if (typeof body.delete_token_hash !== "string" || !/^[a-f0-9]{64}$/.test(body.delete_token_hash.replace(/^sha256:/, ""))) return h.error(400, "invalid_body");
       const month = now().slice(0, 7);

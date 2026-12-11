@@ -47,7 +47,6 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
-  const svgHost = useRef<HTMLDivElement>(null);
   const svg = useMemo(
     () => cakeSvg(design, { lit, photoUrl: photo, toppers }),
     [design, lit, photo, toppers],
@@ -56,15 +55,17 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   const started = useRef(false);
   useEffect(() => { if (!dismissed && state === "saved") track("price_view", { location: "result" }); }, [dismissed, state]);
 
-  useEffect(() => {
-    const host = svgHost.current;
-    if (!host) return;
-    const svgEl = new DOMParser().parseFromString(svg, "text/html").querySelector("svg");
-    if (svgEl) host.replaceChildren(host.ownerDocument.importNode(svgEl, true));
-  }, [svg]);
+  // The cake is drawn on the server too, so the canvas is never an empty box before hydration.
   const deleteToken = useRef<string>("");
 
-  const maxMessage = photo ? PAID_MESSAGE : FREE_MESSAGE;
+  // The allowances come from GET /api/pay/plan (the numbers the Worker enforces); the constants are only the state before it answers.
+  const [planLimits, setPlanLimits] = useState<{ plans?: { free: { message_characters?: number; free_gifts_per_month?: number }; paid: { message_characters?: number } } } | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/pay/plan", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (live && j && j.plans) setPlanLimits(j); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  const maxMessage = (photo ? (planLimits?.plans?.paid.message_characters ?? PAID_MESSAGE) : (planLimits?.plans?.free.message_characters ?? FREE_MESSAGE));
   const name = design.name.trim();
   const ready = name.length > 0 && design.message.trim().length <= maxMessage && state !== "saving";
 
@@ -167,7 +168,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
         <div id="cake-canvas" className="cake-canvas" data-shipsite-tool-scroll onClick={onCanvasClick} role="group"
           aria-label={fmt(ui, "cakeDrawingNamed", { shape: ui[design.shape] || design.shape, tiers: design.tiers, name: name || "…" })}
           data-selected-topping={topping}>
-          <div className="cake-svg" ref={svgHost} />
+          <div className="cake-svg" dangerouslySetInnerHTML={{ __html: svg }} />
         </div>
         <p className="hint">{fmt(ui, "tapCake", { topping: ui[topping] })}</p>
         <p className="sr-only" data-tool-output aria-live="polite">
@@ -230,7 +231,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
             onChange={(e) => update({ name: e.target.value })} aria-invalid={error === ui.errorName || undefined} />
         </label>
         <label className="field">
-          <span>{photo ? ui.message500 : ui.message120} <small className="count">{design.message.length}/{maxMessage}</small></span>
+          <span>{fmt(ui, "messageN", { n: maxMessage })} <small className="count">{design.message.length}/{maxMessage}</small></span>
           <textarea id="cake-message" className="textarea" data-tool-input="cake-message" rows={2} maxLength={maxMessage} value={design.message}
             onChange={(e) => update({ message: e.target.value })} />
         </label>
@@ -244,7 +245,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
         {state === "limit" ? (
           <>
             <p className="ctl-error" role="alert">{ui.errorFreeLimit}</p>
-            <LimitCard offer={offer} title={ui.limitTitle} limit={{ free: FREE_CAKES, paid: null, unit: ui.limitUnit }}
+            <LimitCard offer={offer} title={ui.limitTitle} limit={{ free: planLimits?.plans?.free.free_gifts_per_month ?? FREE_CAKES, paid: null, unit: ui.limitUnit }}
               freeLabel={ui.free} paidLabel={ui.photoGift} unlimitedLabel={ui.paidNoCap} workaround={ui.limitWorkaround} />
           </>
         ) : null}

@@ -41,11 +41,19 @@ export default function ContactPage() {
               <p className="form-status" data-shipsite-status role="status" aria-live="polite">{status}</p>
             </form>
           </div>
-          <aside className="span-4">
+          <aside className="span-4" id={s.id}>
             <h2 className="h2">{s.title}</h2>
             <p className="prose">{s.body}</p>
             <ul className="point-list">{(s.items ?? []).map((it) => <li key={it.title}><strong>{it.title}</strong><span>{rich(it.body)}</span></li>)}</ul>
           </aside>
+        </div>
+      </section>
+      <section className="section" id={contact.sections[1].id}>
+        <div className="container">
+          <p className="small"><time dateTime="2026-12-09">Last updated December 9, 2026</time></p>
+          <h2 className="h2">{contact.sections[1].title}</h2>
+          <p className="prose">{contact.sections[1].body}</p>
+          <ul className="point-list">{(contact.sections[1].items ?? []).map((it) => <li key={it.title}><strong>{it.title}</strong><span>{rich(it.body)}</span></li>)}</ul>
         </div>
       </section>
     </PageFrame>
