@@ -4,6 +4,7 @@ import type { PageContent, PageSection } from "@/lib/content";
 import { SiteHeader, SiteFooter, type SiteChromeConfig } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { AccountArea } from "@/components/AccountArea";
+import { rich } from "@/components/site/Inline";
 
 export const ui = uiStringsFor("en");
 
@@ -15,17 +16,17 @@ export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?
       {sections.map((s) => (
         <section key={s.id} id={s.id} className="section prose-block" aria-labelledby={`${s.id}-h`}>
           <h2 id={`${s.id}-h`} className="h2">{s.title}</h2>
-          <p className="prose">{s.body}</p>
+          <p className="prose">{rich(s.body)}</p>
           {s.items ? (
             <ul className="point-list">
               {s.items.map((it) => (
-                <li key={it.title}><strong>{it.title}</strong><span>{it.body}</span></li>
+                <li key={it.title}><strong>{it.title}</strong><span>{rich(it.body)}</span></li>
               ))}
             </ul>
           ) : null}
           {s.steps ? (
             <ol className="step-list">
-              {s.steps.map((st) => (<li key={st.title}><strong>{st.title}</strong><span>{st.body}</span></li>))}
+              {s.steps.map((st) => (<li key={st.title}><strong>{st.title}</strong><span>{rich(st.body)}</span></li>))}
             </ol>
           ) : null}
           {s.table ? (
@@ -35,7 +36,7 @@ export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?
                 {s.table.caption ? <caption>{s.table.caption}</caption> : null}
                 <thead><tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
                 <tbody>
-                  {s.table.rows.map((r) => (<tr key={r.cells[0]}>{r.cells.map((c, i) => (i === 0 ? <th scope="row" key={i}>{c}</th> : <td key={i}>{c}</td>))}</tr>))}
+                  {s.table.rows.map((r) => (<tr key={r.cells[0]}>{r.cells.map((c, i) => (i === 0 ? <th scope="row" key={i}>{c}</th> : <td key={i}>{rich(c)}</td>))}</tr>))}
                 </tbody>
               </table>
             </div>
@@ -47,7 +48,7 @@ export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?
         <section className="section faq" aria-labelledby="faq-h">
           <h2 id="faq-h" className="h2">{ui.faqTitle}</h2>
           {faq.map((f) => (
-            <details key={f.question}><summary>{f.question}</summary><p>{f.answer}</p></details>
+            <details key={f.question}><summary>{f.question}</summary><p>{rich(f.answer)}</p></details>
           ))}
         </section>
       ) : null}
@@ -79,7 +80,7 @@ export function BackToTool({ verb }: { verb: string }) {
 /** The chrome config from lib/site-config.json, shaped for SiteHeader/SiteFooter. */
 export function chromeConfig(siteConfig: {
   brandName: string; brandLogo?: string | null; nav: { label: string; href: string }[];
-  footerGroups: { title: string; links: { label: string; href: string }[] }[]; footerNote?: string;
+  footerGroups?: { title: string; links: { label: string; href: string }[] }[]; footerNote?: string | null;
 }): SiteChromeConfig {
-  return { ...siteConfig };
+  return { ...siteConfig, footerGroups: siteConfig.footerGroups ?? [], footerNote: siteConfig.footerNote ?? undefined };
 }

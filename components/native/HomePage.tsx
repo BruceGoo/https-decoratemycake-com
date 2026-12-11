@@ -3,6 +3,7 @@ import Link from "next/link";
 import homeRaw from "@/content/home.json";
 const home = homeRaw as unknown as import("@/lib/content").PageContent;
 import type { PageSection } from "@/lib/content";
+import { rich } from "@/components/site/Inline";
 import { PageFrame, SectionBlocks, chromeConfig, ui } from "@/components/site/Blocks";
 import CakeDesigner from "@/components/CakeDesigner";
 
@@ -25,9 +26,10 @@ export default function HomePage() {
           {closing ? (
             <>
               <h2 id="closing-h" className="h2">{closing.title}</h2>
-              <p className="prose">{closing.body}</p>
+              <p className="prose">{rich(closing.body)}</p>
             </>
           ) : null}
+          <p className="prose">First time sending one? Read <Link href="/send-a-virtual-birthday-cake/">how to send a virtual birthday cake</Link>.</p>
           <Link href="/#cake-canvas" className="btn btn--primary btn--block">{home.ctas[0]?.label}</Link>
         </div>
       </section>
