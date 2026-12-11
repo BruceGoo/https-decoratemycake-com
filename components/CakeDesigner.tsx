@@ -55,7 +55,10 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   const started = useRef(false);
   useEffect(() => { if (!dismissed && state === "saved") track("price_view", { location: "result" }); }, [dismissed, state]);
 
-  // The cake is drawn on the server too, so the canvas is never an empty box before hydration.
+  // Before hydration the canvas shows a server-rendered picture of the default cake, so it is never an empty box.
+  const fallbackSrc = "data:image/svg+xml;utf8," + encodeURIComponent(cakeSvg({ ...DEFAULT_DESIGN, name: "", message: "" }, { lit: true, photoUrl: null, toppers: [] }));
+  const svgHost = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (svgHost.current) svgHost.current.innerHTML = svg; }, [svg]);
   const deleteToken = useRef<string>("");
 
   // The allowances come from GET /api/pay/plan (the numbers the Worker enforces); the constants are only the state before it answers.
@@ -168,7 +171,8 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
         <div id="cake-canvas" className="cake-canvas" data-shipsite-tool-scroll onClick={onCanvasClick} role="group"
           aria-label={fmt(ui, "cakeDrawingNamed", { shape: ui[design.shape] || design.shape, tiers: design.tiers, name: name || "…" })}
           data-selected-topping={topping}>
-          <div className="cake-svg" dangerouslySetInnerHTML={{ __html: svg }} />
+          <img className="cake-fallback" src={fallbackSrc} alt="" aria-hidden="true" />
+          <div className="cake-svg" ref={svgHost} />
         </div>
         <p className="hint">{fmt(ui, "tapCake", { topping: ui[topping] })}</p>
         <p className="sr-only" data-tool-output aria-live="polite">
