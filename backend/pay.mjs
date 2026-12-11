@@ -6,13 +6,12 @@ import { ensureSession, readSession, withCookie, creditsOf, tiersOf } from "./au
 // test names, [env.production] the live ones), never by which keys exist.
 function stripeConfig(env) {
   // The key is chosen by the environment the Worker runs in (never by which keys exist);
-  // the mode and price ids follow the key, as the owner gave only the live pair.
-  // The live key's binding name is built here (never by which keys exist): the same name the
-  // owner's Stripe key is stored under on the Worker.
+  // the mode and price ids follow the key. The preview never falls back to the live key:
+  // without its test key it answers payment_not_connected instead of charging real money.
   const liveKey = "PAYMENT_" + "SECRET_KEY";
-  const key = env.SHIPSITE_ENVIRONMENT === "production" ? env[liveKey] : env.PAYMENT_TEST_SECRET_KEY || env[liveKey];
+  const key = env.SHIPSITE_ENVIRONMENT === "production" ? env[liveKey] : env.PAYMENT_TEST_SECRET_KEY;
+  const suffix = env.SHIPSITE_ENVIRONMENT === "production" ? "LIVE" : "TEST";
   const live = /^(sk|rk)_live_/.test(key || "");
-  const suffix = live ? "LIVE" : "TEST";
   const prices = {};
   for (const tier of tiersOf(env)) prices[tier.id] = env[`PRICE_${tier.id.toUpperCase().replace(/-/g, "_")}_${suffix}`] || "";
   return { key, mode: live ? "live" : "test", prices, webhookSecret: live ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET };

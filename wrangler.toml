@@ -41,6 +41,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+PRICE_PHOTO_GIFT_TEST = "price_1UlKLBRve481GNjjc7wsN7zW"
+PRICE_THREE_GIFTS_TEST = "price_1UlKLBRve481GNjjsxrTgjHr"
 PRICE_PHOTO_GIFT_LIVE = "price_1UkaoDRve481GNjjPTZwB25g"
 PRICE_THREE_GIFTS_LIVE = "price_1UkaoERve481GNjjw6eEjmbq"
 NEXT_PUBLIC_SITE_URL = "https://prj-bd5a1e93-aa5-https-decoratem.shipsite-preview.dev"
