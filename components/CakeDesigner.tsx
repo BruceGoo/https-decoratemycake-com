@@ -185,6 +185,46 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
             {ui.undo}
           </button>
         </div>
+        <div className="gift-link" data-tool="gift-link" data-capability="gift-link" data-operation="tool-spec" data-gift-link data-state={giftState} ref={resultRef}>
+          {state === "saved" ? (
+            <>
+              <p className="gift-link-title">{ui.savedTitle}</p>
+              <div className="link-row">
+                <input readOnly value={link} aria-label={ui.giftLinkLabel} onFocus={(e) => e.target.select()} />
+                <button type="button" className="btn btn--soft" onClick={copy}>{copied ? ui.copied : ui.copyLink}</button>
+              </div>
+              <div className="link-row">
+                {expires ? <span className="small">{fmt(ui, "linkLivesUntil", { date: new Date(expires).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) })}</span> : null}
+                <button type="button" className="link-btn" onClick={remove}>{confirmDelete ? ui.deleteConfirm : ui.deleteLink}</button>
+              </div>
+            </>
+          ) : null}
+          {state === "deleted" ? <p className="gift-link-title">{ui.deleted}</p> : null}
+          {state !== "saved" && state !== "deleted" ? <p className="hint gift-link-empty">{ui.linkHint}</p> : null}
+        </div>
+
+        {!dismissed ? (
+          <div data-upgrade data-tool="photo-gift" data-capability="photo-gift" data-operation="tool-spec" className="upgrade" data-shipsite-paywall="result">
+            {state === "saved" ? <OfferCard moment="result" offer={offer} title={ui.resultTitle}
+              bullets={[ui.resultBulletPhoto, ui.resultBulletMusic, ui.resultBulletMessage]} /> : <p className="upgrade-title">{ui.upgradeTitle}</p>}
+            <label className="upload">
+              <span>{photo ? ui.changePhoto : ui.addPhoto}</span>
+              <span className="upload-pick" aria-hidden="true">{ui.chooseFile}</span>
+              <input id="gift-photo" data-tool-input="gift-photo" type="file" accept="image/jpeg,image/png" onChange={(e) => { track("upgrade_click", { trigger: "photo", tier_id: offer?.tierId ?? null }); onPhoto(e); }} />
+            </label>
+            {photo ? <p className="hint" role="status">{ui.photoOnCake}</p> : null}
+            <div className="ctl-row">
+              <label className="ctl-label">{ui.music}
+                <select id="gift-music" data-tool-input="music" className="input" value={design.music || "happy-birthday"} onChange={(e) => { track("upgrade_click", { trigger: "music", tier_id: offer?.tierId ?? null }); setDesign({ ...design, music: e.target.value as CakeDesign["music"] }); }}>
+                  <option value="happy-birthday">Happy Birthday</option><option value="confetti">Confetti</option>
+                </select></label>
+              <label className="ctl-label">{ui.card}
+                <select id="gift-card" data-tool-input="card" className="input" value={design.card || "confetti"} onChange={(e) => setDesign({ ...design, card: e.target.value as CakeDesign["card"] })}>
+                  <option value="confetti">Confetti</option><option value="stars">Stars</option>
+                </select></label>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <div className="tool-controls">
@@ -229,46 +269,6 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
           </>
         ) : null}
 
-        <div className="gift-link" data-tool="gift-link" data-capability="gift-link" data-operation="tool-spec" data-gift-link data-state={giftState} ref={resultRef}>
-          {state === "saved" ? (
-            <>
-              <p className="gift-link-title">{ui.savedTitle}</p>
-              <div className="link-row">
-                <input readOnly value={link} aria-label={ui.giftLinkLabel} onFocus={(e) => e.target.select()} />
-                <button type="button" className="btn btn--soft" onClick={copy}>{copied ? ui.copied : ui.copyLink}</button>
-              </div>
-              <div className="link-row">
-                {expires ? <span className="small">{fmt(ui, "linkLivesUntil", { date: new Date(expires).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) })}</span> : null}
-                <button type="button" className="link-btn" onClick={remove}>{confirmDelete ? ui.deleteConfirm : ui.deleteLink}</button>
-              </div>
-            </>
-          ) : null}
-          {state === "deleted" ? <p className="gift-link-title">{ui.deleted}</p> : null}
-          {state !== "saved" && state !== "deleted" ? <p className="hint gift-link-empty">{ui.linkHint}</p> : null}
-        </div>
-
-        {!dismissed ? (
-          <div data-upgrade data-tool="photo-gift" data-capability="photo-gift" data-operation="tool-spec" className="upgrade" data-shipsite-paywall="result">
-            {state === "saved" ? <OfferCard moment="result" offer={offer} title={ui.resultTitle}
-              bullets={[ui.resultBulletPhoto, ui.resultBulletMusic, ui.resultBulletMessage]} /> : <p className="upgrade-title">{ui.upgradeTitle}</p>}
-            <label className="upload">
-              <span>{photo ? ui.changePhoto : ui.addPhoto}</span>
-              <span className="upload-pick" aria-hidden="true">{ui.chooseFile}</span>
-              <input id="gift-photo" data-tool-input="gift-photo" type="file" accept="image/jpeg,image/png" onChange={(e) => { track("upgrade_click", { trigger: "photo", tier_id: offer?.tierId ?? null }); onPhoto(e); }} />
-            </label>
-            {photo ? <p className="hint" role="status">{ui.photoOnCake}</p> : null}
-            <div className="ctl-row">
-              <label className="ctl-label">{ui.music}
-                <select id="gift-music" data-tool-input="music" className="input" value={design.music || "happy-birthday"} onChange={(e) => { track("upgrade_click", { trigger: "music", tier_id: offer?.tierId ?? null }); setDesign({ ...design, music: e.target.value as CakeDesign["music"] }); }}>
-                  <option value="happy-birthday">Happy Birthday</option><option value="confetti">Confetti</option>
-                </select></label>
-              <label className="ctl-label">{ui.card}
-                <select id="gift-card" data-tool-input="card" className="input" value={design.card || "confetti"} onChange={(e) => setDesign({ ...design, card: e.target.value as CakeDesign["card"] })}>
-                  <option value="confetti">Confetti</option><option value="stars">Stars</option>
-                </select></label>
-            </div>
-          </div>
-        ) : null}
       </div>
     </div>
   );
