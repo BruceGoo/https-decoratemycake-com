@@ -34,5 +34,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/birthday-cake-message-ideas/": GuidePage,
   "/birthday-cake-with-name/": CakeVariantPage,
   "/birthday-cake-with-photo/": CakeVariantPage,
+  "/birthday-cake-with-song-and-candles/": CakeVariantPage,
 };
 
