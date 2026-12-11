@@ -184,12 +184,38 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/send-a-virtual-birthday-cake/",
+      "contentKey": "send-a-virtual-birthday-cake",
+      "role": "guide",
+      "title": "Send a Virtual Birthday Cake by Link | Decorate a Cake Online",
+      "description": "Decorate a virtual birthday cake, add a name, message and photo, and send it as a link by chat or email. Free, no sign-up; the recipient blows out the candles.",
+      "index": true,
+      "navLabel": "Send a cake",
+      "lastModified": "2026-12-11",
+      "canonical": "/send-a-virtual-birthday-cake/"
+    },
+    {
+      "path": "/birthday-cake-message-ideas/",
+      "contentKey": "birthday-cake-message-ideas",
+      "role": "guide",
+      "title": "Birthday Cake Message Ideas to Copy | Decorate a Cake Online",
+      "description": "Short birthday cake messages to copy onto a virtual cake: for a friend, partner, parent, child or coworker, funny and heartfelt, each under 120 characters.",
+      "index": true,
+      "navLabel": "Message ideas",
+      "lastModified": "2026-12-11",
+      "canonical": "/birthday-cake-message-ideas/"
     }
   ],
   "nav": [
     {
       "label": "Decorate a cake",
       "href": "/"
+    },
+    {
+      "label": "Send a cake",
+      "href": "/send-a-virtual-birthday-cake/"
     },
     {
       "label": "Pricing",
@@ -1965,6 +1991,14 @@
         {
           "label": "Decorate a cake",
           "href": "/"
+        },
+        {
+          "label": "Send a cake",
+          "href": "/send-a-virtual-birthday-cake/"
+        },
+        {
+          "label": "Message ideas",
+          "href": "/birthday-cake-message-ideas/"
         },
         {
           "label": "Pricing",

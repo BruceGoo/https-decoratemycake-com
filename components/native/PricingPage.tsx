@@ -1,3 +1,4 @@
+import Link from "next/link";
 import siteConfig from "@/lib/site-config.json";
 import pricingRaw from "@/content/pricing.json";
 const pricing = pricingRaw as unknown as import("@/lib/content").PageContent;
@@ -38,6 +39,11 @@ export default function PricingPage() {
         </div>
       </section>
       <SectionBlocks sections={pricing.sections} faq={pricing.faq} />
+      <section className="section" aria-label="Related pages">
+        <div className="container">
+          <p className="prose">Sending your first one? Read <Link href="/send-a-virtual-birthday-cake/">how to send a virtual birthday cake</Link>.</p>
+        </div>
+      </section>
       <BackToTool verb="Decorate a cake" />
     </PageFrame>
   );
