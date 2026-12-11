@@ -205,7 +205,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
               bullets={[ui.resultBulletPhoto, ui.resultBulletMusic, ui.resultBulletMessage]} /> : <p className="upgrade-title">{ui.upgradeTitle}</p>}
             <label className="upload">
               <span>{photo ? ui.changePhoto : ui.addPhoto}</span>
-              <span className="upload-pick" aria-hidden="true">{ui.chooseFile}</span>
+              <span className="upload-pick" role="button">{ui.chooseFile}</span>
               <input id="gift-photo" data-tool-input="gift-photo" type="file" accept="image/jpeg,image/png" onChange={(e) => { track("upgrade_click", { trigger: "photo", tier_id: offer?.tierId ?? null }); onPhoto(e); }} />
             </label>
             {photo ? <p className="hint" role="status">{ui.photoOnCake}</p> : null}

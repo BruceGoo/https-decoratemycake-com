@@ -1,5 +1,5 @@
 {
-  "title": "Pricing | Decorate a Cake Online",
+  "title": "Pricing: Send a Virtual Birthday Cake | Decorate a Cake Online",
   "description": "Decorating and sending a cake is free. Upgrade one gift with their photo, music and a card for $2.99, paid once. See what each option includes.",
   "h1": "Decorate a Cake Online pricing",
   "heroText": "These plans are for anyone sending a birthday cake by link: keep it free, or turn one cake into a fuller gift with a photo, music and a card. Every paid option is a one-time purchase, never a subscription.",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Three Gifts · $6.99, paid once",
-          "body": "Three people each get their own cake, at $2.33 a gift. Each gift includes everything in Photo Gift: one photo, a 500-character message, 60 seconds of music and a gift card, live for one year."
+          "body": "Three people each get their own cake, at $2.33 a gift. Each one is a Photo Gift with everything listed above, live for one year."
         }
       ]
     },
@@ -131,7 +131,7 @@
     },
     {
       "question": "Do I need an account to buy?",
-      "answer": "No. You pay on Stripe's checkout page and come straight back to your cake."
+      "answer": "No. You pay on Stripe's checkout page and come straight back to your cake. Paid without signing in? Sign in with the email you paid with and your order moves to your account, so you can find it on any device."
     }
   ],
   "schema": {
