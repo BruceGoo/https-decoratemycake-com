@@ -75,6 +75,17 @@ async function readAccount(): Promise<void> {
   publish({ status: "signed-out", signInReady: await readiness });
 }
 
+/** Drops the sign-in marker (?signed_in=1, ?sign_in=failed) from the address bar once the account is known, so a reload does not keep it. */
+function stripSignInQuery(): void {
+  try {
+    if (typeof window === "undefined" || !/\b(?:signed_in|sign_in)=/.test(window.location.search)) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("signed_in");
+    url.searchParams.delete("sign_in");
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  } catch { /* no address bar access */ }
+}
+
 /** The account as last read (loading until the first read ends). */
 export function accountNow(): Account {
   return current;
@@ -101,8 +112,9 @@ export function useAccount(): Account {
     () => ({ status: "loading" }) as Account,
   );
   useEffect(() => {
-    if (current.status === "loading") void refreshAccount();
-    const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
+    const read = () => { void refreshAccount().then(stripSignInQuery); };
+    if (current.status === "loading") read();
+    const restored = (event: PageTransitionEvent) => { if (event.persisted) read(); };
     window.addEventListener("pageshow", restored);
     return () => window.removeEventListener("pageshow", restored);
   }, []);
