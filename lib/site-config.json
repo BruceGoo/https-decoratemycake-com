@@ -228,6 +228,17 @@
       "navLabel": "With a photo",
       "lastModified": "2026-12-11",
       "canonical": "/birthday-cake-with-photo/"
+    },
+    {
+      "path": "/birthday-cake-with-song-and-candles/",
+      "contentKey": "birthday-cake-with-song-and-candles",
+      "role": "tool_variant",
+      "title": "Virtual Birthday Cake With Song and Candles | Blow Out",
+      "description": "Make a free virtual birthday cake with candles to blow out and a song. No sign-up. Send it as a link and watch them blow out the candles.",
+      "index": true,
+      "navLabel": "Cake With Song",
+      "lastModified": "2026-12-11",
+      "canonical": "/birthday-cake-with-song-and-candles/"
     }
   ],
   "nav": [
@@ -238,6 +249,10 @@
     {
       "label": "Send a cake",
       "href": "/send-a-virtual-birthday-cake/"
+    },
+    {
+      "label": "Cake With Song",
+      "href": "/birthday-cake-with-song-and-candles/"
     },
     {
       "label": "Pricing",
@@ -2016,18 +2031,22 @@
         },
         {
           "label": "Send a cake",
-        "href": "/send-a-virtual-birthday-cake/"
-      },
-      {
-        "label": "Cake with a name",
-        "href": "/birthday-cake-with-name/"
-      },
-      {
-        "label": "Cake with a photo",
-        "href": "/birthday-cake-with-photo/"
-      },
-      {
-        "label": "Message ideas",
+          "href": "/send-a-virtual-birthday-cake/"
+        },
+        {
+          "label": "Cake with a name",
+          "href": "/birthday-cake-with-name/"
+        },
+        {
+          "label": "Cake with a photo",
+          "href": "/birthday-cake-with-photo/"
+        },
+        {
+          "label": "Cake with song and candles",
+          "href": "/birthday-cake-with-song-and-candles/"
+        },
+        {
+          "label": "Message ideas",
           "href": "/birthday-cake-message-ideas/"
         },
         {

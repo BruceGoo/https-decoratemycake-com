@@ -1,0 +1,77 @@
+{
+  "title": "Virtual Birthday Cake With Song and Candles | Blow Out",
+  "description": "Make a free virtual birthday cake with candles to blow out and a song. No sign-up. Send it as a link and watch them blow out the candles.",
+  "h1": "Virtual Birthday Cake With Song and Candles to Blow Out",
+  "heroText": "Make a virtual birthday cake that plays the birthday song when the candles are blown out. Decorate it here, send it as a link, and the birthday person taps to blow out the candles — free and without signing up.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Make the cake with song and candles",
+      "body": "Everything happens right here in the tool above, in your browser.",
+      "items": [
+        {
+          "title": "1. Pick a cake base",
+          "body": "Choose the cake your recipient will see, then decorate it with icing, sprinkles and their name."
+        },
+        {
+          "title": "2. Add candles",
+          "body": "Place candles on the cake — they light up when the gift is opened."
+        },
+        {
+          "title": "3. Blow out the candles",
+          "body": "When they tap 'blow out the candles', the flames go out and the birthday song plays."
+        },
+        {
+          "title": "4. Send the link",
+          "body": "Copy the private link and send it by chat or email. If you would rather put their photo on the cake, see the [birthday cake with photo](/birthday-cake-with-photo/)."
+        }
+      ]
+    },
+    {
+      "id": "free-and-paid",
+      "title": "Free to make, free to send",
+      "body": "Decorating the cake, blowing out the candles and sending the link are all free, with no sign-up needed. Want to put a name on it? The [birthday cake with name](/birthday-cake-with-name/) page shows how.",
+      "items": [
+        {
+          "title": "Free cake",
+          "body": "Decorate, add candles, send the link and let them blow out the candles — nothing to pay."
+        },
+        {
+          "title": "Photo Gift — $2.99 one-time",
+          "body": "Adds their photo on the cake, 60 seconds of music and a gift card."
+        }
+      ]
+    },
+    {
+      "id": "who-its-for",
+      "title": "For birthdays far away",
+      "body": "When the birthday person is in another city, a virtual cake is a surprise you can send in seconds — nothing to ship, nothing to schedule. It works for friends, family and coworkers alike. If you need words to go with it, the [birthday cake message ideas](/birthday-cake-message-ideas/) are ready to copy. To see the full gifting flow, read how to [send a virtual birthday cake](/send-a-virtual-birthday-cake/)."
+    },
+    {
+      "id": "link-lifetime",
+      "title": "How long the cake stays live",
+      "body": "Free cakes stay live for 90 days from the day you send the link; Photo Gifts stay live for one year. You can also delete a gift earlier if you want to."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds on a Photo Gift",
+      "body": "If something goes wrong, refunds follow the site's policy: a full refund within 14 days, as long as the gift was never opened."
+    },
+    {
+      "id": "make-yours",
+      "title": "Make your cake now",
+      "body": "Scroll back up and blow out the candles yourself to see how it feels — then decorate one and send the link."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the birthday person need an account to open the cake?",
+      "answer": "No. They just tap the link, see the cake, and blow out the candles — nothing to install or sign in to."
+    },
+    {
+      "question": "Does the song play on a phone?",
+      "answer": "Yes — the tool is built mobile first, so the cake, the candles and the birthday song all work when the link is opened on a phone."
+    }
+  ]
+}
