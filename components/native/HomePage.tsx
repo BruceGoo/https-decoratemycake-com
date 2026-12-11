@@ -17,8 +17,8 @@ export default function HomePage() {
         <div className="container">
           <h1 id="hero-h" className="display">{home.h1}</h1>
           <p className="lead">{home.heroText}</p>
+          <CakeDesigner ui={ui} />
         </div>
-        <CakeDesigner ui={ui} />
       </section>
       <SectionBlocks sections={below.filter((s) => s.id !== "closing")} faq={home.faq} />
       <section className="section section--band closing" aria-labelledby="closing-h">

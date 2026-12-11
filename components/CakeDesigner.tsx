@@ -11,18 +11,14 @@ import { OfferCard, LimitCard, type PaywallOffer } from "@/components/Paywall";
 import { track } from "@/lib/track";
 
 type Ui = Record<string, string>;
+// icu-style {n, plural, one{…} other{…}} is resolved before the plain {n} placeholders are filled.
 const fmt = (ui: Ui, key: string, vars: Record<string, string | number> = {}) => {
   let s = ui[key] ?? key;
-  let plural = "other";
   for (const [k, v] of Object.entries(vars)) {
-    if (k === `${Object.keys(vars)[0]}, plural`) continue;
     const n = Number(v);
+    s = s.replace(new RegExp(`\\{${k}, plural, one\\{([^{}]*)\\} other\\{([^{}]*)\\}\\}`), (_m, one: string, other: string) => (n === 1 ? one : other));
     s = s.split(`{${k}}`).join(String(v));
-    const m = s.match(new RegExp(`\\{${k}, plural, one\\{([^}]*)\\} other\\{([^}]*)\\}\\}`));
-    if (m) s = s.split(m[0]).join(n === 1 ? m[1] : m[2]);
-    if (m) plural = n === 1 ? "one" : "other";
   }
-  void plural;
   return s;
 };
 
@@ -240,6 +236,19 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
         </label>
         {error && state !== "error" ? <p className="ctl-error" role="alert">{error}</p> : null}
 
+        <button type="button" id="send-cake" className="btn btn--primary primary btn--send" onClick={send}
+          aria-busy={state === "saving" || undefined}>
+          {state === "saving" ? ui.sending : ready ? ui.send : ui.sendNotReady}
+        </button>
+        {state === "error" ? <p className="ctl-error" role="alert">{error}</p> : null}
+        {state === "limit" ? (
+          <>
+            <p className="ctl-error" role="alert">{ui.errorFreeLimit}</p>
+            <LimitCard offer={offer} title={ui.limitTitle} limit={{ free: FREE_CAKES, paid: null, unit: ui.limitUnit }}
+              freeLabel={ui.free} paidLabel={ui.photoGift} unlimitedLabel={ui.paidNoCap} workaround={ui.limitWorkaround} />
+          </>
+        ) : null}
+
         {group(ui.shape, "shape", (v) => update({ shape: v as never }), SHAPES.map((x) => ({ value: x.id, on: design.shape === x.id, text: ui[x.key], cls: "swatch", attrs: { "data-shape": x.id } })))}
         {group(ui.tiers, "tiers", (v) => update({ tiers: Number(v) as never }), [1, 2, 3].map((n) => ({ value: String(n), on: design.tiers === n, text: String(n), cls: "swatch", attrs: { "data-tiers": String(n) } })))}
         {group(ui.frosting, "frosting", (v) => update({ frosting: v as never }), FROSTINGS.map((f) => ({ value: f.id, on: design.frosting === f.id, text: ui[f.id], cls: "dot", hex: f.hex, attrs: { "data-frosting": f.id, "data-hex": f.hex } })))}
@@ -255,20 +264,6 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
               onChange={(e) => update({ candles: Number(e.target.value) })} />
           </label>
         </details>
-
-        <button type="button" id="send-cake" className="btn btn--primary primary btn--send" onClick={send}
-          aria-busy={state === "saving" || undefined}>
-          {state === "saving" ? ui.sending : ready ? ui.send : ui.sendNotReady}
-        </button>
-        {state === "error" ? <p className="ctl-error" role="alert">{error}</p> : null}
-        {state === "limit" ? (
-          <>
-            <p className="ctl-error" role="alert">{ui.errorFreeLimit}</p>
-            <LimitCard offer={offer} title={ui.limitTitle} limit={{ free: FREE_CAKES, paid: null, unit: ui.limitUnit }}
-              freeLabel={ui.free} paidLabel={ui.photoGift} unlimitedLabel={ui.paidNoCap} workaround={ui.limitWorkaround} />
-          </>
-        ) : null}
-
       </div>
     </div>
   );
