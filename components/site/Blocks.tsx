@@ -59,8 +59,8 @@ export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?
 export function PageFrame({ config, path, children }: { config: SiteChromeConfig; path: string; children: ReactNode }) {
   return (
     <>
-      <SiteHeader config={config} ui={ui} activePath={path} accountArea={<AccountArea />} accountAreaList={<AccountArea layout="list" />} />
       <a className="skip-link" href="#main">{ui.skipToContent}</a>
+      <SiteHeader config={config} ui={ui} activePath={path} accountArea={<AccountArea />} accountAreaList={<AccountArea layout="list" />} />
       <main id="main" tabIndex={-1}>{children}</main>
       <SiteFooter config={config} ui={ui} />
     </>

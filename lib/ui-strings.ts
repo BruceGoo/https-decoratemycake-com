@@ -20,6 +20,7 @@ const en = {
   theirName: "Their name",
   message120: "Message (120 characters)",
   message500: "Message (500 characters)",
+  messageN: "Message ({n} characters)",
   music: "Music",
   card: "Gift card",
   moreOptions: "More options",

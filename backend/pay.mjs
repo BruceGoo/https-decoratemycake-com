@@ -1,4 +1,5 @@
 import { h, now } from "./util.mjs";
+import { FREE_DAYS, PAID_DAYS, FREE_GIFTS_PER_MONTH, FREE_MESSAGE, PAID_MESSAGE } from "./gifts.mjs";
 import { ensureSession, readSession, withCookie, creditsOf, tiersOf } from "./auth.mjs";
 
 // Stripe payments for the site's one-off gift packs. The keys and price ids
@@ -66,7 +67,19 @@ export function createPay({ request, url, env, store, events }) {
     if (path === "/api/pay/plan" && method === "GET") {
       const sid = readSession(request);
       const credits = sid ? await creditsOf(store, sid) : 0;
-      return h.json({ tier: credits > 0 ? "paid" : "free", credits_remaining: credits, message_limit: credits > 0 ? 500 : 120 });
+      const paid = credits > 0;
+      // The same numbers backend/gifts.mjs enforces on POST /api/gifts, for every caller signed in or not.
+      return h.json({
+        tier: paid ? "paid" : "free",
+        credits_remaining: credits,
+        message_limit: paid ? PAID_MESSAGE : FREE_MESSAGE,
+        limits: { message_characters: paid ? PAID_MESSAGE : FREE_MESSAGE, photo: paid, song: paid, gift_card: paid, active_days: paid ? PAID_DAYS : FREE_DAYS, free_gifts_per_month: paid ? null : FREE_GIFTS_PER_MONTH },
+        // The same numbers per plan, so a page can show what each plan allows.
+        plans: {
+          free: { message_characters: FREE_MESSAGE, photo: false, song: false, gift_card: false, active_days: FREE_DAYS, free_gifts_per_month: FREE_GIFTS_PER_MONTH },
+          paid: { message_characters: PAID_MESSAGE, photo: true, song: true, gift_card: true, active_days: PAID_DAYS, free_gifts_per_month: null },
+        },
+      });
     }
     if (!connected && (path.startsWith("/api/pay/"))) {
       if (path === "/api/pay/webhook") return h.json({ received: false }, 503);
