@@ -2,73 +2,181 @@
   "title": "Birthday Cake Message Ideas to Copy | Decorate a Cake Online",
   "description": "Short birthday cake messages to copy onto a virtual cake: for a friend, partner, parent, child or coworker, funny and heartfelt, each under 120 characters.",
   "h1": "Birthday Cake Message Ideas",
-  "heroText": "Every cake here carries a message of up to 120 characters on the free cake, or 500 on the paid photo gift. Pick one below, copy it, and it fits. Then decorate the cake and send it.",
+  "heroText": "Short birthday cake messages to copy onto a cake: what to write on a birthday cake for mom, dad, a friend, a child, a coworker or your partner, plus cake sayings that fit a small cake. Every line here fits the free 120-character message.",
   "ctas": [
     {
-      "label": "Decorate your free cake",
-      "href": "/",
+      "label": "Write it on a cake",
+      "href": "/birthday-cake-with-name/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "funny-messages",
-      "title": "Funny birthday cake messages",
-      "body": "For someone who laughs first and eats cake second. Once you have the words, put their name on it too: [design a cake online free with name](/birthday-cake-with-name/).",
+      "id": "messages-for-mom",
+      "title": "Birthday cake messages for mom",
+      "body": "Thank her for the birthdays she made. One of these cake message ideas on a cake with her name on it says it without a long speech.",
+      "items": [
+        {
+          "title": "Made every one",
+          "body": "Happy birthday to the one who made every birthday special."
+        },
+        {
+          "title": "For Mom",
+          "body": "Mom, today we celebrate you. Happy birthday."
+        },
+        {
+          "title": "Best baker",
+          "body": "Happy birthday to the best baker I know."
+        },
+        {
+          "title": "Grateful",
+          "body": "Happy birthday, Mom. Every candle is a year I am grateful for."
+        },
+        {
+          "title": "Still young",
+          "body": "Mom, you are not older, you are a classic."
+        }
+      ]
+    },
+    {
+      "id": "messages-for-dad",
+      "title": "Birthday cake messages for dad",
+      "body": "Dad jokes belong on a cake. A short line and his name in icing is all it takes.",
+      "items": [
+        {
+          "title": "Cake first",
+          "body": "Happy birthday, Dad. Cake first, questions later."
+        },
+        {
+          "title": "Levelling up",
+          "body": "Dad, you are not getting older, you are levelling up."
+        },
+        {
+          "title": "The best",
+          "body": "Happy birthday to the best dad. The cake is proof."
+        },
+        {
+          "title": "Grill master",
+          "body": "Happy birthday to the man who burns the candles and the burgers."
+        },
+        {
+          "title": "Simple",
+          "body": "For Dad, with love. Happy birthday."
+        }
+      ]
+    },
+    {
+      "id": "messages-for-friends",
+      "title": "Birthday cake messages for friends",
+      "body": "Funny ones for the friend who laughs first, warm ones for the friend who stayed.",
       "items": [
         {
           "title": "Cake first",
           "body": "Happy birthday! Cake first, decisions later."
         },
         {
+          "title": "Knows everything",
+          "body": "Happy birthday to the friend who knows everything and stays anyway."
+        },
+        {
           "title": "Calories",
           "body": "It's your birthday: the calories in this cake do not count."
         },
         {
-          "title": "Older",
-          "body": "You are not older, you are a classic. Happy birthday!"
+          "title": "Partner in cake",
+          "body": "To Sam, my partner in cake. Happy birthday."
         },
         {
-          "title": "Wish big",
+          "title": "Old enough",
+          "body": "You are old enough to know better. Eat the cake anyway."
+        }
+      ]
+    },
+    {
+      "id": "messages-for-kids",
+      "title": "Birthday cake messages for kids",
+      "body": "Short and loud, with their name and new age on the cake.",
+      "items": [
+        {
+          "title": "Superstar",
+          "body": "Make a wish, superstar: blow the candles as loud as you can!"
+        },
+        {
+          "title": "Lily is 7!",
+          "body": "Lily is 7! Hip hip hooray!"
+        },
+        {
+          "title": "Big wish",
           "body": "Make a wish so big the candles need a fire extinguisher."
         },
         {
-          "title": "Office",
-          "body": "Happy birthday! Wishing you cake, coffee and a short meeting-free day."
+          "title": "Sweeter",
+          "body": "Happy birthday! You are sweeter than this cake."
+        },
+        {
+          "title": "Party time",
+          "body": "It's your day: presents, cake and no bedtime."
         }
       ]
     },
     {
-      "id": "heartfelt-messages",
-      "title": "Heartfelt birthday cake messages",
-      "body": "For the people you want to say it properly to.",
+      "id": "messages-for-coworkers",
+      "title": "Birthday cake messages for coworkers",
+      "body": "Keep it light and short enough for the office card too.",
       "items": [
         {
-          "title": "For a partner",
-          "body": "Another year of you — my favourite gift. Happy birthday."
+          "title": "Meeting-free",
+          "body": "Happy birthday! Wishing you cake, coffee and a meeting-free day."
         },
         {
-          "title": "For a parent",
-          "body": "Happy birthday to the one who made every birthday special."
+          "title": "Team cake",
+          "body": "Happy birthday, Priya. The office cake is in your honour."
         },
         {
-          "title": "For a best friend",
-          "body": "Happy birthday to the friend who knows everything and stays anyway."
+          "title": "Deadline",
+          "body": "Another year done, and still ahead of deadline. Happy birthday."
         },
         {
-          "title": "For a child",
-          "body": "Make a wish, superstar — blow the candles as loud as you can!"
+          "title": "First slice",
+          "body": "For Jon: happy birthday, you get the first slice."
         },
         {
-          "title": "For grandma or grandpa",
-          "body": "Happy birthday! Every candle here is a year we are grateful for."
+          "title": "Favourite",
+          "body": "Happy birthday to my favourite coworker. Do not tell the others."
         }
       ]
     },
     {
-      "id": "short-messages",
-      "title": "Short messages for a small cake",
-      "body": "When the cake is little and the words should be too.",
+      "id": "messages-for-partner",
+      "title": "Birthday cake messages for your partner",
+      "body": "Say it properly on the cake. A heart-shaped one carries these best.",
+      "items": [
+        {
+          "title": "Favourite gift",
+          "body": "Another year of you: my favourite gift. Happy birthday."
+        },
+        {
+          "title": "Mine",
+          "body": "Mine. Happy birthday."
+        },
+        {
+          "title": "To us",
+          "body": "Happy birthday. Here's to us and many more cakes."
+        },
+        {
+          "title": "Better half",
+          "body": "Happy birthday to my better half. The cake is the other half."
+        },
+        {
+          "title": "Love you",
+          "body": "Ana, I love you more than cake. Almost."
+        }
+      ]
+    },
+    {
+      "id": "short-cake-messages",
+      "title": "Short cake messages that fit a small cake",
+      "body": "One to four words for a single-tier cake, when the name already takes the room.",
       "items": [
         {
           "title": "Four words",
@@ -87,43 +195,39 @@
           "body": "Finally!"
         },
         {
-          "title": "For late senders",
-          "body": "Better late than never: happy birthday!"
+          "title": "Late sender",
+          "body": "Better late than never. Happy birthday!"
         }
       ]
     },
     {
-      "id": "how-to-use",
-      "title": "How to put one on a cake",
-      "body": "The guide to [sending a virtual birthday cake](/send-a-virtual-birthday-cake/) shows each step: decorate, add their name, write the message and send the private link. For the song and candles to blow out, try the [virtual birthday cake with song and candles](/birthday-cake-with-song-and-candles/).",
+      "id": "write-the-message",
+      "title": "Write the message on a cake",
+      "body": "Copy a line above, then open the [cake with name generator](/birthday-cake-with-name/). Type their name, paste the line into the message field under the cake, and press send to get a private link you can share by chat or email. For candles and a song, open the [birthday cake with candles and song](/birthday-cake-with-song-and-candles/).",
       "items": [
         {
-          "title": "1. Decorate a cake",
-          "body": "Open the homepage and pick a cake base, icing and candles. Free, no sign-up."
+          "title": "1. Copy a line",
+          "body": "Highlight the message and copy it."
         },
         {
-          "title": "2. Add their name",
-          "body": "The name is written on the cake in the field under it."
+          "title": "2. Paste it",
+          "body": "Open the tool and paste the line into the message field. The counter shows how much of the 120 characters you have used."
         },
         {
-          "title": "3. Paste the message",
-          "body": "Copy a line from above into the message field. The counter shows how much of the 120 characters you have used."
-        },
-        {
-          "title": "4. Send the link",
-          "body": "Press send, copy the private link and share it by chat or email."
+          "title": "3. Send",
+          "body": "Press send. A private link appears under the cake: copy it and share it."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How long can the message be?",
-      "answer": "120 characters on the free cake and 500 on the paid photo gift. Every message on this page fits the free limit."
+      "question": "How long can a birthday cake message be?",
+      "answer": "The message field takes 120 characters on the free cake. Every birthday cake saying on this page fits."
     },
     {
-      "question": "Do I need an account to use one?",
-      "answer": "No. Decorate the cake, paste the message and send the link without signing up. The how-to is in the guide to sending a virtual birthday cake."
+      "question": "What to write on a birthday cake when you only have room for a name?",
+      "answer": "The name in icing plus one to four words such as \"Make a wish\" or \"Best. Year. Yet.\" See the short cake messages above."
     }
   ]
 }
