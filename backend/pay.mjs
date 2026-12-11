@@ -17,6 +17,34 @@ function stripeConfig(env) {
   return { key, mode: live ? "live" : "test", prices, webhookSecret: live ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET };
 }
 
+// The webhook Stripe signs with. Its signing secret is a Worker secret (PAYMENT_WEBHOOK_SECRET);
+// when the live Worker has none, it is read from the endpoint itself (Stripe returns it on a
+// retrieve), so a payment always grants the plan.
+const WEBHOOK_EVENTS = ["checkout.session.completed", "checkout.session.expired", "charge.refunded"];
+let endpoint = { id: "", secret: "", at: 0 };
+
+/** The live endpoint at this site's own address, made when the first live checkout is created (owner-accounts.md). */
+async function ensureWebhook(key, origin) {
+  const address = `${origin}/api/pay/webhook`;
+  const list = await stripe(key, `/webhook_endpoints?url=${encodeURIComponent(address)}`, {}, "GET");
+  let found = (Array.isArray(list.data?.data) ? list.data.data : []).find((e) => e.url === address && e.status === "enabled");
+  if (!found) {
+    const form = { url: address, description: "Shipsite: gifts" };
+    WEBHOOK_EVENTS.forEach((type, i) => { form[`enabled_events[${i}]`] = type; });
+    const made = await stripe(key, "/webhook_endpoints", form);
+    if (made.data?.id) found = made.data;
+  }
+  if (found?.secret) endpoint = { id: found.id, secret: found.secret, at: Date.now() };
+}
+
+async function webhookSecret(cfg, origin) {
+  if (cfg.webhookSecret) return cfg.webhookSecret;
+  if (!cfg.key || cfg.mode !== "live") return "";
+  if (endpoint.secret && Date.now() - endpoint.at < 10 * 60_000) return endpoint.secret;
+  try { await ensureWebhook(cfg.key, origin); } catch { /* Stripe unreachable: the next webhook tries again */ }
+  return endpoint.secret;
+}
+
 async function stripe(key, path, form, method = "POST") {
   const res = await fetch(`https://api.stripe.com/v1${path}`, {
     method,
@@ -67,6 +95,8 @@ export function createPay({ request, url, env, store, events }) {
       };
       if (rec.email) form.customer_email = rec.email;
       if (!form["line_items[0][price]"]) return h.error(503, "price_missing");
+      // The first live checkout makes sure the live webhook exists at this site's own address.
+      if (cfg.mode === "live" && !cfg.webhookSecret) { try { await ensureWebhook(cfg.key, url.origin); } catch {} }
       const out = await stripe(cfg.key, "/checkout/sessions", form);
       if (!out.data.url) return h.error(502, "checkout_failed", { detail: out.data.error?.message });
       await events.write("checkout", { tier_id: tier.id, trigger: rec.trigger || url.searchParams.get("moment") || null });
@@ -83,10 +113,11 @@ export function createPay({ request, url, env, store, events }) {
     }
     if (path === "/api/pay/webhook" && method === "POST") {
       const body = await request.text();
-      if (!cfg.webhookSecret) return h.error(503, "webhook_secret_missing");
+      const secret = await webhookSecret(cfg, url.origin);
+      if (!secret) return h.error(503, "webhook_secret_missing");
       const sig = request.headers.get("Stripe-Signature") || "";
       let event;
-      try { event = await verifyStripeSignature(body, sig, cfg.webhookSecret); } catch { return h.error(400, "invalid_signature"); }
+      try { event = await verifyStripeSignature(body, sig, secret); } catch { return h.error(400, "invalid_signature"); }
       if (event.type === "checkout.session.completed") {
         const session = event.data.object;
         await markPaid(store, session);
@@ -135,7 +166,8 @@ async function verifyStripeSignature(payload, header, secret) {
   const parts = Object.fromEntries(header.split(",").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
   const t = Number(parts.t);
   if (!t || Math.abs(Date.now() / 1000 - t) > 300) throw new Error("stale");
-  const expected = `v1=${await hmac(secret, `${t}.${payload}`)}`;
+  // Each part is "v1=<hex>": compare the hex with the hex.
+  const expected = await hmac(secret, `${t}.${payload}`);
   if (expected !== parts.v1) throw new Error("mismatch");
   return JSON.parse(payload);
 }

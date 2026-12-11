@@ -3,7 +3,8 @@
 // the Worker writes itself. The table shipsite_events lives in D1 (bound as DB,
 // migrations/); while the owner's account has no free D1 database left, the same
 // rows are stored as one small object per event in the EVENTS bucket (R2), which
-// expires after 90 days like the table's retention.
+// expires after 90 days like the table's retention. When the table exists, bind it
+// as DB here (preview and production, one each) and the bucket is no longer written.
 import { randomHex } from "./util.mjs";
 const now = () => new Date().toISOString();
 
@@ -20,10 +21,11 @@ export function createEvents(env) {
   const db = env.DB && typeof env.DB.prepare === "function" ? env.DB : null;
   if (!bucket && !db) return { record: storeRow, write: storeRow, handle: async () => null };
 
-  async function storeRow(name, props = {}, path = "/", id) {
-    const row = { id, name, path: String(path).slice(0, 200), props: JSON.stringify(props).slice(0, 4000), occurred_at: now() };
+  // sid: the visitor's anonymous session id, when the event carries one (contract column).
+  async function storeRow(name, props = {}, path = "/", id, sid = null) {
+    const row = { id, name, path: String(path).slice(0, 200), props: JSON.stringify(props).slice(0, 4000), occurred_at: now(), sid: typeof sid === "string" && sid ? sid.slice(0, 64) : null };
     try {
-      if (db) await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)").bind(row.id, row.name, row.path, row.props, row.occurred_at).run();
+      if (db) await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(row.id, row.name, row.path, row.props, row.occurred_at, row.sid).run();
       else if (bucket) {
         const day = row.occurred_at.slice(0, 10);
         await bucket.put(`${day}/${row.occurred_at.replace(/[:.]/g, "-")}_${row.id}.json`, JSON.stringify(row), { httpMetadata: { contentType: "application/json" } });
@@ -123,7 +125,7 @@ export function createEvents(env) {
       // The Worker's own environment is the record's: a page can never count as production from a preview, and production is always named.
       const { environment, ...props } = sent;
       props.environment = env.SHIPSITE_ENVIRONMENT === "production" ? "production" : "preview";
-      await storeRow(name, props, path, "evt_" + randomHex(8));
+      await storeRow(name, props, path, "evt_" + randomHex(8), typeof item.sid === "string" ? item.sid : null);
       stored += 1;
     }
     return Response.json({ ok: true, stored }, { headers: { "Cache-Control": "no-store" } });
