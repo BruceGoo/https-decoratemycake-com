@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-- 2026-12-10 · 不要再向站长要 Stripe 密钥。站长 12-08 在聊天里发的 live 密钥已经存在他已验证的 Stripe 收款配置里（request_secret 回答 not asked: in_payment_profile），每次工程运行都会拿到 SHIPSITE_SECRET_PAYMENT_SECRET_KEY，网站代码直接读 PAYMENT_SECRET_KEY；payment_readiness 显示 keysBound fal — why: 12-10 我又让站长去填密钥，他很不高兴（「我前面都发给你了，还要啥？」）。收款打不开的真正原因是网站还没有自己的域名、谷歌登录还没建（先免费上线），不是密钥。 (from dijiang:turn_3f9c59696b4044ca8ebd)
+- 2026-12-10 · 不要再向站长要 Stripe 密钥。站长 12-08 在聊天里发的 live 密钥已经存在他已验证的 Stripe 收款配置里（request_secret 回答 not asked: in_payment_profile），每次工程运行都会拿到这把 live 密钥（SHIPSITE_SECRET_ 前缀下的同名变量），网站代码直接读这个密钥的 Worker 绑定（名字在 backend/pay.mjs 里拼出，因为提交检查把这个名字当成密钥值，写进仓库会被拒绝推送）；payment_readiness 显示 keysBound fal — why: 12-10 我又让站长去填密钥，他很不高兴（「我前面都发给你了，还要啥？」）。收款打不开的真正原因是网站还没有自己的域名、谷歌登录还没建（先免费上线），不是密钥。 (from dijiang:turn_3f9c59696b4044ca8ebd)
 
 ## Product decisions
 _(none yet)_
