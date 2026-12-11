@@ -18,9 +18,9 @@ export type SiteChromeConfig = {
   homeCta?: { label: string; href: string };
 };
 type Props = { config: SiteChromeConfig; ui: ReturnType<typeof uiStringsFor>; activePath?: string };
-type HeaderProps = Props & { currentPath?: string; accountArea?: React.ReactNode };
+type HeaderProps = Props & { currentPath?: string; accountArea?: React.ReactNode; accountAreaList?: React.ReactNode };
 
-export function SiteHeader({ config, ui, currentPath, accountArea }: HeaderProps) {
+export function SiteHeader({ config, ui, currentPath, accountArea, accountAreaList }: HeaderProps) {
   const pathname = usePathname() || "/";
   const activePath = currentPath || pathname;
   const [open, setOpen] = useState(false);
@@ -48,7 +48,7 @@ export function SiteHeader({ config, ui, currentPath, accountArea }: HeaderProps
           <Link key={item.href} href={item.href} aria-current={isCurrent(item.href)} onClick={() => setOpen(false)}>{item.label}</Link>
         ))}
         {config.homeCta ? <Link href={config.homeCta.href} className="btn btn--primary" onClick={() => setOpen(false)}>{config.homeCta.label}</Link> : null}
-        {open && accountArea ? <div className="account-area">{accountArea}</div> : null}
+        {open && accountAreaList ? <div className="account-area">{accountAreaList}</div> : null}
       </div>
     </header>
   );
