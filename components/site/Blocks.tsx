@@ -10,11 +10,19 @@ export const ui = uiStringsFor("en");
 
 // Renders the page's approved sections in their array order. Each page places
 // them in its own composition; nothing here picks a section by id.
+// Jump anchors the page drafts froze for these sections; each points at the section that covers it.
+const SECTION_ANCHORS: Record<string, string[]> = {
+  "send-steps": ["how-to-send"],
+  "how-to-light": ["how-it-works"],
+  "light-candles": ["make-yours"],
+};
+
 export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?: PageContent["faq"] }) {
   return (
     <>
       {sections.map((s) => (
         <section key={s.id} id={s.id} className="section prose-block" aria-labelledby={`${s.id}-h`}>
+          {(SECTION_ANCHORS[s.id] ?? []).map((a) => <span key={a} id={a} />)}
           <h2 id={`${s.id}-h`} className="h2">{s.title}</h2>
           <p className="prose">{rich(s.body)}</p>
           {s.items ? (
