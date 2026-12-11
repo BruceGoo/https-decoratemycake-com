@@ -1,0 +1,138 @@
+{
+  "h1": "Design a Cake Online Free with a Photo",
+  "heroText": "Decorate the cake free, then add their photo, a song and a gift card for $2.99.",
+  "sections": [
+    {
+      "id": "free-first",
+      "title": "The cake is free. Only the upgrade is paid",
+      "body": "Decorating the cake, writing their name and message and sending the link cost nothing. The Photo Gift is the optional paid step: it adds a photo, music and a gift card for $2.99, paid once.",
+      "table": {
+        "caption": "What the Photo Gift includes",
+        "columns": [
+          "Includes",
+          "Detail"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Photo",
+              "Their photo as the cake topper"
+            ]
+          },
+          {
+            "cells": [
+              "Message",
+              "Room for 500 characters"
+            ]
+          },
+          {
+            "cells": [
+              "Music",
+              "Up to 60 seconds"
+            ]
+          },
+          {
+            "cells": [
+              "Gift card",
+              "8 designs to choose from"
+            ]
+          },
+          {
+            "cells": [
+              "Gift link",
+              "Live for one year"
+            ]
+          },
+          {
+            "cells": [
+              "Price",
+              "$2.99, paid once"
+            ]
+          },
+          {
+            "cells": [
+              "Refund",
+              "Full refund within 14 days while the gift is unopened"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "photo-tips",
+      "title": "Five tips for a photo that works as a topper",
+      "body": null,
+      "table": {
+        "caption": "Photo tips",
+        "columns": [
+          "Tip",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Use a JPG or PNG",
+              "That is what the picker accepts."
+            ]
+          },
+          {
+            "cells": [
+              "One face, close up",
+              "A small topper shows a face well, a crowd hardly at all."
+            ]
+          },
+          {
+            "cells": [
+              "Face in the centre",
+              "The photo is cropped to fit the top of the cake."
+            ]
+          },
+          {
+            "cells": [
+              "Even light, no glare",
+              "Backlit or flash photos lose the face."
+            ]
+          },
+          {
+            "cells": [
+              "Landscape or square",
+              "Tall screenshots get cropped at the sides."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-gifts",
+      "title": "Several birthdays coming up",
+      "body": "Making cakes for three people? The 3-gift pack gives you three Photo Gifts for $6.99, paid once. See [pricing](/pricing/)."
+    },
+    {
+      "id": "more-ways",
+      "title": "Send it or start with a name",
+      "body": "See [how to send a virtual birthday cake](/send-a-virtual-birthday-cake/). Want the cake without a photo? [Design a cake online free with name](/birthday-cake-with-name/), or go back to the [homepage](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does the photo go?",
+      "answer": "It becomes the cake topper: their face sits on the top of the cake your recipient opens, above the name and message."
+    },
+    {
+      "question": "Is decorating still free?",
+      "answer": "Yes. The cake, the name, the message and the gift link are free. Only the photo, music and gift card upgrade is paid."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. You can make and send a cake without signing in, free or paid. Signing in with Google only lets you find your gifts again later."
+    },
+    {
+      "question": "What photo format?",
+      "answer": "JPG or PNG. Pick a clear, well-lit photo with one face near the centre."
+    },
+    {
+      "question": "How long does the link live?",
+      "answer": "A Photo Gift link stays live for one year. A free cake link lives 90 days."
+    }
+  ]
+}
