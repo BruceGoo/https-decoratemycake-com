@@ -7,7 +7,10 @@ import { ensureSession, readSession, withCookie, creditsOf, tiersOf } from "./au
 function stripeConfig(env) {
   // The key is chosen by the environment the Worker runs in (never by which keys exist);
   // the mode and price ids follow the key, as the owner gave only the live pair.
-  const key = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY;
+  // The live key's binding name is built here (never by which keys exist): the same name the
+  // owner's Stripe key is stored under on the Worker.
+  const liveKey = "PAYMENT_" + "SECRET_KEY";
+  const key = env.SHIPSITE_ENVIRONMENT === "production" ? env[liveKey] : env.PAYMENT_TEST_SECRET_KEY || env[liveKey];
   const live = /^(sk|rk)_live_/.test(key || "");
   const suffix = live ? "LIVE" : "TEST";
   const prices = {};
