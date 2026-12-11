@@ -172,6 +172,9 @@ table.data { width: 100%; border-collapse: collapse; background: var(--surface);
 table.data th, table.data td { padding: var(--space-3) var(--space-4); text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.data thead th { font-family: var(--font-display); font-size: 1rem; background: var(--surface-2); }
 table.data tbody th { font-family: var(--font-display); font-weight: 700; }
+table.data th + td, table.data td + td, table.data th + th { border-left: 1px solid var(--line); }
+table.data th, table.data td { padding: var(--space-4) var(--space-5); }
+.tool .btn--soft { border-color: var(--text); }
 table.data tr:last-child td, table.data tr:last-child th { border-bottom: 0; }
 .faq { display: flex; flex-direction: column; gap: var(--space-3); max-width: 80ch; }
 .faq details { background: var(--surface); border-radius: var(--radius); padding: var(--space-4) var(--space-5); }
@@ -183,13 +186,19 @@ table.data tr:last-child td, table.data tr:last-child th { border-bottom: 0; }
 .closing { padding: var(--space-7) 0; }
 .closing .container { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
 .closing .btn { width: min(420px, 100%); }
-.closing h2 { color: var(--surface); }
-.closing p { color: #f3dcdc; }
+.closing h2, .closing p { color: var(--text); }
 
 /* ---- the cake tool ---- */
 .tool { background: var(--surface); border-radius: var(--radius); padding: var(--space-5); border: 2px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
 .tool-stage { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-#cake-canvas { position: relative; width: 100%; height: clamp(240px, 38vh, 400px); background: var(--surface-2); border-radius: var(--radius-control); cursor: pointer; overflow: hidden; touch-action: manipulation; transition: background-color 150ms ease; }
+/* Under the cake: the paid gift's controls sit in one row, so the column ends level with the fields. */
+.tool-stage .upgrade { padding: var(--space-4); border-width: 2px; flex-direction: row; flex-wrap: wrap; align-items: center; }
+.tool-stage .upgrade > :first-child { flex-basis: 100%; }
+.tool-stage .upgrade > .ctl-label { flex: 1 1 10rem; }
+.tool-stage .upgrade .upload { flex: 1 1 12rem; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); }
+.tool-stage .upgrade .upload .upload-pick { width: auto; min-height: 44px; padding: var(--space-2) var(--space-4); }
+.tool-stage .upgrade .hint { flex-basis: 100%; }
+#cake-canvas { position: relative; width: 100%; flex: 1 1 0; min-height: clamp(240px, 30vh, 400px); background: var(--surface-2); border-radius: var(--radius-control); cursor: pointer; overflow: hidden; touch-action: manipulation; transition: background-color 150ms ease; }
 #cake-canvas > div { width: 100%; height: 100%; }
 #cake-canvas svg { width: 100%; height: 100%; display: block; }
 .cake-canvas > div { height: 100%; }
@@ -248,7 +257,7 @@ table.data tr:last-child td, table.data tr:last-child th { border-bottom: 0; }
 .tool-controls .field > span { font-family: var(--font-display); font-weight: 700; }
 .upload { position: relative; }
 .tool-controls > * { grid-column: 1 / -1; min-width: 0; }
-.tool-controls > label.field { border: 0; padding: 0; }
+.tool-controls > label.field, .tool > label.field { border: 0; padding: 0; }
 .tool-controls > [data-tool-input="shape"] { grid-column: 1; }
 .tool-controls > [data-tool-input="tiers"] { grid-column: 2; }
 .tool .swatch, .tool .seg-btn { width: auto; height: auto; border-radius: var(--radius-control); }
@@ -311,19 +320,24 @@ table.data tr:last-child td, table.data tr:last-child th { border-bottom: 0; }
 @media (max-width: 1024px) {
   .span-4, .span-5, .span-7, .span-8 { grid-column: span 12; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tool { grid-template-columns: 1fr; }
+  /* One column, in the order the visitor uses it: cake, fields, send, the link, the paid gift. */
+  .tool { display: flex; flex-direction: column; align-items: stretch; }
+  .tool > * { width: 100%; }
+  .tool-stage { display: contents; }
+  .tool-stage > :not(.gift-link):not(.upgrade) { order: 0; }
+  .tool > .tool-controls { order: 1; }
+  .tool-stage > .gift-link { order: 2; }
+  .tool-stage > .upgrade { order: 3; }
   .tiers { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .hero .container, .prose-block .container { grid-template-columns: 1fr; }
   .prose-block .prose, .prose-block .point-list, .prose-block .step-list, .prose-block .table-wrap, .prose-block .figure { grid-column: 1; }
-  .tool { padding: var(--space-4); gap: var(--space-3); }
-  #cake-canvas { height: 150px; }
-  .tool-stage { gap: var(--space-2); }
-  .tool-controls { gap: var(--space-3); }
-  .tool-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tool-controls > * { grid-column: 1 / -1; }
-  .tool-controls > [data-tool-input="shape"], .tool-controls > [data-tool-input="tiers"] { grid-column: auto; }
+  .tool { padding: var(--space-4); }
+  #cake-canvas { flex: none; min-height: 200px; }
+  .tool > * { margin-bottom: var(--space-3); }
+  .tool > :last-child { margin-bottom: 0; }
+  .tool-stage .upgrade .upload { flex-basis: 100%; }
   .hero .container { gap: var(--space-2); padding-top: var(--space-4); }
   .hero .lead { font-size: 0.95rem; line-height: 1.45; }
   .swatch { padding: var(--space-2) var(--space-3); }

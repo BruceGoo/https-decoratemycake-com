@@ -9,6 +9,7 @@ import CakeDesigner from "@/components/CakeDesigner";
 export default function HomePage() {
   const config = chromeConfig(siteConfig);
   const below = home.sections as PageSection[];
+  const closing = below.find((s) => s.id === "closing");
   return (
     <PageFrame config={config} path="/">
       <section className="hero" aria-labelledby="hero-h">
@@ -18,9 +19,15 @@ export default function HomePage() {
         </div>
         <CakeDesigner ui={ui} />
       </section>
-      <SectionBlocks sections={below} faq={home.faq} />
-      <section className="section section--band closing">
+      <SectionBlocks sections={below.filter((s) => s.id !== "closing")} faq={home.faq} />
+      <section className="section section--band closing" aria-labelledby="closing-h">
         <div className="container">
+          {closing ? (
+            <>
+              <h2 id="closing-h" className="h2">{closing.title}</h2>
+              <p className="prose">{closing.body}</p>
+            </>
+          ) : null}
           <Link href="/#cake-canvas" className="btn btn--primary btn--block">{home.ctas[0]?.label}</Link>
         </div>
       </section>

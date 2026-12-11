@@ -31,7 +31,7 @@ export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?
           {s.table ? (
             <div className="table-wrap">
               {s.table.lastCheckedAt ? <p className="small"><time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time></p> : null}
-              <table>
+              <table className="data">
                 {s.table.caption ? <caption>{s.table.caption}</caption> : null}
                 <thead><tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
                 <tbody>
