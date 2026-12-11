@@ -6,6 +6,7 @@ import contactRaw from "@/content/contact.json";
 const contact = contactRaw as unknown as import("@/lib/content").PageContent;
 import { PageFrame, SectionBlocks, chromeConfig } from "@/components/site/Blocks";
 import { ui } from "@/components/site/Blocks";
+import { rich } from "@/components/site/Inline";
 
 export default function ContactPage() {
   const config = chromeConfig(siteConfig);
@@ -43,7 +44,7 @@ export default function ContactPage() {
           <aside className="span-4">
             <h2 className="h2">{s.title}</h2>
             <p className="prose">{s.body}</p>
-            <ul className="point-list">{(s.items ?? []).map((it) => <li key={it.title}><strong>{it.title}</strong><span>{it.body}</span></li>)}</ul>
+            <ul className="point-list">{(s.items ?? []).map((it) => <li key={it.title}><strong>{it.title}</strong><span>{rich(it.body)}</span></li>)}</ul>
           </aside>
         </div>
       </section>

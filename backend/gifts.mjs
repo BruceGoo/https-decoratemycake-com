@@ -137,11 +137,19 @@ export function createGifts({ request, url, method, env, store }) {
       const id = `m_${randomHex(8)}`;
       await store.put(`contact/${id}`, { id, name: String(body.name || "").slice(0, 80), email, topic: String(body.topic || "").slice(0, 40), message, created_at: now(), ip: null });
       await store.put(`contact-rate/${iph}/${hour}/${id}`, { id });
+      // The same message as a row in the D1 table, when the Worker has one bound.
+      if (env.DB) await storeContactRow(env.DB, { id, path: new URL(request.url).pathname, name: String(body.name || "").slice(0, 80), email, topic: String(body.topic || "").slice(0, 40), message, created_at: now() });
       return h.json({ sent: true, id });
     }
     return null;
   }
   return { handle };
+}
+
+// A contact message as one row of shipsite_contact_messages (migrations/0003_shipsite_contact_messages.sql).
+export async function storeContactRow(db, m) {
+  await db.prepare("INSERT OR REPLACE INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(m.id, m.path, JSON.stringify({ name: m.name, email: m.email, topic: m.topic, message: m.message }), m.created_at).run();
 }
 
 // sha256 for a short string, sync-shaped helper (the hash util is async; this one is awaited by callers).

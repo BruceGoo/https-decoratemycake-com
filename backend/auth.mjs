@@ -1,4 +1,5 @@
 import { h, sha256, randomHex, now, parseCookie } from "./util.mjs";
+import { claimOrdersByEmail } from "./pay.mjs";
 
 const COOKIE = "shipsite_sid";
 const SESSION_DAYS = 30;
@@ -128,6 +129,8 @@ export function createAuth({ env, store }) {
       rec.email = info.email || null;
       await store.put(`sessions/${sid}`, rec);
       await store.put(`sessions/by-sub/${info.sub}`, { sid });
+      // A guest purchase paid under this email moves to the account that signs in with it.
+      if (rec.email) await claimOrdersByEmail(store, sid, rec.email);
       const res = h.redirect(next);
       const headers = new Headers(res.headers);
       if (setCookie) headers.append("Set-Cookie", setCookie);

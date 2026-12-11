@@ -155,10 +155,29 @@ async function markPaid(store, session) {
   if (order.status === "paid") return order;
   order.status = "paid";
   order.paid_at = now();
+  // The email the checkout was paid under keeps a guest purchase findable:
+  // signing in with it (auth.mjs) moves the order onto that account's session.
+  if (!order.email) order.email = session.customer_details?.email || session.customer_email || null;
   if (!order.credits_total) order.credits_total = (Number(session.metadata?.shipsite_credits) || 0);
   await store.put(`orders/${id}`, order);
   if (order.session_id) await store.put(`orders/by-session/${order.session_id}/${id}`, { id });
+  if (order.email) await store.put(`orders/by-email/${emailKey(order.email)}/${id}`, { id });
   return order;
+}
+
+// Emails are kept lower-case in keys so the same address always finds its orders.
+export function emailKey(email) {
+  return String(email || "").trim().toLowerCase();
+}
+
+// Brings every order paid under an email onto a session (the session's own
+// orders are not counted twice: the key is the order id).
+export async function claimOrdersByEmail(store, sid, email) {
+  const key = emailKey(email);
+  if (!key) return 0;
+  const keys = await store.list(`orders/by-email/${key}/`);
+  for (const k of keys) await store.put(`orders/by-session/${sid}/${k.key}`, { id: k.key });
+  return keys.length;
 }
 
 // Stripe signature check: v1 is HMAC-SHA256 of "<t>.<payload>" with the endpoint secret.
