@@ -166,7 +166,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
   );
 
   return (
-    <div className="tool" data-tool="cake-designer" data-capability="cake-designer" data-operation="tool-spec" data-state={state === "saving" ? "working" : state === "saved" ? "success" : state === "error" || state === "limit" ? "error" : "idle"}>
+    <div className="tool" id="tool" data-tool="cake-designer" data-capability="cake-designer" data-operation="tool-spec" data-state={state === "saving" ? "working" : state === "saved" ? "success" : state === "error" || state === "limit" ? "error" : "idle"}>
       <div className="tool-stage">
         <div id="cake-canvas" className="cake-canvas" data-shipsite-tool-scroll onClick={onCanvasClick} role="group"
           aria-label={fmt(ui, "cakeDrawingNamed", { shape: ui[design.shape] || design.shape, tiers: design.tiers, name: name || "…" })}
@@ -182,9 +182,11 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
           <button type="button" id="blow-out" className="btn btn--soft" aria-pressed={!lit} onClick={() => setLit((v) => !v)}>
             {lit ? ui.blowOut : ui.relight}
           </button>
-          <button type="button" id="undo" className="btn btn--soft" onClick={() => setToppers((t) => t.slice(0, -1))} disabled={toppers.length === 0}>
-            {ui.undo}
-          </button>
+          {toppers.length > 0 ? (
+            <button type="button" id="undo" className="btn btn--soft" onClick={() => setToppers((t) => t.slice(0, -1))}>
+              {ui.undo}
+            </button>
+          ) : null}
         </div>
         <div className="gift-link" data-tool="gift-link" data-capability="gift-link" data-operation="tool-spec" data-gift-link data-state={giftState} ref={resultRef}>
           {state === "saved" ? (

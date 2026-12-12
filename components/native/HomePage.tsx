@@ -17,8 +17,8 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-h">
         <div className="container">
           <h1 id="hero-h" className="display">{home.h1}</h1>
-          <p className="lead">{home.heroText}</p>
           <CakeDesigner ui={ui} />
+          <p className="lead lead--after-tool">{home.heroText}</p>
         </div>
       </section>
       <SectionBlocks sections={below.filter((s) => s.id !== "closing")} faq={home.faq} after={{ "free-and-paid": <WeekResults /> }} />
@@ -31,7 +31,7 @@ export default function HomePage() {
             </>
           ) : null}
           <p className="prose">First time sending one? Read <Link href="/send-a-virtual-birthday-cake/">how to send a virtual birthday cake</Link>.</p>
-          <Link href="/#cake-canvas" className="btn btn--primary btn--block">{home.ctas[0]?.label}</Link>
+          <Link href="#tool" className="btn btn--primary btn--block">{ui.blowOut}</Link>
         </div>
       </section>
     </PageFrame>
