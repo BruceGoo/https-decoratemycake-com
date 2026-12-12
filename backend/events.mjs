@@ -23,7 +23,12 @@ const nextDay = (day) => new Date(new Date(`${day}T00:00:00Z`).getTime() + 86_40
 export function createEvents(env) {
   const bucket = env.EVENTS || null;
   const db = env.DB && typeof env.DB.prepare === "function" ? env.DB : null;
-  if (!bucket && !db) return { record: storeRow, write: storeRow, handle: async () => null };
+  // With no store bound the routes still answer: a write is accepted and dropped, a read reports no counts.
+  if (!bucket && !db) return { record: storeRow, write: storeRow, handle: async (request, url) => {
+    if (url.pathname === "/api/_site/stats") return Response.json({ ok: true, days: 7, results: null, page_views: null, truncated: false });
+    if (url.pathname !== "/api/_site/events") return null;
+    return Response.json({ ok: true, stored: 0 }, { headers: { "Cache-Control": "no-store" } });
+  } };
 
   // sid: the visitor's anonymous session id, when the event carries one (contract column).
   async function storeRow(name, props = {}, path = "/", id, sid = null) {

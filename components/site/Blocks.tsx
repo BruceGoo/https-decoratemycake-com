@@ -17,7 +17,7 @@ const SECTION_ANCHORS: Record<string, string[]> = {
   "light-candles": ["make-yours"],
 };
 
-export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?: PageContent["faq"] }) {
+export function SectionBlocks({ sections, faq, after }: { sections: PageSection[]; faq?: PageContent["faq"]; after?: Record<string, ReactNode> }) {
   return (
     <>
       {sections.map((s) => (
@@ -50,6 +50,7 @@ export function SectionBlocks({ sections, faq }: { sections: PageSection[]; faq?
             </div>
           ) : null}
           {s.image ? <figure className="figure"><img src={s.image.src} alt={s.image.alt} loading="lazy" />{s.image.caption ? <figcaption>{s.image.caption}</figcaption> : null}</figure> : null}
+          {after?.[s.id] ?? null}
         </section>
       ))}
       {faq?.length ? (

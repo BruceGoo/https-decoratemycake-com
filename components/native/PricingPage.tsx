@@ -4,6 +4,9 @@ import pricingRaw from "@/content/pricing.json";
 const pricing = pricingRaw as unknown as import("@/lib/content").PageContent;
 import { PageFrame, SectionBlocks, BackToTool, chromeConfig } from "@/components/site/Blocks";
 import WeekResults from "@/components/site/WeekResults";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+const ui = uiStringsFor("en");
 
 const TIERS = [
   { id: "free", name: "Free", price: "$0", period: "", note: "A cake with a name and a short message", terms: "No card and no account: there is nothing to pay, renew or cancel.", features: ["10 gifts a month", "4 shapes, 3 tiers, 6 frosting colours", "Link lives 90 days", "Message up to 120 characters"], cta: null },
@@ -19,23 +22,24 @@ export default function PricingPage() {
         <div className="container">
           <h1 id="pricing-h" className="display">{pricing.h1}</h1>
           <p className="lead">{pricing.heroText}</p>
+          <WeekResults />
           <div className="tiers">
             {TIERS.map((t) => (
-              <article key={t.id} className={`tier${t.lead ? " tier--lead" : ""}`}>
+              <article key={t.id} className={`tier${t.lead ? " tier--lead" : ""}`} {...(t.cta ? { "data-shipsite-paywall": "", "data-shipsite-moment": "page", "data-shipsite-offer": t.id } : {})}>
                 <h2>{t.name}</h2>
                 <p className="tier-note">{t.note}</p>
                 <p className="price"><strong>{t.price}</strong><span>{t.period}</span></p>
-                <p className="tier-terms">{t.terms}</p>
+                {t.cta ? null : <p className="tier-terms">{t.terms}</p>}
                 {t.cta ? (
-                  <a href={t.cta} data-shipsite-checkout="true" data-product={t.id} className="btn btn--primary btn--block">Buy {t.name}</a>
+                  <a href={t.cta} data-shipsite-checkout="true" data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer={t.id} data-product={t.id} className="btn btn--primary btn--block">Buy {t.name}</a>
                 ) : (
                   <a href="/#decorate-cake" className="btn btn--secondary btn--block">Start a free cake</a>
                 )}
                 <ul>{t.features.map((f) => <li key={f}>{f}</li>)}</ul>
+                {t.cta ? <p className="tier-terms">{ui.refundTerms}</p> : null}
               </article>
             ))}
           </div>
-          <WeekResults />
         </div>
       </section>
       <SectionBlocks sections={pricing.sections} faq={pricing.faq} />
