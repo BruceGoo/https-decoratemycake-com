@@ -3,6 +3,7 @@
   "description": "The terms for using Decorate a Cake Online: digital gifts only, what you may upload, who can open a gift link, and how the service may change.",
   "h1": "Terms of Use",
   "heroText": "By using Decorate a Cake Online you agree to these terms. They cover what the service is, what you may upload and what happens to gifts over time.",
+  "lastUpdated": "2026-12-09",
   "ctas": [
     {
       "label": "Decorate a free cake",
@@ -65,6 +66,7 @@
         "@type": "WebPage",
         "@id": "https://site.example/terms/#page",
         "name": "Terms of Use",
+        "dateModified": "2026-12-09",
         "publisher": {
           "@id": "https://site.example/#org"
         }
