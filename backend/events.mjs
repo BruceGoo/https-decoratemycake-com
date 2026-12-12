@@ -3,8 +3,10 @@
 // the Worker writes itself. The table shipsite_events lives in D1 (bound as DB,
 // migrations/); while the owner's account has no free D1 database left, the same
 // rows are stored as one small object per event in the EVENTS bucket (R2), which
-// expires after 90 days like the table's retention. When the table exists, bind it
-// as DB here (preview and production, one each) and the bucket is no longer written.
+// expires after 90 days like the table's retention. With DB bound (preview and
+// production, one each, migrations/0001 + 0002) the table is the record: the
+// bucket's rows of the last 7 days are copied into it once (existing rows kept),
+// and the bucket is no longer written.
 import { randomHex } from "./util.mjs";
 const now = () => new Date().toISOString();
 
@@ -13,7 +15,9 @@ const NAME = /^[a-z][a-z0-9_]{1,40}$/;
 const WORKER_ONLY = ["purchase", "refund", "checkout_started", "checkout_completed", "checkout_expired"];
 const MAX_BODY = 16 * 1024;
 // The most event objects one day is read by on the bucket (a day past it is counted as "more than").
-const MAX_LISTED = 1000;
+// Under 1000: the Worker's own limit is 1000 requests in one invocation, and the lists and the
+// rollup write count toward it (a day with 1000 objects answered "Too many API requests").
+const MAX_LISTED = 900;
 const nextDay = (day) => new Date(new Date(`${day}T00:00:00Z`).getTime() + 86_400_000).toISOString().slice(0, 10);
 
 export function createEvents(env) {
@@ -82,11 +86,43 @@ export function createEvents(env) {
   // GET /api/_site/stats: what really happened in the last 7 days, for the page
   // that shows a result count. An answer is reused for a minute.
   let cached = null;
+  // The rows the bucket kept before the table was bound, copied into the table once per
+  // Worker run (ids are the table's key, so a row already there is kept, not replaced).
+  let carried = false;
+  async function carryBucketRows(days) {
+    if (carried || !db || !bucket) return;
+    carried = true;
+    const CARRY = 300; // a day's rows at most: the copy runs inside the first stats read
+    try {
+      for (const day of days) {
+        const keys = [];
+        let cursor = undefined;
+        do {
+          const page = await bucket.list({ prefix: `${day}/`, cursor });
+          keys.push(...page.objects.map((o) => o.key));
+          if (keys.length > CARRY) { keys.length = CARRY; break; }
+          cursor = page.truncated ? page.cursor : undefined;
+        } while (cursor);
+        for (let i = 0; i < keys.length; i += 50) {
+          const rows = await Promise.all(keys.slice(i, i + 50).map((k) => bucket.get(k).then((o) => (o ? o.json() : null)).catch(() => null)));
+          const statement = db.prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)");
+          for (const row of rows) {
+            if (!row || typeof row.id !== "string" || !row.name || !row.occurred_at) continue;
+            await statement.bind(row.id, String(row.name), String(row.path || "/"), typeof row.props === "string" ? row.props : JSON.stringify(row.props || {}), String(row.occurred_at), typeof row.sid === "string" ? row.sid : null).run();
+          }
+        }
+      }
+    } catch (e) {
+      console.log("shipsite_events_carry_failed");
+    }
+  }
+
   async function stats() {
     if (cached && Date.now() - cached.at < 60_000) return new Response(cached.text, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } });
     const days = [];
     const start = new Date(Date.now() - 6 * 86_400_000);
     for (let i = 0; i < 7; i++) days.push(new Date(start.getTime() + i * 86_400_000).toISOString().slice(0, 10));
+    await carryBucketRows(days);
     const totals = { page_view: 0, results: 0 };
     let truncated = false;
     for (const day of days) {
