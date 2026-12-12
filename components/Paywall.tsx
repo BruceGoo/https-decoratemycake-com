@@ -49,6 +49,8 @@ export type PaywallOffer = {
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
+  /** The refund and cancel terms under the button (a one-time purchase); null renders nothing. */
+  refund?: string | null;
   /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
   href: string;
 };
@@ -205,6 +207,7 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
     <>
       <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      {offer.refund?.trim() ? <p style={look.terms}>{offer.refund}</p> : null}
     </>
   );
 }

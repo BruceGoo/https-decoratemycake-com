@@ -51,7 +51,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
     () => cakeSvg(design, { lit, photoUrl: photo, toppers }),
     [design, lit, photo, toppers],
   );
-  const update = (patch: Partial<CakeDesign>) => { if (!started.current) { started.current = true; track("task_start", { source: "control" }); } setDesign((d) => ({ ...d, ...patch })); };
+  const update = (patch: Partial<CakeDesign>) => { if (!started.current) { started.current = true; track("task_start", { source: "control" }); track("tool_start", { source: "control" }); } setDesign((d) => ({ ...d, ...patch })); };
   const started = useRef(false);
   useEffect(() => { if (!dismissed && state === "saved") track("price_view", { location: "result" }); }, [dismissed, state]);
 
@@ -91,7 +91,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
     const x = Math.round(((e.clientX - el.left) / el.width) * CAKE_W);
     const y = Math.round(((e.clientY - el.top) / el.height) * CAKE_H);
     setToppers((t) => [...t, { kind: topping, x, y }].slice(-40));
-    if (!started.current) { started.current = true; track("task_start", { source: "canvas" }); }
+    if (!started.current) { started.current = true; track("task_start", { source: "canvas" }); track("tool_start", { source: "canvas" }); }
   }, [topping]);
 
   async function ensureToken() {
@@ -120,7 +120,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
       setLink(new URL(data.url, location.origin).href);
       setExpires(String(data.expires_at || ""));
       setState("saved"); setCopied(false); setConfirmDelete(false);
-      track("task_complete", { tier: "free", has_photo: Boolean(photo), has_music: false, message_chars: design.message.trim().length });
+      track("task_complete", { tier: "free", has_photo: Boolean(photo), has_music: false, message_chars: design.message.trim().length }); track("result", { tier: "free", has_photo: Boolean(photo) });
     } catch {
       setState("error"); setError(ui.errorNetwork);
     }
@@ -148,7 +148,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
     r.readAsDataURL(f);
   }
 
-  const offer: PaywallOffer = { id: "photo-gift", tierId: "photo-gift", button: ui.photoGiftButton, terms: ui.resultTerms, href: "/api/pay/checkout?plan=photo-gift" };
+  const offer: PaywallOffer = { id: "photo-gift", tierId: "photo-gift", button: ui.photoGiftButton, terms: ui.resultTerms, refund: ui.refundTerms, href: "/api/pay/checkout?plan=photo-gift" };
   const giftState = state === "saving" ? "saving" : state === "saved" ? "saved" : state === "deleted" ? "deleted" : "empty";
 
   // A declared select input is one real <select> carrying data-tool-input, so the visitor's

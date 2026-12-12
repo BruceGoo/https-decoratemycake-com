@@ -6,6 +6,7 @@ import type { PageSection } from "@/lib/content";
 import { rich } from "@/components/site/Inline";
 import { PageFrame, SectionBlocks, chromeConfig, ui } from "@/components/site/Blocks";
 import CakeDesigner from "@/components/CakeDesigner";
+import WeekResults from "@/components/site/WeekResults";
 
 export default function HomePage() {
   const config = chromeConfig(siteConfig);
@@ -20,7 +21,7 @@ export default function HomePage() {
           <CakeDesigner ui={ui} />
         </div>
       </section>
-      <SectionBlocks sections={below.filter((s) => s.id !== "closing")} faq={home.faq} />
+      <SectionBlocks sections={below.filter((s) => s.id !== "closing")} faq={home.faq} after={{ "free-and-paid": <WeekResults /> }} />
       <section className="section section--band closing" aria-labelledby="closing-h">
         <div className="container">
           {closing ? (
