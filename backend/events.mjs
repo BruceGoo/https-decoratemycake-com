@@ -1,12 +1,9 @@
 // The site's event record (owner-accounts.md, Events): one stored item per visit or
 // key action, id "evt_" + 16 hex for browser events and "evs_" + 16 hex for the ones
-// the Worker writes itself. The table shipsite_events lives in D1 (bound as DB,
-// migrations/); while the owner's account has no free D1 database left, the same
-// rows are stored as one small object per event in the EVENTS bucket (R2), which
-// expires after 90 days like the table's retention. With DB bound (preview and
-// production, one each, migrations/0001 + 0002) the table is the record: the
-// bucket's rows of the last 7 days are copied into it once (existing rows kept),
-// and the bucket is no longer written.
+// the Worker writes itself. The table shipsite_events lives in D1 (bound as DB in
+// preview and production, migrations/0001 + 0002: the contract's shape). The EVENTS
+// bucket (R2) is only the fallback while no DB is bound, and its rows of the last
+// 7 days are copied into the table once (existing rows kept).
 import { randomHex } from "./util.mjs";
 const now = () => new Date().toISOString();
 
