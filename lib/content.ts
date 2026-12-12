@@ -71,6 +71,8 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  /** ISO date the page's copy was last changed; legal pages render it as "Last updated". */
+  lastUpdated?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
