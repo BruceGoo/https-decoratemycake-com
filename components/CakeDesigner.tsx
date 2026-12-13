@@ -126,6 +126,35 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
     }
   }
 
+  // The cake is an inline SVG: it is drawn to a canvas at 3x and saved as a PNG, so the download is the picture on screen.
+  async function download() {
+    const node = svgHost.current?.querySelector("svg");
+    const ctx = node ? document.createElement("canvas").getContext("2d") : null;
+    if (!node || !ctx) { setError(ui.errorDownload); setState("error"); return; }
+    const clone = node.cloneNode(true) as SVGSVGElement;
+    clone.setAttribute("width", String(CAKE_W)); clone.setAttribute("height", String(CAKE_H));
+    if (!clone.getAttribute("xmlns")) clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml;charset=utf-8" }));
+    try {
+      const img = new Image();
+      await new Promise<void>((ok, no) => { img.onload = () => ok(); img.onerror = () => no(new Error("svg")); img.src = url; });
+      const scale = 3;
+      const canvas = ctx.canvas;
+      canvas.width = CAKE_W * scale; canvas.height = CAKE_H * scale;
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/png"));
+      if (!blob) throw new Error("png");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `cake-${(name || "birthday").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      track("export", { method: "download" });
+    } catch {
+      setError(ui.errorDownload); setState("error");
+    } finally { URL.revokeObjectURL(url); }
+  }
+
   async function copy() {
     try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2000); track("export", { method: "copy_link" }); } catch {}
   }
@@ -182,6 +211,7 @@ export default function CakeDesigner({ ui: rawUi }: { ui: unknown }) {
           <button type="button" id="blow-out" className="btn btn--soft" aria-pressed={!lit} onClick={() => setLit((v) => !v)}>
             {lit ? ui.blowOut : ui.relight}
           </button>
+          <button type="button" id="download-cake" className="btn btn--soft" data-tool-download="png" onClick={download}>{ui.downloadImage}</button>
           {toppers.length > 0 ? (<button type="button" id="undo" className="btn btn--soft" onClick={() => setToppers((t) => t.slice(0, -1))}>{ui.undo}</button>) : null}
         </div>
         <div className="gift-link" data-tool="gift-link" data-capability="gift-link" data-operation="tool-spec" data-gift-link data-state={giftState} ref={resultRef}>

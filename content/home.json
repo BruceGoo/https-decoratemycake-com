@@ -17,6 +17,65 @@
   ],
   "sections": [
     {
+      "id": "make-a-cake-first",
+      "title": "Make a cake first: the tool is on the first screen",
+      "body": "You do not have to read this page to start. The tool is at the top, and it works the moment the page loads: decorate a cake online by choosing a shape, tiers and frosting colour, adding decorations and candles, writing their name or putting a photo on it, then saving the cake picture or sending it as a link.",
+      "items": [
+        { "title": "Choose the cake", "body": "Pick a heart, round, square or petal shape, one to three tiers, and a frosting colour. The cake redraws as you choose." },
+        { "title": "Add decorations and candles", "body": "Open More options for a drip, piping and sprinkles, strawberries, cherries or macarons, then set the number of candles. Tap the cake to drop a topping where you want it." },
+        { "title": "Write a name or add a photo", "body": "Type their name and a short message. A photo goes on the cake as a paid Photo Gift." },
+        { "title": "Save the cake you made", "body": "Download as image keeps a PNG of your cake on your device. Send this cake gives you a link they open to blow out the candles." }
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "Done in three steps: choose the cake, add decorations and write, save",
+      "body": "Most people finish in under a minute.",
+      "steps": [
+        { "title": "Choose the cake", "body": "Set the shape, tiers and frosting with the three selectors under the message box." },
+        { "title": "Add decorations and write", "body": "Add candles and toppings, then write their name and your message on the cake." },
+        { "title": "Save", "body": "Press Download as image to keep the picture, or Send this cake to get a link for them." }
+      ]
+    },
+    {
+      "id": "cake-examples",
+      "title": "What it looks like: real examples",
+      "body": "The first three are drawn by this tool, exactly as your visitor's browser will draw them. The others are real birthday cakes to copy when you design a cake online.",
+      "steps": [
+        { "title": "A name on a heart", "body": "Heart shape, two tiers, pink frosting, candles and a name on top. Made with the free tool.", "image": { "src": "/images/derived/birthday-cake-candles.w960.avif", "alt": "Birthday cake with lit candles", "width": 960, "height": 640 } },
+        { "title": "Candles and sprinkles", "body": "Round cake with sprinkles and a drip, ready to blow out.", "image": { "src": "/images/derived/cake-sprinkles-toppings.w480.avif", "alt": "Cake covered in sprinkles", "width": 480, "height": 720 } },
+        { "title": "A photo cake", "body": "A round cake carrying their photo and a message, sent as a Photo Gift.", "image": { "src": "/images/derived/cake-page-birthday-cake.w960.avif", "alt": "Birthday cake with decorations", "width": 960, "height": 640 } }
+      ]
+    },
+    {
+      "id": "free-no-sign-up",
+      "title": "Free, no sign-up",
+      "body": "To decorate a cake online free you need no account and no email address. You design a cake online free with no sign up, and you send it free too: the link is made the moment you press send. Nothing here asks you to register, and there is nothing to pay to make or send a cake.",
+      "items": [
+        { "title": "No account", "body": "There is nothing to join. Open the page and start." },
+        { "title": "No email", "body": "Your email address is never asked for a free cake, so nothing lands in your inbox." },
+        { "title": "Free to send", "body": "Up to ten free cakes a month, each with its own link." }
+      ]
+    },
+    {
+      "id": "questions-people-ask",
+      "title": "Questions people ask: can I save it, does it work on a phone",
+      "body": "Short answers to the two things people ask most before they start.",
+      "items": [
+        { "title": "Can I save the cake I decorated?", "body": "Yes. Press Download as image under the cake and a PNG of it is saved to your device, the same picture you see on screen." },
+        { "title": "Does it work on a phone?", "body": "Yes. It runs in the browser on a phone, tablet or computer, with no app to install. Tap the cake to add toppings." }
+      ]
+    },
+    {
+      "id": "want-more",
+      "title": "Want a name or photo cake: keep going",
+      "body": "Two short guides show each one step by step: [birthday cake with name](/birthday-cake-with-name/) for writing a name on the cake, and [birthday cake with photo](/birthday-cake-with-photo/) for putting their photo on it.",
+      "items": [
+        { "title": "Birthday cake with name", "body": "See how the name looks on each shape and pick the words for it. [Make a cake with their name](/birthday-cake-with-name/)." },
+        { "title": "Birthday cake with photo", "body": "Their face on the cake, with a song that plays when they open it. [Make a photo cake](/birthday-cake-with-photo/)." }
+      ]
+    },
+    {
       "id": "build-the-cake",
       "title": "Build the cake you have in mind",
       "body": "Every cake starts plain and changes with each choice you make. Your cake is drawn by your own browser, the way any web page draws a picture ([Mozilla's web platform documentation](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)).",
@@ -177,6 +236,10 @@
       "answer": "No. You decorate and send without signing up or giving an email address. An account is never required for the free cake."
     },
     {
+      "question": "Can I save the cake I decorated?",
+      "answer": "Yes. Press Download as image under the cake and a PNG of your cake is saved to your device. You can also send it as a link, which stays open for them to blow out the candles."
+    },
+    {
       "question": "Is this a game or a real cake?",
       "answer": "Neither. It is a digital cake: a picture with a name and message that you send as a link. Nothing is baked, printed or shipped. If you want a real cake, this site cannot help, but you can ask other questions through the [contact page](/contact/)."
     },
@@ -236,6 +299,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. You decorate and send without signing up or giving an email address. An account is never required for the free cake."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I save the cake I decorated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Press Download as image under the cake and a PNG of your cake is saved to your device. You can also send it as a link, which stays open for them to blow out the candles."
             }
           },
           {

@@ -30,6 +30,8 @@ const en = {
   chooseFile: "Choose a photo",
   blowOut: "Blow out the candles",
   relight: "Relight the candles",
+  downloadImage: "Download as image",
+  errorDownload: "The image could not be saved. Your cake is still on this screen.",
   sendNotReady: "Add their name first",
   send: "Send this cake",
   sending: "Saving your cake…",
