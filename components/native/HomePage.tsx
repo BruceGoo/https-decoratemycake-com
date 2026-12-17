@@ -6,6 +6,7 @@ import type { PageSection } from "@/lib/content";
 import { rich } from "@/components/site/Inline";
 import { PageFrame, SectionBlocks, chromeConfig, ui } from "@/components/site/Blocks";
 import CakeDesigner from "@/components/CakeDesigner";
+import ExampleCakes from "@/components/native/ExampleCakes";
 import WeekResults from "@/components/site/WeekResults";
 
 export default function HomePage() {
@@ -21,7 +22,7 @@ export default function HomePage() {
           <p className="lead lead--after-tool">{home.heroText}</p>
         </div>
       </section>
-      <SectionBlocks sections={below.filter((s) => s.id !== "closing")} faq={home.faq} after={{ "free-and-paid": <WeekResults /> }} />
+      <SectionBlocks sections={below.filter((s) => s.id !== "closing")} faq={home.faq} after={{ "free-and-paid": <WeekResults />, "cake-examples": <ExampleCakes section={below.find((s) => s.id === "cake-examples")} /> }} />
       <section className="section section--band closing" aria-labelledby="closing-h">
         <div className="container">
           {closing ? (

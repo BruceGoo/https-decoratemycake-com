@@ -214,11 +214,11 @@ export function cakeSvg(d: CakeDesign, opts: { lit?: boolean; photoUrl?: string 
   const name = (d.name || "").trim();
   if (name) {
     const fs = name.length > 12 ? 22 : name.length > 7 ? 26 : 32;
-    out.push(`<text data-cake-name x="${frontTier.x + frontTier.w / 2}" y="${frontTier.y + frontTier.h / 2 + 8}" text-anchor="middle" font-family="'Baloo 2','Nunito',system-ui,sans-serif" font-weight="700" font-size="${fs}" fill="#fffaf3" stroke="#3a1a12" stroke-opacity=".35" stroke-width="1" paint-order="stroke">${esc(name)}</text>`);
+    out.push(`<text data-cake-name="" x="${frontTier.x + frontTier.w / 2}" y="${frontTier.y + frontTier.h / 2 + 8}" text-anchor="middle" font-family="'Baloo 2','Nunito',system-ui,sans-serif" font-weight="700" font-size="${fs}" fill="#fffaf3" stroke="#3a1a12" stroke-opacity=".35" stroke-width="1" paint-order="stroke">${esc(name)}</text>`);
   }
   const msg = (d.message || "").trim();
   if (msg) {
-    out.push(`<text data-cake-message x="${W / 2}" y="${H - 14}" text-anchor="middle" font-family="'Nunito',system-ui,sans-serif" font-size="16" fill="#3a1a12">${esc(msg.length > 60 ? msg.slice(0, 57) + "…" : msg)}</text>`);
+    out.push(`<text data-cake-message="" x="${W / 2}" y="${H - 14}" text-anchor="middle" font-family="'Nunito',system-ui,sans-serif" font-size="16" fill="#3a1a12">${esc(msg.length > 60 ? msg.slice(0, 57) + "…" : msg)}</text>`);
   }
   out.push(`</svg>`);
   return out.join("");
